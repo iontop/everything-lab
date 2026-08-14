@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>별의 밝기와 거리 시뮬레이터 - Everything Lab</title>
+
+    <!-- Tailwind CSS & Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <div class="max-w-4xl mx-auto px-6 py-12">
+    <!-- Header -->
+    <header class="mb-8">
+      <a href="../index.html" class="text-xs text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 mb-3">
+      <span>←</span>
+      <span>🏠 메인페이지로</span>
+      </a>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-2xl font-bold tracking-tight">별의 밝기 등급과 거리 관계</h1>
+        <span class="text-xs px-2.5 py-1 rounded bg-blue-50 text-blue-700 font-medium border border-blue-100">과학 </span>
+      </div>
+      <p class="text-stone-500 text-sm mt-1">거리 지수 공식과 역제곱 법칙에 따른 겉보기 등급($m$)의 변화를 관찰합니다.</p>
+    </header>
+
+    <!-- Preset Buttons -->
+    <div class="flex items-center gap-2 mb-6 text-xs flex-wrap">
+      <span class="text-stone-400 font-medium mr-1">대표 천체 프리셋:</span>
+      <button class="preset-btn px-2.5 py-1 rounded bg-white border border-stone-200 hover:bg-stone-100 transition" data-m="4.83" data-d="10">태양 (10pc 기준)</button>
+      <button class="preset-btn px-2.5 py-1 rounded bg-white border border-stone-200 hover:bg-stone-100 transition" data-m="1.42" data-d="2.64">시리우스 (2.64pc)</button>
+      <button class="preset-btn px-2.5 py-1 rounded bg-white border border-stone-200 hover:bg-stone-100 transition" data-m="0.58" data-d="7.68">베가 (7.68pc)</button>
+      <button class="preset-btn px-2.5 py-1 rounded bg-white border border-stone-200 hover:bg-stone-100 transition" data-m="-5.85" data-d="168">베텔게우스 (168pc)</button>
+    </div>
+
+    <!-- Main Grid: Controls & Visualizer -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8">
+      
+      <!-- Left: Controls & Real-time Metrics (5 Cols) -->
+      <div class="md:col-span-5 space-y-6">
+        
+        <!-- Controls Card -->
+        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-5">
+          <!-- Slider 1: Distance (d) -->
+          <div>
+            <div class="flex justify-between items-center mb-1.5 text-xs">
+              <label class="font-medium text-stone-700">별까지의 거리 ($d$)</label>
+              <span class="mono font-semibold text-stone-900"><span id="valDistance">10.0</span> pc</span>
+            </div>
+            <input type="range" id="sliderDistance" min="1" max="100" step="0.5" value="10" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer">
+            <div class="flex justify-between text-[10px] text-stone-400 mt-1">
+              <span>1 pc</span>
+              <span>기준: 10 pc</span>
+              <span>100 pc</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Absolute Magnitude (M) -->
+          <div>
+            <div class="flex justify-between items-center mb-1.5 text-xs">
+              <label class="font-medium text-stone-700">절대 등급 ($M$, 10pc에서의 등급)</label>
+              <span class="mono font-semibold text-stone-900"><span id="valAbsMag">4.8</span> 등급</span>
+            </div>
+            <input type="range" id="sliderAbsMag" min="-6" max="15" step="0.1" value="4.8" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer">
+            <div class="flex justify-between text-[10px] text-stone-400 mt-1">
+              <span>-6.0 (매우 밝음)</span>
+              <span>+4.8 (태양)</span>
+              <span>+15.0 (어두움)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric Output Cards -->
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[11px] text-stone-400 uppercase tracking-wider mb-1">겉보기 등급 ($m$)</div>
+            <div class="text-2xl font-bold mono text-stone-900" id="metricAppMag">4.80</div>
+            <div class="text-[11px] text-stone-500 mt-1" id="visibilityStatus">맨눈 관측 가능</div>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[11px] text-stone-400 uppercase tracking-wider mb-1">상대 밝기 ($I / I_{10\text{pc}}$)</div>
+            <div class="text-2xl font-bold mono text-stone-900" id="metricRelBrightness">1.00×</div>
+            <div class="text-[11px] text-stone-500 mt-1">거리 역제곱 비례</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Dual Canvas Visualizer (7 Cols) -->
+      <div class="md:col-span-7 bg-stone-950 rounded-xl p-4 border border-stone-800 flex flex-col justify-between shadow-inner">
+        
+        <!-- View 1: Night Sky View (지구에서 본 별) -->
+        <div class="mb-3">
+          <div class="flex justify-between items-center text-[11px] text-stone-400 mb-2 px-1">
+            <span>관측자 시야 (지구 밤하늘)</span>
+            <span class="mono text-stone-500">한계 등급: ~6.0</span>
+          </div>
+          <div class="relative w-full h-44 bg-black rounded-lg overflow-hidden border border-stone-900 flex items-center justify-center">
+            <canvas id="skyCanvas" class="w-full h-full"></canvas>
+            <div id="nakedEyeWarning" class="hidden absolute bottom-2 right-2 text-[10px] text-amber-400 bg-amber-950/80 px-2 py-0.5 rounded border border-amber-800/50">
+              맨눈 한계(6.0등급) 초과 · 망원경 필요
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2: Distance Axis Map (거리 척도 맵) -->
+        <div>
+          <div class="text-[11px] text-stone-400 mb-2 px-1">우주 공간 상의 거리 배치 ($d$)</div>
+          <div class="w-full h-24 bg-stone-900/80 rounded-lg overflow-hidden border border-stone-900">
+            <canvas id="distanceCanvas" class="w-full h-full"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Live KaTeX Mathematical Explanation -->
+    <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-4">
+      <h2 class="text-sm font-semibold text-stone-900">실시간 수식 유도 및 계산</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <!-- Step 1: Distance Modulus -->
+        <div class="p-4 bg-stone-50 rounded-lg border border-stone-100 space-y-2">
+          <div class="font-medium text-stone-700">1. 거리 지수(Distance Modulus) 공식</div>
+          <div id="katexDistanceModulus" class="py-2 text-stone-900 overflow-x-auto"></div>
+          <p class="text-stone-500 leading-relaxed">
+            별의 실제 밝기는 절대 등급 $M$으로 고정되며, 관측되는 등급 $m$은 거리의 로그에 비례하여 어두워집니다.
+          </p>
+        </div>
+
+        <!-- Step 2: Inverse Square Law -->
+        <div class="p-4 bg-stone-50 rounded-lg border border-stone-100 space-y-2">
+          <div class="font-medium text-stone-700">2. 거리 역제곱 법칙과 광도비</div>
+          <div id="katexInverseSquare" class="py-2 text-stone-900 overflow-x-auto"></div>
+          <p class="text-stone-500 leading-relaxed">
+            거리가 $2$배 멀어지면 밝기는 $\frac{1}{4}$로 감소하며, 등급 차이 $5$등급은 밝기 $100$배 차이에 정확히 대응됩니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Interactive Logic -->
+  <script>
+
+  window.addEventListener('DOMContentLoaded', () => {
+      // DOM Elements
+      const sliderD = document.getElementById('sliderDistance');
+      const sliderM = document.getElementById('sliderAbsMag');
+      const valD = document.getElementById('valDistance');
+      const valM = document.getElementById('valAbsMag');
+      const metricAppMag = document.getElementById('metricAppMag');
+      const metricRelBrightness = document.getElementById('metricRelBrightness');
+      const visibilityStatus = document.getElementById('visibilityStatus');
+      const nakedEyeWarning = document.getElementById('nakedEyeWarning');
+
+      const skyCanvas = document.getElementById('skyCanvas');
+      const distanceCanvas = document.getElementById('distanceCanvas');
+      const skyCtx = skyCanvas.getContext('2d');
+      const distCtx = distanceCanvas.getContext('2d');
+
+      // Setup High-DPI Canvas
+      function resizeCanvas(canvas, ctx) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+      }
+
+      function initCanvases() {
+        resizeCanvas(skyCanvas, skyCtx);
+        resizeCanvas(distanceCanvas, distCtx);
+      }
+      window.addEventListener('resize', () => {
+        initCanvases();
+        update();
+      });
+
+      // Background Starfield Generation (Static)
+      const bgStars = Array.from({ length: 70 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.2 + 0.3,
+        alpha: Math.random() * 0.7 + 0.2
+      }));
+
+      // Render Loop & Calculation
+      function update() {
+        const d = parseFloat(sliderD.value);
+        const M = parseFloat(sliderM.value);
+
+        // Core Physics Equations
+        // m - M = 5 * log10(d) - 5  ==>  m = M + 5 * log10(d) - 5
+        const m = M + 5 * Math.log10(d) - 5;
+        const relativeBrightness = Math.pow(10 / d, 2); // Relative to 10pc
+
+        // 1. Update Numeric UI
+        valD.textContent = d.toFixed(1);
+        valM.textContent = (M >= 0 ? '+' : '') + M.toFixed(1);
+        metricAppMag.textContent = (m >= 0 ? '+' : '') + m.toFixed(2);
+        metricRelBrightness.textContent = relativeBrightness < 0.01 
+          ? relativeBrightness.toExponential(2) + '×' 
+          : relativeBrightness.toFixed(2) + '×';
+
+        if (m <= 6.0) {
+          visibilityStatus.textContent = "맨눈 관측 가능";
+          visibilityStatus.className = "text-[11px] text-emerald-600 font-medium mt-1";
+          nakedEyeWarning.classList.add('hidden');
+        } else {
+          visibilityStatus.textContent = "맨눈 한계 초과 (어두움)";
+          visibilityStatus.className = "text-[11px] text-amber-600 font-medium mt-1";
+          nakedEyeWarning.classList.remove('hidden');
+        }
+
+        // 2. Render KaTeX Math
+        if (window.katex) {
+          const sign5 = (5 * Math.log10(d) - 5) >= 0 ? '+' : '';
+          katex.render(
+            `m = M + 5\\log_{10} d - 5 = ${M.toFixed(1)} ${sign5} ${(5 * Math.log10(d) - 5).toFixed(2)} = \\mathbf{${m.toFixed(2)}}`,
+            document.getElementById('katexDistanceModulus'),
+            { displayMode: true }
+          );
+
+          katex.render(
+            `\\frac{I}{I_{10\\text{pc}}} = \\left(\\frac{10}{d}\\right)^2 = \\left(\\frac{10}{${d.toFixed(1)}}\\right)^2 = \\mathbf{${relativeBrightness.toFixed(3)}\\times}`,
+            document.getElementById('katexInverseSquare'),
+            { displayMode: true }
+          );
+        }
+
+        // 3. Render Sky Canvas (Observer's View)
+        const sw = skyCanvas.getBoundingClientRect().width;
+        const sh = skyCanvas.getBoundingClientRect().height;
+        skyCtx.clearRect(0, 0, sw, sh);
+
+        // Draw background faint stars
+        bgStars.forEach(s => {
+          skyCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+          skyCtx.beginPath();
+          skyCtx.arc(s.x * sw, s.y * sh, s.r, 0, Math.PI * 2);
+          skyCtx.fill();
+        });
+
+        // Main Target Star Rendering
+        const centerX = sw / 2;
+        const centerY = sh / 2;
+
+        // Visual radius & glow based on magnitude (Human eye / PSF response curve)
+        // Magnitude <= -5 gives huge bright glow, >= 7 gives pinpoint barely visible
+        const clampedMag = Math.min(Math.max(m, -5), 8);
+        const intensity = Math.pow(100, (6 - clampedMag) / 5); // Relative flux to m=6 limit
+        const baseRadius = Math.max(0.6, Math.min(22, 2.2 + Math.log10(intensity + 1) * 3.5));
+        const glowRadius = Math.max(baseRadius * 1.5, Math.min(80, baseRadius * 4));
+
+        // Outer Corona / Glow
+        if (m < 6.5) {
+          const grad = skyCtx.createRadialGradient(centerX, centerY, baseRadius * 0.2, centerX, centerY, glowRadius);
+          grad.addColorStop(0, 'rgba(210, 230, 255, 0.85)');
+          grad.addColorStop(0.3, 'rgba(140, 190, 255, 0.3)');
+          grad.addColorStop(0.7, 'rgba(80, 140, 255, 0.08)');
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          skyCtx.fillStyle = grad;
+          skyCtx.beginPath();
+          skyCtx.arc(centerX, centerY, glowRadius, 0, Math.PI * 2);
+          skyCtx.fill();
+        }
+
+        // Star Core
+        const coreAlpha = Math.max(0.15, Math.min(1.0, (7.5 - m) / 4));
+        skyCtx.fillStyle = `rgba(255, 255, 255, ${coreAlpha})`;
+        skyCtx.beginPath();
+        skyCtx.arc(centerX, centerY, baseRadius, 0, Math.PI * 2);
+        skyCtx.fill();
+
+        // 4. Render Distance Canvas (Spatial Scale)
+        const dw = distanceCanvas.getBoundingClientRect().width;
+        const dh = distanceCanvas.getBoundingClientRect().height;
+        distCtx.clearRect(0, 0, dw, dh);
+
+        const padX = 35;
+        const axisY = dh / 2 + 6;
+        const usableW = dw - padX * 2;
+
+        // Distance scale mapping (1pc ~ 100pc -> pixels)
+        function getX(distVal) {
+          return padX + (distVal / 100) * usableW;
+        }
+
+        // Axis line
+        distCtx.strokeStyle = '#333';
+        distCtx.lineWidth = 2;
+        distCtx.beginPath();
+        distCtx.moveTo(padX, axisY);
+        distCtx.lineTo(dw - padX, axisY);
+        distCtx.stroke();
+
+        // Observer (Earth at d = 0)
+        distCtx.fillStyle = '#60a5fa';
+        distCtx.beginPath();
+        distCtx.arc(padX, axisY, 4, 0, Math.PI * 2);
+        distCtx.fill();
+        distCtx.fillStyle = '#9ca3af';
+        distCtx.font = '10px sans-serif';
+        distCtx.textAlign = 'center';
+        distCtx.fillText('관측자(지구)', padX, axisY - 10);
+
+        // 10 pc Reference Standard Marker
+        const x10 = getX(10);
+        distCtx.strokeStyle = '#ca8a04';
+        distCtx.setLineDash([3, 3]);
+        distCtx.beginPath();
+        distCtx.moveTo(x10, axisY - 14);
+        distCtx.lineTo(x10, axisY + 14);
+        distCtx.stroke();
+        distCtx.setLineDash([]);
+        distCtx.fillStyle = '#eab308';
+        distCtx.fillText('10 pc (절대등급 기준)', x10, axisY + 24);
+
+        // Current Star Position (d pc)
+        const xStar = getX(d);
+        distCtx.fillStyle = '#ffffff';
+        distCtx.beginPath();
+        distCtx.arc(xStar, axisY, 5, 0, Math.PI * 2);
+        distCtx.fill();
+
+        // Star label & line
+        distCtx.strokeStyle = '#ffffff';
+        distCtx.beginPath();
+        distCtx.moveTo(xStar, axisY - 5);
+        distCtx.lineTo(xStar, axisY - 16);
+        distCtx.stroke();
+        distCtx.fillStyle = '#ffffff';
+        distCtx.fillText(`별 위치 (${d.toFixed(1)} pc)`, xStar, axisY - 20);
+      }
+
+      // Event Listeners
+      sliderD.addEventListener('input', update);
+      sliderM.addEventListener('input', update);
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          sliderM.value = e.target.dataset.m;
+          sliderD.value = e.target.dataset.d;
+          update();
+        });
+      });
+
+      // Initial execution after KaTeX is ready
+      initCanvases();
+      const checkKatex = setInterval(() => {
+        if (window.katex) {
+          clearInterval(checkKatex);
+          update();
+        }
+      }, 50);
+    });
+  </script>
+</body>
+</html>

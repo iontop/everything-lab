@@ -1,0 +1,75 @@
+@charset "UTF-8";
+
+/* 1. 웹 폰트 로드 (Pretendard & JetBrains Mono) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap");
+
+/* 2. 전역 디자인 토큰 (CSS 변수) */
+:root {
+  --bg-main: #fafaf9;
+  /* stone-50 */
+  --bg-surface: #ffffff;
+  /* white */
+  --text-main: #1c1917;
+  /* stone-900 */
+  --text-muted: #78716c;
+  /* stone-500 */
+  --border-color: #e7e5e4;
+  /* stone-200 */
+
+  /* 3대 과목 액센트 */
+  --accent-science: #2563eb;
+  /* blue-600 */
+  --accent-math: #7c3aed;
+  /* purple-600 */
+  --accent-philosophy: #d97706;
+  /* amber-600 */
+}
+
+/* 3. 기본 타이포그래피 */
+body {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* 4. KaTeX 수식 미세 조정 */
+.katex {
+  font-size: 1.05em;
+  text-rendering: auto;
+}
+
+/* 5. 공통 폼 컨트롤 스타일 (슬라이더 통일) */
+input[type="range"] {
+  accent-color: #1c1917;
+  /* stone-900 */
+}
+
+/* 6. 공통 재사용 컴포넌트 클래스 */
+.lab-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  /* rounded-xl */
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.badge-science {
+  background-color: #eef2ff;
+  color: #4338ca;
+}
+
+.badge-math {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.badge-philosophy {
+  background-color: #faf5ff;
+  color: #6b21a8;
+}

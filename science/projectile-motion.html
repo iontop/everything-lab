@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>포물선 운동 시뮬레이터 - Everything Lab</title>
+
+    <!-- Tailwind CSS & Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <div class="max-w-5xl mx-auto px-6 py-12">
+    <!-- Header -->
+    <header class="mb-8">
+      <a href="../index.html" class="text-xs text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 mb-3">
+      <span>←</span>
+      <span>🏠 메인페이지로</span> 
+      </a>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-2xl font-bold tracking-tight">포물선 발사체 운동 시뮬레이터</h1>
+        <span class="text-xs px-2.5 py-1 rounded bg-blue-50 text-blue-700 font-medium border border-blue-100">물리 / 역학</span>
+      </div>
+      <p class="text-stone-500 text-sm mt-1">수평 방향의 등속 직선 운동과 연직 방향의 등가속도(자유낙하) 운동 합성을 관찰합니다.</p>
+    </header>
+
+    <!-- Presets -->
+    <div class="flex items-center gap-2 mb-6 text-xs flex-wrap">
+      <span class="text-stone-400 font-medium mr-1">대표 실험 프리셋:</span>
+      <button class="preset-btn px-2.5 py-1 rounded bg-white border border-stone-200 hover:bg-stone-100 transition" data-v0="25" data-angle="45" data-h0="0" data-g="9.8">최대 수평 도달각 (45°)</button>
+      <button class="preset-btn px-2.5 py-1 rounded bg-white border border-stone-200 hover:bg-stone-100 transition" data-v0="20" data-angle="0" data-h0="25" data-g="9.8">수평 투사 (0°, 높이 25m)</button>
+      <button class="preset-btn px-2.5 py-1 rounded bg-white border border-stone-200 hover:bg-stone-100 transition" data-v0="30" data-angle="70" data-h0="0" data-g="9.8">고각 사격 (70°)</button>
+      <button class="preset-btn px-2.5 py-1 rounded bg-white border border-stone-200 hover:bg-stone-100 transition" data-v0="20" data-angle="45" data-h0="0" data-g="1.62">달에서의 발사 ($g=1.62$)</button>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8">
+      
+      <!-- Left: Controls & Key Metrics (5 Cols) -->
+      <div class="md:col-span-5 space-y-6">
+        
+        <!-- Controls Card -->
+        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-4">
+          
+          <!-- Slider 1: Initial Velocity (v0) -->
+          <div>
+            <div class="flex justify-between items-center mb-1 text-xs">
+              <label class="font-medium text-stone-700">초기 속도 ($v_0$)</label>
+              <span class="mono font-semibold text-stone-900"><span id="valV0">25</span> m/s</span>
+            </div>
+            <input type="range" id="sliderV0" min="5" max="50" step="1" value="25" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer">
+            <div class="flex justify-between text-[10px] text-stone-400 mt-0.5">
+              <span>5 m/s</span>
+              <span>50 m/s</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Launch Angle (theta) -->
+          <div>
+            <div class="flex justify-between items-center mb-1 text-xs">
+              <label class="font-medium text-stone-700">발사각 ($\theta$)</label>
+              <span class="mono font-semibold text-stone-900"><span id="valAngle">45</span>°</span>
+            </div>
+            <input type="range" id="sliderAngle" min="0" max="90" step="1" value="45" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer">
+            <div class="flex justify-between text-[10px] text-stone-400 mt-0.5">
+              <span>0° (수평)</span>
+              <span>45°</span>
+              <span>90° (수직)</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Initial Height (h0) -->
+          <div>
+            <div class="flex justify-between items-center mb-1 text-xs">
+              <label class="font-medium text-stone-700">발사대 높이 ($h_0$)</label>
+              <span class="mono font-semibold text-stone-900"><span id="valH0">0</span> m</span>
+            </div>
+            <input type="range" id="sliderH0" min="0" max="40" step="1" value="0" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer">
+            <div class="flex justify-between text-[10px] text-stone-400 mt-0.5">
+              <span>0 m (지면)</span>
+              <span>40 m</span>
+            </div>
+          </div>
+
+          <!-- Slider 4: Gravity (g) -->
+          <div>
+            <div class="flex justify-between items-center mb-1 text-xs">
+              <label class="font-medium text-stone-700">중력 가속도 ($g$)</label>
+              <span class="mono font-semibold text-stone-900"><span id="valG">9.8</span> m/s²</span>
+            </div>
+            <input type="range" id="sliderG" min="1.6" max="20" step="0.1" value="9.8" class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer">
+            <div class="flex justify-between text-[10px] text-stone-400 mt-0.5">
+              <span>달 (1.6)</span>
+              <span>지구 (9.8)</span>
+              <span>20.0</span>
+            </div>
+          </div>
+
+          <!-- Options Toggles -->
+          <div class="pt-2 border-t border-stone-100 flex flex-wrap gap-4 text-xs">
+            <label class="flex items-center gap-1.5 cursor-pointer text-stone-600 select-none">
+              <input type="checkbox" id="checkVectors" checked class="rounded border-stone-300 text-stone-900 focus:ring-0">
+              속도 벡터 ($v, v_x, v_y$) 표시
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer text-stone-600 select-none">
+              <input type="checkbox" id="checkSlowMo" class="rounded border-stone-300 text-stone-900 focus:ring-0">
+              0.5배속 (슬로우 모션)
+            </label>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex gap-2 pt-1">
+            <button id="btnLaunch" class="flex-1 py-2 bg-stone-900 text-white rounded-lg text-xs font-semibold hover:bg-stone-800 transition">
+              발사 (Launch)
+            </button>
+            <button id="btnReset" class="px-4 py-2 bg-stone-100 text-stone-700 rounded-lg text-xs font-medium hover:bg-stone-200 transition">
+              초기화
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Metric Output Cards -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">체공 시간 ($T$)</div>
+            <div class="text-lg font-bold mono text-stone-900" id="metricTime">3.61s</div>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">최고 높이 ($H$)</div>
+            <div class="text-lg font-bold mono text-stone-900" id="metricMaxHeight">15.9m</div>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">도달 거리 ($R$)</div>
+            <div class="text-lg font-bold mono text-stone-900" id="metricRange">63.8m</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: Trajectory Canvas Viewport (7 Cols) -->
+      <div class="md:col-span-7 bg-stone-950 rounded-xl p-4 border border-stone-800 flex flex-col justify-between shadow-inner">
+        <div class="flex justify-between items-center text-[11px] text-stone-400 mb-2 px-1">
+          <div class="flex items-center gap-3">
+            <span class="flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-indigo-400"></span> 합성 속도 $v$</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span> 수평 $v_x$</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span> 연직 $v_y$</span>
+          </div>
+          <div class="mono text-stone-500" id="liveCoord">t: 0.00s | x: 0.0m, y: 0.0m</div>
+        </div>
+
+        <div class="relative w-full h-80 bg-stone-900/90 rounded-lg overflow-hidden border border-stone-800">
+          <canvas id="simCanvas" class="w-full h-full"></canvas>
+        </div>
+
+        <div class="flex justify-between items-center text-[10px] text-stone-500 mt-2 px-1">
+          <span>* 공기 저항은 무시된 진공 상태 기준입니다.</span>
+          <span id="canvasScale">축척: 자동 스케일링</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Live KaTeX Mathematical Explanation -->
+    <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-4">
+      <h2 class="text-sm font-semibold text-stone-900">실시간 물리 수식 유도</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <!-- Horizontal Motion -->
+        <div class="p-4 bg-stone-50 rounded-lg border border-stone-100 space-y-2">
+          <div class="font-medium text-stone-700">1. 수평 방향 운동 (등속도 운동, $a_x = 0$)</div>
+          <div id="katexHorizontal" class="py-2 text-stone-900 overflow-x-auto"></div>
+          <p class="text-stone-500 leading-relaxed">
+            외력이 작용하지 않으므로 수평 속도 $v_x = v_0 \cos\theta$는 시간에 관계없이 항상 일정하게 유지됩니다.
+          </p>
+        </div>
+
+        <!-- Vertical Motion -->
+        <div class="p-4 bg-stone-50 rounded-lg border border-stone-100 space-y-2">
+          <div class="font-medium text-stone-700">2. 연직 방향 운동 (등가속도 운동, $a_y = -g$)</div>
+          <div id="katexVertical" class="py-2 text-stone-900 overflow-x-auto"></div>
+          <p class="text-stone-500 leading-relaxed">
+            중력에 의해 아래쪽으로 가속되며, 최고점에서 $v_y = 0$이 된 후 지면으로 낙하합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Interactive Logic Script -->
+  <script>
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Elements
+      const sliderV0 = document.getElementById('sliderV0');
+      const sliderAngle = document.getElementById('sliderAngle');
+      const sliderH0 = document.getElementById('sliderH0');
+      const sliderG = document.getElementById('sliderG');
+
+      const valV0 = document.getElementById('valV0');
+      const valAngle = document.getElementById('valAngle');
+      const valH0 = document.getElementById('valH0');
+      const valG = document.getElementById('valG');
+
+      const metricTime = document.getElementById('metricTime');
+      const metricMaxHeight = document.getElementById('metricMaxHeight');
+      const metricRange = document.getElementById('metricRange');
+      const liveCoord = document.getElementById('liveCoord');
+      const canvasScaleText = document.getElementById('canvasScale');
+
+      const checkVectors = document.getElementById('checkVectors');
+      const checkSlowMo = document.getElementById('checkSlowMo');
+      const btnLaunch = document.getElementById('btnLaunch');
+      const btnReset = document.getElementById('btnReset');
+
+      const canvas = document.getElementById('simCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // Animation State
+      let animId = null;
+      let isPlaying = false;
+      let animTime = 0;
+      let lastTimestamp = 0;
+      let historyPoints = [];
+
+      // High-DPI Canvas Resize
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        drawScene(animTime);
+      });
+      resizeCanvas();
+
+      // Theoretical Physics Calculations
+      function getPhysicsParams() {
+        const v0 = parseFloat(sliderV0.value);
+        const deg = parseFloat(sliderAngle.value);
+        const rad = deg * (Math.PI / 180);
+        const h0 = parseFloat(sliderH0.value);
+        const g = parseFloat(sliderG.value);
+
+        const v0x = v0 * Math.cos(rad);
+        const v0y = v0 * Math.sin(rad);
+
+        // Flight time T: h0 + v0y*T - 0.5*g*T^2 = 0
+        // (1/2 g) T^2 - v0y T - h0 = 0
+        const discriminant = v0y * v0y + 2 * g * h0;
+        const totalTime = (v0y + Math.sqrt(discriminant)) / g;
+
+        // Max Height H: at t = v0y / g (if v0y >= 0)
+        const timeToPeak = v0y > 0 ? v0y / g : 0;
+        const maxHeight = h0 + (v0y > 0 ? (v0y * v0y) / (2 * g) : 0);
+
+        // Range R
+        const range = v0x * totalTime;
+
+        return { v0, deg, rad, h0, g, v0x, v0y, totalTime, maxHeight, range, timeToPeak };
+      }
+
+      // Update KaTeX & UI Metrics
+      function updateMetrics() {
+        const p = getPhysicsParams();
+
+        valV0.textContent = p.v0.toFixed(0);
+        valAngle.textContent = p.deg.toFixed(0);
+        valH0.textContent = p.h0.toFixed(0);
+        valG.textContent = p.g.toFixed(1);
+
+        metricTime.textContent = p.totalTime.toFixed(2) + 's';
+        metricMaxHeight.textContent = p.maxHeight.toFixed(1) + 'm';
+        metricRange.textContent = p.range.toFixed(1) + 'm';
+
+        if (window.katex) {
+          katex.render(
+            `x(t) = (v_0 \\cos\\theta)t = (${p.v0x.toFixed(1)})t`,
+            document.getElementById('katexHorizontal'),
+            { displayMode: true }
+          );
+
+          katex.render(
+            `y(t) = ${p.h0.toFixed(0)} + (${p.v0y.toFixed(1)})t - \\frac{1}{2}(${p.g.toFixed(1)})t^2`,
+            document.getElementById('katexVertical'),
+            { displayMode: true }
+          );
+        }
+      }
+
+      // Draw Grid & Axes
+      function drawScene(t) {
+        const p = getPhysicsParams();
+        const cw = canvas.getBoundingClientRect().width;
+        const ch = canvas.getBoundingClientRect().height;
+
+        ctx.clearRect(0, 0, cw, ch);
+
+        // Coordinate scaling to fit trajectory
+        const padLeft = 35;
+        const padBottom = 25;
+        const padTop = 30;
+        const padRight = 30;
+
+        const maxDomainX = Math.max(p.range * 1.15, 20);
+        const maxDomainY = Math.max(p.maxHeight * 1.25, 15);
+
+        const scaleX = (cw - padLeft - padRight) / maxDomainX;
+        const scaleY = (ch - padBottom - padTop) / maxDomainY;
+        const scale = Math.min(scaleX, scaleY); // uniform aspect ratio
+
+        function toScreenX(xMeters) { return padLeft + xMeters * scale; }
+        function toScreenY(yMeters) { return (ch - padBottom) - yMeters * scale; }
+
+        canvasScaleText.textContent = `축척: 1m ≈ ${scale.toFixed(1)}px`;
+
+        // 1. Draw Grid lines
+        ctx.strokeStyle = '#262626';
+        ctx.lineWidth = 1;
+        const step = maxDomainX > 60 ? 20 : 10;
+
+        for (let x = 0; x <= maxDomainX; x += step) {
+          const sx = toScreenX(x);
+          ctx.beginPath();
+          ctx.moveTo(sx, padTop);
+          ctx.lineTo(sx, ch - padBottom);
+          ctx.stroke();
+
+          ctx.fillStyle = '#525252';
+          ctx.font = '9px monospace';
+          ctx.fillText(x + 'm', sx - 8, ch - padBottom + 14);
+        }
+
+        for (let y = 0; y <= maxDomainY; y += step) {
+          const sy = toScreenY(y);
+          ctx.beginPath();
+          ctx.moveTo(padLeft, sy);
+          ctx.lineTo(cw - padRight, sy);
+          ctx.stroke();
+
+          ctx.fillStyle = '#525252';
+          ctx.font = '9px monospace';
+          ctx.fillText(y + 'm', 6, sy + 3);
+        }
+
+        // 2. Ground & Origin
+        ctx.strokeStyle = '#737373';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, ch - padBottom);
+        ctx.lineTo(cw - padRight, ch - padBottom);
+        ctx.stroke();
+
+        // 3. Launch Stand (h0)
+        if (p.h0 > 0) {
+          ctx.fillStyle = '#3f3f46';
+          ctx.fillRect(padLeft - 6, toScreenY(p.h0), 12, toScreenY(0) - toScreenY(p.h0));
+        }
+
+        // 4. Draw Theoretical Trajectory (Dashed Guide)
+        ctx.strokeStyle = 'rgba(129, 140, 248, 0.25)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        const steps = 80;
+        for (let i = 0; i <= steps; i++) {
+          const simT = (p.totalTime * i) / steps;
+          const px = p.v0x * simT;
+          const py = Math.max(0, p.h0 + p.v0y * simT - 0.5 * p.g * simT * simT);
+          if (i === 0) ctx.moveTo(toScreenX(px), toScreenY(py));
+          else ctx.lineTo(toScreenX(px), toScreenY(py));
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 5. Draw Trajectory History Trail
+        if (historyPoints.length > 1) {
+          ctx.strokeStyle = '#818cf8';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          historyPoints.forEach((pt, idx) => {
+            if (idx === 0) ctx.moveTo(toScreenX(pt.x), toScreenY(pt.y));
+            else ctx.lineTo(toScreenX(pt.x), toScreenY(pt.y));
+          });
+          ctx.stroke();
+        }
+
+        // 6. Current Projectile Position & Vectors
+        const currentT = Math.min(t, p.totalTime);
+        const currX = p.v0x * currentT;
+        const currY = Math.max(0, p.h0 + p.v0y * currentT - 0.5 * p.g * currentT * currentT);
+        const currVx = p.v0x;
+        const currVy = p.v0y - p.g * currentT;
+
+        const screenBallX = toScreenX(currX);
+        const screenBallY = toScreenY(currY);
+
+        liveCoord.textContent = `t: ${currentT.toFixed(2)}s | x: ${currX.toFixed(1)}m, y: ${currY.toFixed(1)}m`;
+
+        // Draw Velocity Vectors
+        if (checkVectors.checked) {
+          const vecScale = 1.8; // pixels per m/s
+
+          // Vector Drawing Helper
+          function drawArrow(fromX, fromY, vecX, vecY, color) {
+            const headlen = 6;
+            const toX = fromX + vecX;
+            const toY = fromY - vecY; // canvas Y is inverted
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
+            ctx.stroke();
+
+            // Arrow head
+            const angle = Math.atan2(-(toY - fromY), toX - fromX);
+            ctx.beginPath();
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY + headlen * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY + headlen * Math.sin(angle + Math.PI / 6));
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Components: vx (green), vy (amber), v (indigo)
+          drawArrow(screenBallX, screenBallY, currVx * vecScale, 0, '#34d399');
+          drawArrow(screenBallX, screenBallY, 0, currVy * vecScale, '#fbbf24');
+          drawArrow(screenBallX, screenBallY, currVx * vecScale, currVy * vecScale, '#a5b4fc');
+        }
+
+        // Projectile Ball
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(screenBallX, screenBallY, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#4f46e5';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      // Animation Loop
+      function animate(timestamp) {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const delta = (timestamp - lastTimestamp) / 1000;
+        lastTimestamp = timestamp;
+
+        const timeRate = checkSlowMo.checked ? 0.5 : 1.0;
+        animTime += delta * timeRate;
+
+        const p = getPhysicsParams();
+        const currX = p.v0x * animTime;
+        const currY = Math.max(0, p.h0 + p.v0y * animTime - 0.5 * p.g * animTime * animTime);
+
+        historyPoints.push({ x: currX, y: currY });
+
+        drawScene(animTime);
+
+        if (animTime < p.totalTime) {
+          animId = requestAnimationFrame(animate);
+        } else {
+          isPlaying = false;
+          btnLaunch.textContent = '다시 발사';
+          btnLaunch.classList.remove('bg-amber-600');
+          btnLaunch.classList.add('bg-stone-900');
+        }
+      }
+
+      function resetSimulation() {
+        if (animId) cancelAnimationFrame(animId);
+        isPlaying = false;
+        animTime = 0;
+        lastTimestamp = 0;
+        historyPoints = [];
+        btnLaunch.textContent = '발사 (Launch)';
+        btnLaunch.classList.remove('bg-amber-600');
+        btnLaunch.classList.add('bg-stone-900');
+        updateMetrics();
+        drawScene(0);
+      }
+
+      // Controls Event Listeners
+      [sliderV0, sliderAngle, sliderH0, sliderG].forEach(slider => {
+        slider.addEventListener('input', () => {
+          resetSimulation();
+        });
+      });
+
+      checkVectors.addEventListener('change', () => drawScene(animTime));
+
+      btnLaunch.addEventListener('click', () => {
+        if (isPlaying) {
+          // Pause
+          isPlaying = false;
+          cancelAnimationFrame(animId);
+          btnLaunch.textContent = '이어보기';
+        } else {
+          // Start / Resume
+          const p = getPhysicsParams();
+          if (animTime >= p.totalTime) {
+            animTime = 0;
+            historyPoints = [];
+          }
+          isPlaying = true;
+          lastTimestamp = 0;
+          btnLaunch.textContent = '일시정지';
+          btnLaunch.classList.remove('bg-stone-900');
+          btnLaunch.classList.add('bg-amber-600');
+          animId = requestAnimationFrame(animate);
+        }
+      });
+
+      btnReset.addEventListener('click', resetSimulation);
+
+      // Presets
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          sliderV0.value = e.target.dataset.v0;
+          sliderAngle.value = e.target.dataset.angle;
+          sliderH0.value = e.target.dataset.h0;
+          sliderG.value = e.target.dataset.g;
+          resetSimulation();
+        });
+      });
+
+      // Initial KaTeX check & Load
+      const checkKatex = setInterval(() => {
+        if (window.katex) {
+          clearInterval(checkKatex);
+          updateMetrics();
+          drawScene(0);
+        }
+      }, 50);
+    });
+  </script>
+</body>
+</html>

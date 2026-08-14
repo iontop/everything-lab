@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>삼각함수의 정의와 주기 운동의 시각화 | Everything Lab</title>
+
+  <!-- Tailwind CSS & Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <!-- Navigation Bar -->
+  <nav class="border-b border-stone-200 bg-white/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="../index.html" class="text-xs font-semibold text-stone-600 hover:text-stone-950 flex items-center gap-1">
+        <span>←</span>
+        <span>🏠 메인페이지로</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="text-xs px-2.5 py-1 rounded bg-purple-50 text-purple-700 font-medium border border-purple-100">수학 · 기하 & 해석</span>
+        <span class="text-xs px-2.5 py-1 rounded bg-stone-100 text-stone-700 font-medium border border-stone-200">단위원 · 주기 운동 · 좌표계</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-6 py-12">
+    
+    <!-- Title Section -->
+    <header class="mb-12">
+      <div class="inline-block text-xs font-semibold text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-3 py-1 mb-3">
+        수학 & 물리 융합 개념 원리
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 mb-3">
+        삼각함수의 본질: 원운동에서 주기 운동으로 🌀
+      </h1>
+      <p class="text-stone-600 text-base leading-relaxed">
+        삼각함수는 왜 삼각형을 넘어 모든 자연 과학의 핵심 언어가 되었을까요? 
+        직각삼각형의 변의 비율에서 출발하여, <strong class="text-stone-900">단위원 위의 회전 운동</strong>과 <strong class="text-stone-900">반복되는 주기 운동(파동)</strong>의 표현, 그리고 <strong class="text-stone-900">직교좌표계와 극좌표계의 변환</strong>까지 직관적으로 정복해 봅시다.
+      </p>
+    </header>
+
+    <!-- Table of Contents / Quick Jump -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10 text-xs">
+      <a href="#section-definition" class="p-3 bg-white border border-stone-200 rounded-xl hover:border-purple-300 transition-colors flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center font-bold">1</span>
+        <div>
+          <div class="font-bold text-stone-800">삼각함수의 정의</div>
+          <div class="text-stone-500">삼각형의 비에서 단위원으로</div>
+        </div>
+      </a>
+      <a href="#section-periodic" class="p-3 bg-white border border-stone-200 rounded-xl hover:border-purple-300 transition-colors flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold">2</span>
+        <div>
+          <div class="font-bold text-stone-800">주기 운동의 기술</div>
+          <div class="text-stone-500">회전 운동을 펼치면 사인파!</div>
+        </div>
+      </a>
+      <a href="#section-coordinate" class="p-3 bg-white border border-stone-200 rounded-xl hover:border-purple-300 transition-colors flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold">3</span>
+        <div>
+          <div class="font-bold text-stone-800">직교좌표와 극좌표</div>
+          <div class="text-stone-500">$(x, y) \leftrightarrow (r, \theta)$ 좌표 변환</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- SECTION 1: 삼각함수의 정의와 확장 -->
+    <section id="section-definition" class="mb-14 scroll-mt-20">
+      <div class="flex items-center gap-2 pb-2 mb-4 border-b border-stone-200">
+        <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-700 text-white">STEP 1</span>
+        <h2 class="text-xl font-bold text-stone-900">삼각비의 탄생과 단위원(Unit Circle)으로의 확장</h2>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 mb-6 shadow-sm">
+        <h3 class="text-base font-bold text-stone-900 mb-2">
+          💡 중등 삼각비(Trigonometric Ratio) $\longrightarrow$ 고등 삼각함수(Trigonometric Function)
+        </h3>
+        <p class="text-sm text-stone-600 leading-relaxed mb-6">
+          처음 삼각비는 직각삼각형에서 예각($0^\circ < \theta < 90^\circ$)에 대한 <strong>변들의 길이 비율</strong>로 정의되었습니다.
+          하지만 각도가 $90^\circ$를 넘거나 음수가 되면 직각삼각형을 만들 수 없습니다.
+          수학자들은 이를 반지름이 $1$인 <strong>단위원(Unit Circle) 위의 회전 좌표</strong>로 재정의하여 모든 실수 각도로 확장했습니다.
+        </p>
+
+        <!-- Definition Comparison Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <!-- Right Triangle View -->
+          <div class="p-5 bg-stone-50 rounded-xl border border-stone-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-stone-700 uppercase tracking-wide">1. 직각삼각형에서의 삼각비</span>
+              <span class="text-[11px] text-stone-500">$0^\circ < \theta < 90^\circ$ 한정</span>
+            </div>
+            <div class="space-y-2 text-xs text-stone-700">
+              <div class="p-2.5 bg-white rounded-lg border border-stone-100 flex items-center justify-between">
+                <span class="font-bold text-rose-600">사인 ($\sin\theta$)</span>
+                <span class="mono font-semibold">$\frac{\text{대변(높이)}}{\text{빗변}}$</span>
+              </div>
+              <div class="p-2.5 bg-white rounded-lg border border-stone-100 flex items-center justify-between">
+                <span class="font-bold text-blue-600">코사인 ($\cos\theta$)</span>
+                <span class="mono font-semibold">$\frac{\text{밑변}}{\text{빗변}}$</span>
+              </div>
+              <div class="p-2.5 bg-white rounded-lg border border-stone-100 flex items-center justify-between">
+                <span class="font-bold text-emerald-600">탄젠트 ($\tan\theta$)</span>
+                <span class="mono font-semibold">$\frac{\text{대변(높이)}}{\text{밑변}} = \frac{\sin\theta}{\cos\theta}$</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unit Circle View -->
+          <div class="p-5 bg-purple-50/60 rounded-xl border border-purple-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-purple-900 uppercase tracking-wide">2. 단위원($r=1$)에서의 삼각함수</span>
+              <span class="text-[11px] text-purple-700 font-medium">모든 실수 각도 $\theta \in \mathbb{R}$</span>
+            </div>
+            <div class="space-y-2 text-xs text-purple-950">
+              <div class="p-2.5 bg-white rounded-lg border border-purple-100 flex items-center justify-between">
+                <span class="font-bold text-blue-600">$x$좌표</span>
+                <span class="mono font-semibold">$x = \cos\theta$ (코사인은 가로 좌표)</span>
+              </div>
+              <div class="p-2.5 bg-white rounded-lg border border-purple-100 flex items-center justify-between">
+                <span class="font-bold text-rose-600">$y$좌표</span>
+                <span class="mono font-semibold">$y = \sin\theta$ (사인은 세로 좌표)</span>
+              </div>
+              <div class="p-2.5 bg-white rounded-lg border border-purple-100 flex items-center justify-between">
+                <span class="font-bold text-emerald-600">동경의 기울기</span>
+                <span class="mono font-semibold">$\tan\theta = \frac{y}{x} = \frac{\sin\theta}{\cos\theta}$</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fundamental Identity Box -->
+        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 text-center">
+          <div class="text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1">피타고라스 정리와의 필연적 결합</div>
+          <div class="text-base sm:text-lg font-bold text-stone-900 my-2">
+            $$x^2 + y^2 = 1 \iff \mathbf{\cos^2\theta + \sin^2\theta = 1}$$
+          </div>
+          <p class="text-xs text-stone-500">
+            단위원 위의 점 $P(\cos\theta, \sin\theta)$는 원의 방정식 $x^2 + y^2 = 1$을 항상 만족하므로, 어떠한 각도 $\theta$에서도 위 등식은 항상 성립합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 주기 운동의 표기 수단 -->
+    <section id="section-periodic" class="mb-14 scroll-mt-20">
+      <div class="flex items-center gap-2 pb-2 mb-4 border-b border-stone-200">
+        <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-600 text-white">STEP 2</span>
+        <h2 class="text-xl font-bold text-stone-900">삼각함수의 본질: "반복되는 주기 운동(Periodic Motion)의 수학적 표기"</h2>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 mb-6 shadow-sm">
+        <h3 class="text-base font-bold text-stone-900 mb-2">
+          💡 회전 운동을 시간에 따라 펼치면 '파동(Wave)'이 된다!
+        </h3>
+        <p class="text-sm text-stone-600 leading-relaxed mb-4">
+          원 위를 일정한 속도로 도는 물체(등속 원운동)를 옆에서 바라보면, 위아래로 반복 진동하는 <strong class="text-stone-900">단순 조화 진동(Simple Harmonic Motion)</strong>을 합니다.
+          이를 시간 축($t$)에 따라 오른쪽으로 쭉 펼쳐 기록한 그래프가 바로 <strong class="text-stone-900">사인파(Sine Wave)</strong>입니다.
+        </p>
+
+        <!-- Periodic Phenomena Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-xs">
+          <div class="p-3.5 bg-stone-50 rounded-xl border border-stone-200">
+            <div class="font-bold text-stone-900 mb-1 flex items-center gap-1.5">
+              <span>⏱️</span> 진자의 왕복 & 용수철
+            </div>
+            <p class="text-stone-600 leading-relaxed">
+              시계추의 좌우 흔들림이나 용수철에 매달린 추의 상하 진동 위치 $x(t) = A\cos(\omega t)$.
+            </p>
+          </div>
+          <div class="p-3.5 bg-stone-50 rounded-xl border border-stone-200">
+            <div class="font-bold text-stone-900 mb-1 flex items-center gap-1.5">
+              <span>⚡</span> 교류 전원 (AC)
+            </div>
+            <p class="text-stone-600 leading-relaxed">
+              발전기 코일이 자석 사이를 회전하며 생성하는 가정용 교류 전압 $V(t) = V_0 \sin(2\pi f t)$.
+            </p>
+          </div>
+          <div class="p-3.5 bg-stone-50 rounded-xl border border-stone-200">
+            <div class="font-bold text-stone-900 mb-1 flex items-center gap-1.5">
+              <span>🌊</span> 빛과 소리 (파동)
+            </div>
+            <p class="text-stone-600 leading-relaxed">
+              공기의 압축/팽창으로 전달되는 음파와 전기장·자기장이 교차 진동하는 전자기파.
+            </p>
+          </div>
+        </div>
+
+        <!-- Periodic Function Formula Box -->
+        <div class="bg-stone-900 text-white rounded-xl p-5 mb-6">
+          <div class="text-xs font-semibold text-purple-300 uppercase tracking-wider mb-2">일반적인 주기 진동의 표준 수학 공식</div>
+          <div class="text-center py-3 text-lg font-bold text-white mono">
+            $$y(t) = A \sin(\omega t + \phi) \quad \text{또는} \quad y(t) = A \cos(\omega t + \phi)$$
+          </div>
+          
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 text-xs text-center">
+            <div class="bg-stone-800/80 p-2.5 rounded-lg border border-stone-700">
+              <div class="text-purple-300 font-bold">진폭 $A$ (Amplitude)</div>
+              <div class="text-stone-300 mt-1">중심에서 최대 변위</div>
+            </div>
+            <div class="bg-stone-800/80 p-2.5 rounded-lg border border-stone-700">
+              <div class="text-cyan-300 font-bold">각진동수 $\omega$ (Angular Freq)</div>
+              <div class="text-stone-300 mt-1">초당 회전 각속도 ($\text{rad/s}$)</div>
+            </div>
+            <div class="bg-stone-800/80 p-2.5 rounded-lg border border-stone-700">
+              <div class="text-emerald-300 font-bold">주기 $T$ (Period)</div>
+              <div class="text-stone-300 mt-1">$T = \frac{2\pi}{\omega} = \frac{1}{f}$ (한 바퀴 시간)</div>
+            </div>
+            <div class="bg-stone-800/80 p-2.5 rounded-lg border border-stone-700">
+              <div class="text-amber-300 font-bold">초기 위상 $\phi$ (Phase)</div>
+              <div class="text-stone-300 mt-1">시작 시점($t=0$)의 각도</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Periodicity Proof -->
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-stone-800 text-xs leading-relaxed">
+          <span class="font-bold text-blue-900">🔄 $2\pi$의 주기성:</span> 
+          원을 한 바퀴($360^\circ = 2\pi\text{ rad}$) 돌면 원래 위치로 되돌아오므로, 임의의 정수 $n$에 대해 다음이 항상 성립합니다:
+          $$\sin(\theta + 2n\pi) = \sin\theta, \quad \cos(\theta + 2n\pi) = \cos\theta$$
+          즉, 삼각함수는 <strong>"반복되는 모든 순환 현상"을 가장 간결하고 완벽하게 기술하기 위해 존재하는 필수 도구</strong>입니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 직교좌표계와 극좌표계의 표현 -->
+    <section id="section-coordinate" class="mb-14 scroll-mt-20">
+      <div class="flex items-center gap-2 pb-2 mb-4 border-b border-stone-200">
+        <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-600 text-white">STEP 3</span>
+        <h2 class="text-xl font-bold text-stone-900">직교좌표계 vs 극좌표계에서의 삼각함수 표현</h2>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 mb-6 shadow-sm">
+        <h3 class="text-base font-bold text-stone-900 mb-2">
+          💡 평면 위의 한 점을 가리키는 두 가지 시선
+        </h3>
+        <p class="text-sm text-stone-600 leading-relaxed mb-6">
+          평면 위의 점 위치를 나타낼 때, 격자 바둑판을 따라 가로/세로로 이동하는 방식이 <strong class="text-stone-900">직교좌표계(Cartesian Coordinates)</strong>이고,
+          원점으로부터의 직선거리와 회전 각도로 나타내는 방식이 <strong class="text-stone-900">극좌표계(Polar Coordinates)</strong>입니다.
+          <strong class="text-purple-700">삼각함수는 이 두 좌표계를 이어주는 완벽한 번역기</strong> 역할을 합니다.
+        </p>
+
+        <!-- Coordinate System Side-by-Side Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <!-- Cartesian Card -->
+          <div class="p-5 bg-stone-50 border border-stone-200 rounded-xl">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-stone-800 uppercase">직교좌표계 (Cartesian)</span>
+              <span class="text-xs font-mono font-bold text-stone-900 px-2 py-0.5 bg-white rounded border border-stone-200">$(x, y)$</span>
+            </div>
+            <p class="text-xs text-stone-600 mb-3">
+              직교하는 $x$축과 $y$축을 기준으로 가로 거리 $x$, 세로 거리 $y$로 점의 위치를 나타냅니다.
+            </p>
+            <div class="p-3 bg-white rounded-lg border border-stone-200 text-xs">
+              <div class="text-stone-500 font-semibold mb-1">극좌표 $(r, \theta)$로 변환할 때:</div>
+              <div class="font-mono font-bold text-stone-900">
+                $$r = \sqrt{x^2 + y^2}$$
+                $$\theta = \arctan\left(\frac{y}{x}\right) \quad (\text{동경 각도})$$
+              </div>
+            </div>
+          </div>
+
+          <!-- Polar Card -->
+          <div class="p-5 bg-amber-50/60 border border-amber-200 rounded-xl">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-amber-900 uppercase">극좌표계 (Polar)</span>
+              <span class="text-xs font-mono font-bold text-amber-900 px-2 py-0.5 bg-white rounded border border-amber-200">$(r, \theta)$</span>
+            </div>
+            <p class="text-xs text-amber-900/80 mb-3">
+              원점($O$)으로부터의 거리 $r$과 시초선($x$축 양의 방향)과 이루는 각도 $\theta$로 점의 위치를 나타냅니다.
+            </p>
+            <div class="p-3 bg-white rounded-lg border border-amber-200 text-xs">
+              <div class="text-amber-800 font-semibold mb-1">직교좌표 $(x, y)$로 변환할 때:</div>
+              <div class="font-mono font-bold text-amber-950">
+                $$x = r \cos\theta$$
+                $$y = r \sin\theta$$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <h4 class="text-xs font-bold text-stone-700 uppercase tracking-wider mb-3">두 좌표계의 비교 및 활용 분야</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-100/70 border-b border-stone-200 text-stone-700">
+                <th class="py-2.5 px-3 font-semibold">구분</th>
+                <th class="py-2.5 px-3 font-semibold">직교좌표계 (Cartesian)</th>
+                <th class="py-2.5 px-3 font-semibold">극좌표계 (Polar)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 text-stone-600">
+              <tr class="hover:bg-stone-50">
+                <td class="py-2 px-3 font-bold text-stone-800">좌표 표현</td>
+                <td class="py-2 px-3 mono">$(x, y)$ — 가로, 세로 위치</td>
+                <td class="py-2 px-3 mono">$(r, \theta)$ — 거리, 회전각</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-2 px-3 font-bold text-stone-800">단위 격자 모양</td>
+                <td class="py-2 px-3">정사각형 격자망 (바둑판)</td>
+                <td class="py-2 px-3">동심원 및 방사선망 (거미줄)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-2 px-3 font-bold text-stone-800">원의 방정식</td>
+                <td class="py-2 px-3 mono">$x^2 + y^2 = R^2$ (이차방정식)</td>
+                <td class="py-2 px-3 mono text-purple-700 font-bold">$r = R$ (단순 상수 함수!)</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-2 px-3 font-bold text-stone-800">주요 응용 분야</td>
+                <td class="py-2 px-3">화면 픽셀 렌더링, 수평/수직 역학 운동</td>
+                <td class="py-2 px-3">행성 공전 궤도, 레이더 탐지, 회전 로봇 암</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 인터랙티브 단위원 & 주기 운동 랩 -->
+    <section id="section-simulator" class="mb-14 scroll-mt-20">
+      <div class="flex items-center gap-2 pb-2 mb-4 border-b border-stone-200">
+        <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-700 text-white">LAB</span>
+        <h2 class="text-xl font-bold text-stone-900">단위원 · 주기 운동 · 좌표 변환 실시간 시뮬레이터</h2>
+      </div>
+
+      <!-- 12-Column Responsive Grid (GUIDELINES SSOT Standard) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+        
+        <!-- Left Panel: Controls & Metrics (5 Cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          
+          <!-- Control Panel -->
+          <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+              <span class="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
+                <span>⚙️</span> 제어 컨트롤러
+              </span>
+              <!-- Play / Pause Animation Button -->
+              <button id="playBtn" class="px-3 py-1 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors flex items-center gap-1">
+                <span id="playIcon">▶</span>
+                <span id="playText">자동 회전</span>
+              </button>
+            </div>
+
+            <!-- Angle Slider (Theta) -->
+            <div>
+              <div class="flex justify-between items-center mb-1 text-xs">
+                <label for="thetaSlider" class="font-medium text-stone-700 flex items-center gap-1">
+                  회전 각도 ($\theta$)
+                </label>
+                <div class="flex items-center gap-1 mono font-semibold text-stone-900">
+                  <span id="degDisplay" class="text-purple-700">45°</span>
+                  <span class="text-stone-400">/</span>
+                  <span id="radDisplay" class="text-stone-600 text-[11px]">0.25π rad</span>
+                </div>
+              </div>
+              <input type="range" id="thetaSlider" min="0" max="360" step="1" value="45" 
+                     class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer accent-purple-600">
+              <div class="flex justify-between text-[10px] text-stone-400 mt-0.5 mono">
+                <span>0° (0)</span><span>90° (π/2)</span><span>180° (π)</span><span>270° (3π/2)</span><span>360° (2π)</span>
+              </div>
+            </div>
+
+            <!-- Radius Slider (r) -->
+            <div>
+              <div class="flex justify-between items-center mb-1 text-xs">
+                <label for="radiusSlider" class="font-medium text-stone-700">
+                  반지름 / 진폭 ($r$ or $A$)
+                </label>
+                <span class="mono font-semibold text-stone-900" id="radiusDisplay">1.00</span>
+              </div>
+              <input type="range" id="radiusSlider" min="0.5" max="1.5" step="0.05" value="1.00" 
+                     class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer accent-purple-600">
+              <div class="flex justify-between text-[10px] text-stone-400 mt-0.5 mono">
+                <span>0.50</span><span>1.00 (단위원)</span><span>1.50</span>
+              </div>
+            </div>
+
+            <!-- Rotation Speed Slider -->
+            <div>
+              <div class="flex justify-between items-center mb-1 text-xs">
+                <label for="speedSlider" class="font-medium text-stone-700">회전 각속도 ($\omega$)</label>
+                <span class="mono font-semibold text-stone-900" id="speedDisplay">1.0×</span>
+              </div>
+              <input type="range" id="speedSlider" min="0.2" max="3.0" step="0.1" value="1.0" 
+                     class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer accent-purple-600">
+            </div>
+
+            <!-- Quick Angle Preset Buttons -->
+            <div class="pt-1">
+              <div class="text-[11px] text-stone-500 mb-1.5">특수각 바로가기:</div>
+              <div class="grid grid-cols-4 gap-1.5 text-[11px]">
+                <button class="preset-btn py-1 px-1 bg-stone-100 hover:bg-purple-100 rounded text-stone-800 font-mono transition-colors" data-angle="30">30° (π/6)</button>
+                <button class="preset-btn py-1 px-1 bg-purple-100 text-purple-900 font-bold rounded font-mono transition-colors" data-angle="45">45° (π/4)</button>
+                <button class="preset-btn py-1 px-1 bg-stone-100 hover:bg-purple-100 rounded text-stone-800 font-mono transition-colors" data-angle="60">60° (π/3)</button>
+                <button class="preset-btn py-1 px-1 bg-stone-100 hover:bg-purple-100 rounded text-stone-800 font-mono transition-colors" data-angle="90">90° (π/2)</button>
+                <button class="preset-btn py-1 px-1 bg-stone-100 hover:bg-purple-100 rounded text-stone-800 font-mono transition-colors" data-angle="180">180° (π)</button>
+                <button class="preset-btn py-1 px-1 bg-stone-100 hover:bg-purple-100 rounded text-stone-800 font-mono transition-colors" data-angle="270">270° (3π/2)</button>
+                <button class="preset-btn py-1 px-1 bg-stone-100 hover:bg-purple-100 rounded text-stone-800 font-mono transition-colors" data-angle="0">0° (0)</button>
+                <button class="preset-btn py-1 px-1 bg-stone-100 hover:bg-purple-100 rounded text-stone-800 font-mono transition-colors" data-angle="360">360° (2π)</button>
+              </div>
+            </div>
+
+            <!-- Wave Display Toggles -->
+            <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-xs">
+              <span class="text-stone-600 font-medium">파동 표시:</span>
+              <div class="flex items-center gap-3">
+                <label class="flex items-center gap-1 cursor-pointer">
+                  <input type="checkbox" id="toggleSin" checked class="rounded text-rose-600 focus:ring-rose-500">
+                  <span class="text-rose-600 font-bold">$\sin$ (파동)</span>
+                </label>
+                <label class="flex items-center gap-1 cursor-pointer">
+                  <input type="checkbox" id="toggleCos" checked class="rounded text-blue-600 focus:ring-blue-500">
+                  <span class="text-blue-600 font-bold">$\cos$ (파동)</span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Real-Time Metric Output Cards (GUIDELINES Pattern) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 text-center">
+            <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+              <div class="text-[10px] text-blue-600 font-bold uppercase tracking-wider mb-0.5">$\cos\theta$ ($x$축 성분)</div>
+              <div class="text-base font-bold mono text-blue-700" id="metricCos">+0.707</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+              <div class="text-[10px] text-rose-600 font-bold uppercase tracking-wider mb-0.5">$\sin\theta$ ($y$축 성분)</div>
+              <div class="text-base font-bold mono text-rose-700" id="metricSin">+0.707</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+              <div class="text-[10px] text-stone-500 uppercase tracking-wider mb-0.5">직교좌표 $(x, y)$</div>
+              <div class="text-xs font-bold mono text-stone-900 truncate" id="metricCartesian">(0.71, 0.71)</div>
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+              <div class="text-[10px] text-purple-700 uppercase tracking-wider mb-0.5">극좌표 $(r, \theta)$</div>
+              <div class="text-xs font-bold mono text-purple-900 truncate" id="metricPolar">(1.00, 45°)</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Panel: Canvas / Interactive Viewport (7 Cols) -->
+        <div class="lg:col-span-7 bg-stone-950 rounded-xl p-4 border border-stone-800 flex flex-col justify-between shadow-inner">
+          <div class="flex items-center justify-between mb-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-stone-900 text-stone-300 border border-stone-700">
+                <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+                실시간 회전 $\rightarrow$ 파동 전개 뷰
+              </span>
+            </div>
+            <div class="text-[11px] text-stone-400 mono">
+              <span class="text-blue-400">■ x=cosθ</span> &nbsp; <span class="text-rose-400">■ y=sinθ</span>
+            </div>
+          </div>
+
+          <div class="relative w-full h-80 sm:h-96 bg-stone-900/90 rounded-lg overflow-hidden border border-stone-800">
+            <canvas id="simCanvas" class="w-full h-full"></canvas>
+          </div>
+
+          <div class="mt-2.5 flex items-center justify-between text-[11px] text-stone-400">
+            <span>좌측: 단위원 회전 $(r, \theta)$</span>
+            <span>우측: 실시간 시간축 파동 $y(t)=\sin\theta, x(t)=\cos\theta$</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Live KaTeX Derivation / Transformation Panel -->
+      <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-4">
+        <h3 class="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-2">
+          <span>🔍</span> 실시간 좌표 변환 및 삼각함수 값 계산기
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <!-- Step 1: Angle & Radian -->
+          <div class="p-3.5 bg-stone-50 rounded-lg border border-stone-200 space-y-1.5">
+            <div class="text-stone-500 font-medium">1. 각도와 라디안 변환</div>
+            <div class="text-sm font-bold text-purple-700 mono" id="calcAngleBox">
+              $\theta = 45^\circ = \frac{\pi}{4}\text{ rad} \approx 0.785$
+            </div>
+            <p class="text-[11px] text-stone-500">호도법: $\text{rad} = \text{deg} \times \frac{\pi}{180}$</p>
+          </div>
+
+          <!-- Step 2: Coordinate Translation -->
+          <div class="p-3.5 bg-stone-50 rounded-lg border border-stone-200 space-y-1.5">
+            <div class="text-stone-500 font-medium">2. 극좌표 $\rightarrow$ 직교좌표 변환</div>
+            <div class="text-sm font-bold text-stone-900 mono" id="calcCoordBox">
+              $x = 1.00\cos(45^\circ) = 0.707$<br>
+              $y = 1.00\sin(45^\circ) = 0.707$
+            </div>
+            <p class="text-[11px] text-stone-500">$x=r\cos\theta, \ y=r\sin\theta$ 공식 적용</p>
+          </div>
+
+          <!-- Step 3: Identity Verification -->
+          <div class="p-3.5 bg-stone-50 rounded-lg border border-stone-200 space-y-1.5">
+            <div class="text-stone-500 font-medium">3. 피타고라스 단위원 항등식 검증</div>
+            <div class="text-sm font-bold text-emerald-700 mono" id="calcIdentityBox">
+              $0.707^2 + 0.707^2 = 1.000$
+            </div>
+            <p class="text-[11px] text-stone-500">$x^2 + y^2 = r^2 = 1^2$ 항등식 만족</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION 5: 실전 퀴즈 (Interactive Quiz) -->
+    <section id="section-quiz" class="mb-14 scroll-mt-20">
+      <div class="flex items-center gap-2 pb-2 mb-4 border-b border-stone-200">
+        <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-700 text-white">QUIZ</span>
+        <h2 class="text-xl font-bold text-stone-900">개념 확인 실전 퀴즈</h2>
+      </div>
+
+      <div class="space-y-4">
+        
+        <!-- Quiz 1 -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">문제 1</span>
+            <span class="text-xs text-stone-400">단위원 좌표와 삼각함수</span>
+          </div>
+          <p class="text-sm text-stone-800 font-medium mb-3">
+            단위원($r=1$) 위의 점 $P$의 회전각이 $\theta = 150^\circ$ ($\frac{5\pi}{6}\text{ rad}$)일 때, 점 $P$의 직교좌표 $(x, y)$는 무엇일까요?
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs mb-3">
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="1" data-ans="wrong">$(\frac{1}{2}, \frac{\sqrt{3}}{2})$</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="1" data-ans="correct">$(-\frac{\sqrt{3}}{2}, \frac{1}{2})$</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="1" data-ans="wrong">$(-\frac{1}{2}, \frac{\sqrt{3}}{2})$</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="1" data-ans="wrong">$(-\frac{\sqrt{3}}{2}, -\frac{1}{2})$</button>
+          </div>
+          <div id="quiz-feedback-1" class="hidden p-3 rounded-lg text-xs bg-stone-50 border border-stone-200 text-stone-700 leading-relaxed"></div>
+        </div>
+
+        <!-- Quiz 2 -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">문제 2</span>
+            <span class="text-xs text-stone-400">주기 운동의 주기와 진폭</span>
+          </div>
+          <p class="text-sm text-stone-800 font-medium mb-3">
+            어떤 전자기파 신호의 전압이 $V(t) = 5 \sin(100\pi t)$로 주어집니다. 이 신호의 진폭($A$)과 주기($T$)는 각각 얼마일까요?
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs mb-3">
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="2" data-ans="wrong">진폭 5, 주기 100초</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="2" data-ans="correct">진폭 5, 주기 0.02초 ($1/50$초)</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="2" data-ans="wrong">진폭 10, 주기 0.01초</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="2" data-ans="wrong">진폭 5, 주기 $50\pi$초</button>
+          </div>
+          <div id="quiz-feedback-2" class="hidden p-3 rounded-lg text-xs bg-stone-50 border border-stone-200 text-stone-700 leading-relaxed"></div>
+        </div>
+
+        <!-- Quiz 3 -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">문제 3</span>
+            <span class="text-xs text-stone-400">극좌표 $\rightarrow$ 직교좌표 변환</span>
+          </div>
+          <p class="text-sm text-stone-800 font-medium mb-3">
+            극좌표계에서 한 레이더 목표물의 위치가 $(r=2, \theta=\frac{\pi}{3} = 60^\circ)$로 탐지되었습니다. 이 위치를 직교좌표 $(x, y)$로 나타내면?
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs mb-3">
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="3" data-ans="wrong">$(\sqrt{3}, 1)$</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="3" data-ans="correct">$(1, \sqrt{3})$</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="3" data-ans="wrong">$(2, 2\sqrt{3})$</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700 mono" data-q="3" data-ans="wrong">$(\sqrt{2}, \sqrt{2})$</button>
+          </div>
+          <div id="quiz-feedback-3" class="hidden p-3 rounded-lg text-xs bg-stone-50 border border-stone-200 text-stone-700 leading-relaxed"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SUMMARY CHEAT SHEET -->
+    <section class="bg-stone-900 text-white rounded-2xl p-6 sm:p-8">
+      <div class="text-xs font-bold text-purple-400 uppercase tracking-widest mb-2">Summary Cheat Sheet</div>
+      <h3 class="text-xl font-bold mb-4">삼각함수 & 주기 운동 핵심 3줄 요약</h3>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+        <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+          <div class="text-rose-400 font-bold text-sm mb-1">1. 단위원 정의 ($x=\cos\theta, y=\sin\theta$)</div>
+          <p class="text-stone-300 leading-relaxed">
+            단위원 위의 점의 $x$좌표는 $\cos\theta$, $y$좌표는 $\sin\theta$이며, 원의 방정식에 의해 항상 $\cos^2\theta + \sin^2\theta = 1$입니다.
+          </p>
+        </div>
+        <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+          <div class="text-cyan-300 font-bold text-sm mb-1">2. 주기 운동의 본질 (원운동 $\rightarrow$ 파동)</div>
+          <p class="text-stone-300 leading-relaxed">
+            원운동의 $y$축 투영은 단순 조화 진동이며, 시간축에 펼치면 $y=A\sin(\omega t)$ 파동이 됩니다. 주기 $T = \frac{2\pi}{\omega}$.
+          </p>
+        </div>
+        <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+          <div class="text-purple-300 font-bold text-sm mb-1">3. 좌표계의 다리 ($x=r\cos\theta, y=r\sin\theta$)</div>
+          <p class="text-stone-300 leading-relaxed">
+            삼각함수는 직교좌표 $(x, y)$와 극좌표 $(r, \theta)$를 자유롭게 오가게 해주는 핵심 변환 공식입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 py-8 text-center text-xs text-stone-400 mt-16">
+    <p>Everything Lab · 아빠카드 웹버전</p>
+  </footer>
+
+  <!-- Scripts for Simulation, Canvases, and Interactions -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Elements
+      const thetaSlider = document.getElementById('thetaSlider');
+      const radiusSlider = document.getElementById('radiusSlider');
+      const speedSlider = document.getElementById('speedSlider');
+      const degDisplay = document.getElementById('degDisplay');
+      const radDisplay = document.getElementById('radDisplay');
+      const radiusDisplay = document.getElementById('radiusDisplay');
+      const speedDisplay = document.getElementById('speedDisplay');
+      const playBtn = document.getElementById('playBtn');
+      const playIcon = document.getElementById('playIcon');
+      const playText = document.getElementById('playText');
+
+      const toggleSin = document.getElementById('toggleSin');
+      const toggleCos = document.getElementById('toggleCos');
+
+      const metricCos = document.getElementById('metricCos');
+      const metricSin = document.getElementById('metricSin');
+      const metricCartesian = document.getElementById('metricCartesian');
+      const metricPolar = document.getElementById('metricPolar');
+
+      const calcAngleBox = document.getElementById('calcAngleBox');
+      const calcCoordBox = document.getElementById('calcCoordBox');
+      const calcIdentityBox = document.getElementById('calcIdentityBox');
+
+      const canvas = document.getElementById('simCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // 2. State
+      let isPlaying = false;
+      let angleDeg = 45;
+      let radius = 1.0;
+      let speed = 1.0;
+      let lastTime = 0;
+
+      // Special angle pi fraction helper
+      function getPiFraction(deg) {
+        const d = ((deg % 360) + 360) % 360;
+        if (d === 0) return '0\\text{ rad}';
+        if (d === 30) return '\\frac{\\pi}{6}\\text{ rad}';
+        if (d === 45) return '\\frac{\\pi}{4}\\text{ rad}';
+        if (d === 60) return '\\frac{\\pi}{3}\\text{ rad}';
+        if (d === 90) return '\\frac{\\pi}{2}\\text{ rad}';
+        if (d === 120) return '\\frac{2\\pi}{3}\\text{ rad}';
+        if (d === 135) return '\\frac{3\\pi}{4}\\text{ rad}';
+        if (d === 150) return '\\frac{5\\pi}{6}\\text{ rad}';
+        if (d === 180) return '\\pi\\text{ rad}';
+        if (d === 210) return '\\frac{7\\pi}{6}\\text{ rad}';
+        if (d === 225) return '\\frac{5\\pi}{4}\\text{ rad}';
+        if (d === 240) return '\\frac{4\\pi}{3}\\text{ rad}';
+        if (d === 270) return '\\frac{3\\pi}{2}\\text{ rad}';
+        if (d === 300) return '\\frac{5\\pi}{3}\\text{ rad}';
+        if (d === 315) return '\\frac{7\\pi}{4}\\text{ rad}';
+        if (d === 330) return '\\frac{11\\pi}{6}\\text{ rad}';
+        if (d === 360) return '2\\pi\\text{ rad}';
+        const frac = (d / 180).toFixed(2);
+        return `${frac}\\pi\\text{ rad}`;
+      }
+
+      function updateUI() {
+        const rad = (angleDeg * Math.PI) / 180;
+        const cosVal = Math.cos(rad);
+        const sinVal = Math.sin(rad);
+        const x = radius * cosVal;
+        const y = radius * sinVal;
+
+        degDisplay.textContent = `${Math.round(angleDeg)}°`;
+        radDisplay.textContent = `${(angleDeg / 180).toFixed(2)}π rad`;
+        radiusDisplay.textContent = radius.toFixed(2);
+        speedDisplay.textContent = `${speed.toFixed(1)}×`;
+
+        metricCos.textContent = (cosVal >= 0 ? '+' : '') + cosVal.toFixed(3);
+        metricSin.textContent = (sinVal >= 0 ? '+' : '') + sinVal.toFixed(3);
+        metricCartesian.textContent = `(${x.toFixed(2)}, ${y.toFixed(2)})`;
+        metricPolar.textContent = `(${radius.toFixed(2)}, ${Math.round(angleDeg)}°)`;
+
+        // Update live KaTeX boxes
+        const piFrac = getPiFraction(Math.round(angleDeg));
+        calcAngleBox.innerHTML = `$\\theta = ${Math.round(angleDeg)}^\\circ = ${piFrac} \\approx ${rad.toFixed(3)}$`;
+        calcCoordBox.innerHTML = `$x = ${radius.toFixed(2)}\\cos(${Math.round(angleDeg)}^\\circ) = ${x.toFixed(3)}$<br>$y = ${radius.toFixed(2)}\\sin(${Math.round(angleDeg)}^\\circ) = ${y.toFixed(3)}$`;
+        calcIdentityBox.innerHTML = `$${cosVal.toFixed(3)}^2 + ${sinVal.toFixed(3)}^2 = ${(cosVal*cosVal + sinVal*sinVal).toFixed(3)} = 1.000$`;
+
+        if (window.renderMathInElement) {
+          renderMathInElement(calcAngleBox, {delimiters: [{left: '$', right: '$', display: false}]});
+          renderMathInElement(calcCoordBox, {delimiters: [{left: '$', right: '$', display: false}]});
+          renderMathInElement(calcIdentityBox, {delimiters: [{left: '$', right: '$', display: false}]});
+        }
+      }
+
+      // Canvas Drawing Loop
+      function draw() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        
+        if (canvas.width !== rect.width * dpr || canvas.height !== rect.height * dpr) {
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          ctx.scale(dpr, dpr);
+        }
+
+        const w = rect.width;
+        const h = rect.height;
+
+        ctx.clearRect(0, 0, w, h);
+
+        const circleCenterX = Math.min(w * 0.32, 140);
+        const circleCenterY = h / 2;
+        const maxCircleRadius = Math.min(circleCenterX - 25, (h / 2) - 30);
+        const circleR = maxCircleRadius * (radius / 1.5);
+
+        const rad = (angleDeg * Math.PI) / 180;
+        const px = circleCenterX + circleR * Math.cos(rad);
+        const py = circleCenterY - circleR * Math.sin(rad);
+
+        // 1. Draw Grid Background for Wave Area
+        const waveStartX = circleCenterX + maxCircleRadius + 30;
+        const waveWidth = w - waveStartX - 20;
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.lineWidth = 1;
+        for (let y = circleCenterY - maxCircleRadius; y <= circleCenterY + maxCircleRadius; y += maxCircleRadius / 2) {
+          ctx.beginPath();
+          ctx.moveTo(20, y);
+          ctx.lineTo(w - 10, y);
+          ctx.stroke();
+        }
+
+        // 2. Draw Unit Circle Center Axes
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.lineWidth = 1;
+        // Circle X-Axis
+        ctx.beginPath();
+        ctx.moveTo(circleCenterX - maxCircleRadius - 15, circleCenterY);
+        ctx.lineTo(circleCenterX + maxCircleRadius + 15, circleCenterY);
+        ctx.stroke();
+        // Circle Y-Axis
+        ctx.beginPath();
+        ctx.moveTo(circleCenterX, circleCenterY - maxCircleRadius - 15);
+        ctx.lineTo(circleCenterX, circleCenterY + maxCircleRadius + 15);
+        ctx.stroke();
+
+        // 3. Draw Unit Circle
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.4)'; // Purple
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(circleCenterX, circleCenterY, circleR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Unit Circle labels
+        ctx.fillStyle = '#a8a29e';
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('+1', circleCenterX + circleR, circleCenterY + 12);
+        ctx.fillText('-1', circleCenterX - circleR, circleCenterY + 12);
+        ctx.fillText('+1', circleCenterX - 12, circleCenterY - circleR + 3);
+        ctx.fillText('-1', circleCenterX - 12, circleCenterY + circleR + 3);
+
+        // 4. Draw Triangle Components inside Circle
+        // Horizontal Leg (cos, blue)
+        ctx.strokeStyle = '#3b82f6'; // Blue
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(circleCenterX, circleCenterY);
+        ctx.lineTo(px, circleCenterY);
+        ctx.stroke();
+
+        // Vertical Leg (sin, red)
+        ctx.strokeStyle = '#f43f5e'; // Rose
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(px, circleCenterY);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+
+        // Radius Vector (Hypotenuse, purple)
+        ctx.strokeStyle = '#c084fc';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(circleCenterX, circleCenterY);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+
+        // Angle Arc
+        ctx.strokeStyle = 'rgba(234, 179, 8, 0.8)'; // Amber
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(circleCenterX, circleCenterY, 18, 0, -rad, true);
+        ctx.stroke();
+
+        // Moving Point P
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#a855f7';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // 5. Draw Waves on the Right
+        if (waveWidth > 40) {
+          // Wave Center Axis (Time t)
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(waveStartX, circleCenterY);
+          ctx.lineTo(waveStartX + waveWidth, circleCenterY);
+          ctx.stroke();
+
+          // Axis markers (0, pi, 2pi)
+          ctx.fillStyle = '#78716c';
+          ctx.font = '10px JetBrains Mono, monospace';
+          ctx.fillText('0', waveStartX, circleCenterY + 12);
+          ctx.fillText('π', waveStartX + waveWidth / 2, circleCenterY + 12);
+          ctx.fillText('2π', waveStartX + waveWidth, circleCenterY + 12);
+
+          const samples = 100;
+          
+          // Draw Cosine Wave (Blue)
+          if (toggleCos.checked) {
+            ctx.strokeStyle = 'rgba(59, 130, 246, 0.7)';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            for (let i = 0; i <= samples; i++) {
+              const currentT = (i / samples) * (Math.PI * 2);
+              const sampleX = waveStartX + (i / samples) * waveWidth;
+              const sampleY = circleCenterY - circleR * Math.cos(currentT);
+              if (i === 0) ctx.moveTo(sampleX, sampleY);
+              else ctx.lineTo(sampleX, sampleY);
+            }
+            ctx.stroke();
+          }
+
+          // Draw Sine Wave (Rose)
+          if (toggleSin.checked) {
+            ctx.strokeStyle = '#f43f5e';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            for (let i = 0; i <= samples; i++) {
+              const currentT = (i / samples) * (Math.PI * 2);
+              const sampleX = waveStartX + (i / samples) * waveWidth;
+              const sampleY = circleCenterY - circleR * Math.sin(currentT);
+              if (i === 0) ctx.moveTo(sampleX, sampleY);
+              else ctx.lineTo(sampleX, sampleY);
+            }
+            ctx.stroke();
+          }
+
+          // Current Time marker on wave
+          const normAngle = ((rad % (Math.PI * 2)) + (Math.PI * 2)) % (Math.PI * 2);
+          const currentWaveX = waveStartX + (normAngle / (Math.PI * 2)) * waveWidth;
+          const currentWaveSinY = circleCenterY - circleR * Math.sin(normAngle);
+          const currentWaveCosY = circleCenterY - circleR * Math.cos(normAngle);
+
+          // Horizontal Connecting Tracking Line (from Circle P to Wave Point)
+          if (toggleSin.checked) {
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = 'rgba(244, 63, 94, 0.5)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(currentWaveX, currentWaveSinY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Dot on Sine wave
+            ctx.fillStyle = '#f43f5e';
+            ctx.beginPath();
+            ctx.arc(currentWaveX, currentWaveSinY, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (toggleCos.checked) {
+            ctx.fillStyle = '#3b82f6';
+            ctx.beginPath();
+            ctx.arc(currentWaveX, currentWaveCosY, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Vertical Cursor Line across wave
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+          ctx.setLineDash([2, 2]);
+          ctx.beginPath();
+          ctx.moveTo(currentWaveX, circleCenterY - maxCircleRadius - 10);
+          ctx.lineTo(currentWaveX, circleCenterY + maxCircleRadius + 10);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+
+      // Animation Frame
+      function animate(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const dt = (timestamp - lastTime) / 1000;
+        lastTime = timestamp;
+
+        if (isPlaying) {
+          angleDeg = (angleDeg + speed * 45 * dt) % 360;
+          thetaSlider.value = angleDeg;
+          updateUI();
+        }
+
+        draw();
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+
+      // Event Listeners
+      thetaSlider.addEventListener('input', (e) => {
+        angleDeg = parseFloat(e.target.value);
+        updateUI();
+      });
+
+      radiusSlider.addEventListener('input', (e) => {
+        radius = parseFloat(e.target.value);
+        updateUI();
+      });
+
+      speedSlider.addEventListener('input', (e) => {
+        speed = parseFloat(e.target.value);
+        updateUI();
+      });
+
+      playBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          playBtn.classList.remove('bg-purple-600', 'hover:bg-purple-700');
+          playBtn.classList.add('bg-rose-600', 'hover:bg-rose-700');
+          playIcon.textContent = '⏸';
+          playText.textContent = '정지';
+        } else {
+          playBtn.classList.remove('bg-rose-600', 'hover:bg-rose-700');
+          playBtn.classList.add('bg-purple-600', 'hover:bg-purple-700');
+          playIcon.textContent = '▶';
+          playText.textContent = '자동 회전';
+        }
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach(b => {
+            b.classList.remove('bg-purple-100', 'text-purple-900', 'font-bold');
+            b.classList.add('bg-stone-100', 'text-stone-800');
+          });
+          btn.classList.add('bg-purple-100', 'text-purple-900', 'font-bold');
+          btn.classList.remove('bg-stone-100', 'text-stone-800');
+          
+          angleDeg = parseFloat(btn.dataset.angle);
+          thetaSlider.value = angleDeg;
+          updateUI();
+        });
+      });
+
+      toggleSin.addEventListener('change', draw);
+      toggleCos.addEventListener('change', draw);
+
+      window.addEventListener('resize', draw);
+      updateUI();
+      setTimeout(draw, 100);
+
+      // 4. Quiz Logic with KaTeX rendering
+      const quizFeedback = {
+        1: {
+          correct: "🎉 정답입니다! $150^\\circ$는 제2사분면 각도입니다. 단위원 좌표 $(x, y) = (\\cos 150^\\circ, \\sin 150^\\circ) = (-\\frac{\\sqrt{3}}{2}, \\frac{1}{2})$ 입니다. 제2사분면에서는 $x < 0, y > 0$입니다.",
+          wrong: "💡 아쉬워요! $150^\\circ$는 제2사분면에 위치하므로 $x$좌표인 $\\cos 150^\\circ = -\\cos 30^\\circ = -\\frac{\\sqrt{3}}{2}$, $y$좌표인 $\\sin 150^\\circ = \\sin 30^\\circ = \\frac{1}{2}$가 됩니다."
+        },
+        2: {
+          correct: "🎉 정답입니다! $V(t) = A\\sin(\\omega t)$ 형태에서 진폭 $A=5$, 각진동수 $\\omega = 100\\pi\\text{ rad/s}$입니다. 주기는 $T = \\frac{2\\pi}{\\omega} = \\frac{2\\pi}{100\\pi} = \\frac{1}{50} = 0.02\\text{초}$가 됩니다.",
+          wrong: "💡 다시 계산해볼까요? 주기 공식은 $T = \\frac{2\\pi}{\\omega}$입니다. 여기서 $\\omega = 100\\pi$이므로 $T = \\frac{2\\pi}{100\\pi} = 0.02\\text{초}$이고, 앞의 계수 5가 최대 진폭 $A$입니다."
+        },
+        3: {
+          correct: "🎉 정답입니다! 직교좌표 변환 공식 $x = r\\cos\\theta = 2\\cos(60^\\circ) = 2 \\times \\frac{1}{2} = 1$, $y = r\\sin\\theta = 2\\sin(60^\\circ) = 2 \\times \\frac{\\sqrt{3}}{2} = \\sqrt{3}$입니다. 따라서 $(1, \\sqrt{3})$이 됩니다.",
+          wrong: "💡 좌표 변환 공식을 적용해 보세요. $x = r\\cos\\theta = 2\\cos 60^\\circ = 1$, $y = r\\sin\\theta = 2\\sin 60^\\circ = \\sqrt{3}$이므로 점의 좌표는 $(1, \\sqrt{3})$입니다."
+        }
+      };
+
+      document.querySelectorAll('.quiz-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qNum = btn.dataset.q;
+          const isCorrect = btn.dataset.ans === 'correct';
+          const fbEl = document.getElementById(`quiz-feedback-${qNum}`);
+
+          const siblings = btn.parentElement.querySelectorAll('.quiz-btn');
+          siblings.forEach(s => {
+            s.classList.remove('bg-emerald-600', 'bg-red-600', 'text-white');
+            s.classList.add('bg-stone-50', 'text-stone-700');
+          });
+
+          if (isCorrect) {
+            btn.classList.remove('bg-stone-50', 'text-stone-700');
+            btn.classList.add('bg-emerald-600', 'text-white');
+            fbEl.className = "p-3.5 rounded-lg text-xs bg-emerald-50 border border-emerald-200 text-emerald-950 leading-relaxed block mt-3";
+            fbEl.innerHTML = quizFeedback[qNum].correct;
+          } else {
+            btn.classList.remove('bg-stone-50', 'text-stone-700');
+            btn.classList.add('bg-rose-50', 'border', 'border-rose-200', 'text-rose-950', 'leading-relaxed', 'block', 'mt-3');
+            fbEl.innerHTML = quizFeedback[qNum].wrong;
+          }
+
+          if (window.renderMathInElement) {
+            renderMathInElement(fbEl, {delimiters: [{left: '$', right: '$', display: false}]});
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

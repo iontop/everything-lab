@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>별의 밝기 등급과 거리 (입문편) | Everything Lab</title>
+  
+    <!-- Tailwind CSS & Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <!-- Navigation Bar -->
+  <nav class="border-b border-stone-200 bg-white/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="../index.html" class="text-xs font-semibold text-stone-600 hover:text-stone-950 flex items-center gap-1">
+      <span>←</span>
+      <span>🏠 메인페이지로</span>
+      </a>
+      <div class="flex items-center gap-2">
+        <span class="text-xs px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-medium">과학</span>
+        <span class="text-xs px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-medium">입문편 · 로그 No!</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-6 py-12">
+    
+    <!-- Title Section -->
+    <header class="mb-12">
+      <div class="inline-block text-xs font-semibold text-blue-600 bg-blue-50 border border-blue-100 rounded-full px-3 py-1 mb-3">
+        중·고등 공통 기초 천문학
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 mb-3">
+        별의 밝기 등급과 거리의 비밀 🌟
+      </h1>
+      <p class="text-stone-600 text-base leading-relaxed">
+        복잡한 로그($\log$) 공식 없이, 오직 <strong class="text-stone-900">"2.5배 규칙"</strong>과 <strong class="text-stone-900">"거리의 역제곱(제곱 반비례)"</strong>만으로 별의 등급과 거리를 완벽하게 마스터해 봅시다!
+      </p>
+    </header>
+
+    <!-- Table of Contents / Quick Jump -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10 text-xs">
+      <a href="#section-magnitude" class="p-3 bg-white border border-stone-200 rounded-xl hover:border-stone-400 transition-colors flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold">1</span>
+        <div>
+          <div class="font-bold text-stone-800">1등급 = 2.5배</div>
+          <div class="text-stone-500">5등급 차이는 딱 100배!</div>
+        </div>
+      </a>
+      <a href="#section-inversesquare" class="p-3 bg-white border border-stone-200 rounded-xl hover:border-stone-400 transition-colors flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold">2</span>
+        <div>
+          <div class="font-bold text-stone-800">거리의 역제곱 법칙</div>
+          <div class="text-stone-500">거리가 2배면 밝기는 1/4</div>
+        </div>
+      </a>
+      <a href="#section-simulator" class="p-3 bg-white border border-stone-200 rounded-xl hover:border-stone-400 transition-colors flex items-center gap-2">
+        <span class="w-6 h-6 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center font-bold">3</span>
+        <div>
+          <div class="font-bold text-stone-800">우주 인터랙티브 실험실</div>
+          <div class="text-stone-500">직접 별을 움직여보기</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- SECTION 1: 등급과 2.5배 규칙 -->
+    <section id="section-magnitude" class="mb-14 scroll-mt-20">
+      <div class="flex items-center gap-2 pb-2 mb-4 border-b border-stone-200">
+        <span class="text-xs font-bold px-2 py-0.5 rounded bg-stone-900 text-white">STEP 1</span>
+        <h2 class="text-xl font-bold text-stone-900">별의 등급과 2.5배의 규칙 (포그슨의 발견)</h2>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 mb-6 shadow-sm">
+        <h3 class="text-base font-bold text-stone-900 mb-2 flex items-center gap-2">
+          💡 첫 번째 약속: "숫자가 작을수록 더 밝은 별!"
+        </h3>
+        <p class="text-sm text-stone-600 leading-relaxed mb-4">
+          달리기 시합에서 1등이 6등보다 잘한 것처럼, 별의 밝기도 <strong class="text-stone-900">등급 숫자가 작을수록(또는 마이너스일수록) 더 밝습니다.</strong>
+        </p>
+
+        <div class="bg-stone-50 rounded-xl p-4 border border-stone-100 mb-6">
+          <div class="text-xs font-semibold text-stone-500 uppercase tracking-wider mb-2">핵심 공식 (로그 없이 표현하기)</div>
+          <div class="text-center py-2 space-y-2">
+            <div class="text-lg font-bold text-stone-800">
+              $$\text{1등급 차이} \approx 2.5\text{배 밝기 차이} \quad (2.512\text{배})$$
+            </div>
+            <div class="text-sm text-stone-600">
+              $$\text{5등급 차이} = 2.512 \times 2.512 \times 2.512 \times 2.512 \times 2.512 \approx \mathbf{100\text{배}}$$
+            </div>
+          </div>
+          <p class="text-xs text-stone-500 text-center mt-2">
+            즉, <strong>$\Delta m$ 등급 차이</strong>가 나면 밝기는 $2.512^{\Delta m}$배 (2.5를 $\Delta m$번 곱한 것) 차이가 납니다!
+          </p>
+        </div>
+
+        <!-- Multiplication Table -->
+        <h4 class="text-xs font-bold text-stone-700 uppercase tracking-wider mb-3">등급 차이에 따른 밝기 배율표</h4>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-100/70 border-b border-stone-200 text-stone-700">
+                <th class="py-2.5 px-3 font-semibold">등급 차이 ($\Delta m$)</th>
+                <th class="py-2.5 px-3 font-semibold">계산 과정 (거듭제곱)</th>
+                <th class="py-2.5 px-3 font-semibold">밝기 차이</th>
+                <th class="py-2.5 px-3 font-semibold">기억하기 쉬운 팁</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 text-stone-600">
+              <tr class="hover:bg-stone-50">
+                <td class="py-2 px-3 font-bold text-stone-800">1등급 차</td>
+                <td class="py-2 px-3 mono">$2.512^1$</td>
+                <td class="py-2 px-3 font-semibold text-amber-600">약 2.5배</td>
+                <td class="py-2 px-3">기본 단위</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-2 px-3 font-bold text-stone-800">2등급 차</td>
+                <td class="py-2 px-3 mono">$2.512^2 \approx 2.5 \times 2.5$</td>
+                <td class="py-2 px-3 font-semibold text-amber-600">약 6.3배</td>
+                <td class="py-2 px-3">$2.5 \times 2.5 = 6.25 \approx 6.3$</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-2 px-3 font-bold text-stone-800">3등급 차</td>
+                <td class="py-2 px-3 mono">$2.512^3 \approx 6.3 \times 2.5$</td>
+                <td class="py-2 px-3 font-semibold text-amber-600">약 16배</td>
+                <td class="py-2 px-3">$6.3 \times 2.5 \approx 15.8 \approx 16$</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-2 px-3 font-bold text-stone-800">4등급 차</td>
+                <td class="py-2 px-3 mono">$2.512^4 \approx 16 \times 2.5$</td>
+                <td class="py-2 px-3 font-semibold text-amber-600">약 40배</td>
+                <td class="py-2 px-3">$16 \times 2.5 = 40$</td>
+              </tr>
+              <tr class="bg-amber-50/50 hover:bg-amber-50">
+                <td class="py-2 px-3 font-bold text-amber-900">5등급 차 👑</td>
+                <td class="py-2 px-3 mono text-amber-900">$2.512^5 \approx 40 \times 2.5$</td>
+                <td class="py-2 px-3 font-bold text-amber-700">정확히 100배!</td>
+                <td class="py-2 px-3 text-amber-900 font-medium">가장 중요한 기준!</td>
+              </tr>
+              <tr class="hover:bg-stone-50">
+                <td class="py-2 px-3 font-bold text-stone-800">10등급 차</td>
+                <td class="py-2 px-3 mono">$100 \times 100$</td>
+                <td class="py-2 px-3 font-semibold text-amber-600">10,000배 (1만 배)</td>
+                <td class="py-2 px-3">5등급(100배)이 2번!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Quick Magnitude Diff Tool -->
+        <div class="mt-6 p-4 bg-stone-100/80 rounded-xl border border-stone-200">
+          <div class="font-bold text-xs text-stone-800 mb-3 flex items-center justify-between">
+            <span>✨ 두 별의 등급 차이 밝기 계산기</span>
+            <span class="text-[11px] font-normal text-stone-500">슬라이더를 움직여보세요</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mb-3">
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-stone-600 font-medium">별 A (더 밝은 별)</span>
+                <span class="font-bold text-stone-900 mono" id="starALabel">1.0 등급</span>
+              </div>
+              <input type="range" id="starASlider" min="-2" max="6" step="0.5" value="1" class="w-full">
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="text-stone-600 font-medium">별 B (더 어두운 별)</span>
+                <span class="font-bold text-stone-900 mono" id="starBLabel">6.0 등급</span>
+              </div>
+              <input type="range" id="starBSlider" min="-2" max="10" step="0.5" value="6" class="w-full">
+            </div>
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div class="text-xs text-stone-600">
+              등급 차이: <span class="font-bold text-stone-900 mono" id="diffMagText">5.0 등급</span>
+            </div>
+            <div class="text-sm font-bold text-stone-900">
+              별 A는 별 B보다 약 <span class="text-amber-600 font-mono text-base" id="diffRatioText">100.0</span>배 더 밝습니다!
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: 거리의 역제곱 법칙 -->
+    <section id="section-inversesquare" class="mb-14 scroll-mt-20">
+      <div class="flex items-center gap-2 pb-2 mb-4 border-b border-stone-200">
+        <span class="text-xs font-bold px-2 py-0.5 rounded bg-stone-900 text-white">STEP 2</span>
+        <h2 class="text-xl font-bold text-stone-900">거리와 밝기: "거리의 제곱에 반비례 (역제곱 법칙)"</h2>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 mb-6 shadow-sm">
+        <h3 class="text-base font-bold text-stone-900 mb-2">
+          💡 빛이 사방으로 퍼져나가는 원리
+        </h3>
+        <p class="text-sm text-stone-600 leading-relaxed mb-4">
+          별에서 나온 빛은 공 모양(구면)으로 퍼져나갑니다. 거리가 멀어질수록 빛이 비추는 면적이 <strong class="text-stone-900">거리의 제곱($d^2$)</strong>만큼 넓어지기 때문에, 우리가 단위 면적당 받는 빛의 양(밝기 $B$)은 <strong class="text-stone-900">$\frac{1}{d^2}$</strong>로 급격히 줄어듭니다.
+        </p>
+
+        <!-- Visual Canvas of Inverse Square Law -->
+        <div class="bg-stone-900 rounded-xl p-5 text-white mb-6">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-3">
+            <div class="text-xs font-semibold text-stone-300">
+              📡 빛의 확산과 도달 면적 시각화
+            </div>
+            <div class="text-xs text-amber-400 mono">
+              $\text{밝기}(B) \propto \frac{1}{\text{거리}^2}$
+            </div>
+          </div>
+
+          <div class="relative w-full h-44 bg-stone-950 rounded-lg overflow-hidden border border-stone-800 flex items-center justify-center">
+            <canvas id="inverseCanvas" class="w-full h-full"></canvas>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 mt-4 text-center text-xs">
+            <div class="bg-stone-800/80 p-2.5 rounded-lg border border-stone-700">
+              <div class="text-stone-400">거리 1배 ($1d$)</div>
+              <div class="text-stone-200 mt-0.5">면적: $1 \times 1 = \mathbf{1}$</div>
+              <div class="text-amber-400 font-bold mt-1 text-sm">밝기: $1$배 (기준)</div>
+            </div>
+            <div class="bg-stone-800/80 p-2.5 rounded-lg border border-stone-700">
+              <div class="text-stone-400">거리 2배 ($2d$)</div>
+              <div class="text-stone-200 mt-0.5">면적: $2 \times 2 = \mathbf{4}$</div>
+              <div class="text-amber-400 font-bold mt-1 text-sm">밝기: $\frac{1}{4}$배 ($0.25$)</div>
+            </div>
+            <div class="bg-stone-800/80 p-2.5 rounded-lg border border-stone-700">
+              <div class="text-stone-400">거리 3배 ($3d$)</div>
+              <div class="text-stone-200 mt-0.5">면적: $3 \times 3 = \mathbf{9}$</div>
+              <div class="text-amber-400 font-bold mt-1 text-sm">밝기: $\frac{1}{9}$배 ($0.11$)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inverse Square Formula Card -->
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-stone-800 text-sm">
+          <div class="font-bold text-blue-900 mb-1 flex items-center gap-1.5">
+            <span>📌</span> 거리와 밝기의 핵심 수식
+          </div>
+          <div class="text-center py-2 text-base font-bold text-blue-950">
+            $$B = \frac{L}{4\pi d^2} \implies \text{거리 } d\text{배} \longrightarrow \text{밝기 } \frac{1}{d^2}\text{배}$$
+          </div>
+          <ul class="text-xs text-blue-900/90 space-y-1 list-disc list-inside mt-1">
+            <li>거리가 <strong>10배</strong> 멀어지면? $\rightarrow$ 밝기는 $\frac{1}{10^2} = \mathbf{\frac{1}{100}\text{배}}$로 감소!</li>
+            <li>거리가 <strong>100배</strong> 멀어지면? $\rightarrow$ 밝기는 $\frac{1}{100^2} = \mathbf{\frac{1}{10000}\text{배}}$로 감소!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 둘의 결합: 겉보기 등급과 절대 등급 -->
+    <section id="section-combine" class="mb-14 scroll-mt-20">
+      <div class="flex items-center gap-2 pb-2 mb-4 border-b border-stone-200">
+        <span class="text-xs font-bold px-2 py-0.5 rounded bg-stone-900 text-white">STEP 3</span>
+        <h2 class="text-xl font-bold text-stone-900">두 규칙의 만남: 겉보기 등급($m$)과 절대 등급($M$)</h2>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 mb-6 shadow-sm">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="p-4 bg-stone-50 border border-stone-200 rounded-xl">
+            <div class="text-xs font-bold text-stone-500 uppercase">우리 눈에 보이는 밝기</div>
+            <div class="text-lg font-bold text-stone-900 mt-1">겉보기 등급 ($m$, apparent magnitude)</div>
+            <p class="text-xs text-stone-600 mt-2">
+              지구에서 밤하늘을 올려다보았을 때 실제로 눈에 보이는 별의 밝기 등급입니다. 아무리 진짜로 밝은 별이라도 너무 멀리 있으면 겉보기 등급 숫자가 커져 어둡게 보입니다.
+            </p>
+          </div>
+          <div class="p-4 bg-amber-50/60 border border-amber-200 rounded-xl">
+            <div class="text-xs font-bold text-amber-800 uppercase">별의 진짜 고유 밝기</div>
+            <div class="text-lg font-bold text-amber-950 mt-1">절대 등급 ($M$, absolute magnitude)</div>
+            <p class="text-xs text-amber-900/80 mt-2">
+              모든 별을 공평하게 <strong>딱 $10\text{ pc}$ (약 32.6광년)</strong> 떨어진 기준 거리에 세워두었다고 가정했을 때의 밝기 등급입니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- The Magic Link without Log -->
+        <div class="bg-stone-900 text-white rounded-xl p-5 mb-6">
+          <h4 class="text-sm font-bold text-amber-300 mb-2 flex items-center gap-1.5">
+            🎯 로그 없이 거리에 따른 등급 계산하는 "10의 배수 마법"
+          </h4>
+          <p class="text-xs text-stone-300 mb-4 leading-relaxed">
+            기준 거리인 $10\text{ pc}$를 기준으로 거리가 10배씩 멀어지거나 가까워질 때 어떤 일이 일어나는지 보세요!
+          </p>
+
+          <div class="space-y-3 text-xs">
+            <div class="p-3 bg-stone-800 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-stone-700">
+              <div>
+                <span class="font-bold text-white">거리 $10\text{ pc} \rightarrow 100\text{ pc}$</span>
+                <span class="text-stone-400 text-[11px] ml-1">(10배 멀어짐)</span>
+              </div>
+              <div class="text-stone-300">
+                밝기 $\frac{1}{10^2} = \mathbf{\frac{1}{100}\text{배}}$ 감소 $\implies$ 등급은 <span class="text-amber-300 font-bold">+5등급 증가</span> (어두워짐)
+              </div>
+            </div>
+
+            <div class="p-3 bg-stone-800 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-stone-700">
+              <div>
+                <span class="font-bold text-white">거리 $10\text{ pc} \rightarrow 1000\text{ pc}$</span>
+                <span class="text-stone-400 text-[11px] ml-1">(100배 멀어짐)</span>
+              </div>
+              <div class="text-stone-300">
+                밝기 $\frac{1}{100^2} = \mathbf{\frac{1}{10000}\text{배}}$ 감소 $\implies$ 등급은 <span class="text-amber-300 font-bold">+10등급 증가</span> (어두워짐)
+              </div>
+            </div>
+
+            <div class="p-3 bg-stone-800 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-stone-700">
+              <div>
+                <span class="font-bold text-white">거리 $10\text{ pc} \rightarrow 1\text{ pc}$</span>
+                <span class="text-stone-400 text-[11px] ml-1">(10배 가까워짐)</span>
+              </div>
+              <div class="text-stone-300">
+                밝기 $10^2 = \mathbf{100\text{배}}$ 증가 $\implies$ 등급은 <span class="text-cyan-300 font-bold">-5등급 감소</span> (훨씬 밝아짐)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Summary Formula Box -->
+        <div class="bg-stone-50 border border-stone-200 rounded-xl p-4 text-center">
+          <div class="text-xs font-semibold text-stone-500 mb-1">거리 지수 ($m - M$)의 직관적 해석</div>
+          <div class="text-base font-bold text-stone-900 my-2">
+            $$\begin{cases} 
+              m - M > 0 \implies m > M & \text{별이 } 10\text{ pc보다 먼 곳에 있음 (어둡게 보임)} \\
+              m - M = 0 \implies m = M & \text{별이 정확히 } 10\text{ pc 위치에 있음} \\
+              m - M < 0 \implies m < M & \text{별이 } 10\text{ pc보다 가까운 곳에 있음 (밝게 보임)}
+            \end{cases}$$
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: 인터랙티브 우주 시뮬레이터 -->
+    <section id="section-simulator" class="mb-14 scroll-mt-20">
+      <div class="flex items-center gap-2 pb-2 mb-4 border-b border-stone-200">
+        <span class="text-xs font-bold px-2 py-0.5 rounded bg-purple-700 text-white">LAB</span>
+        <h2 class="text-xl font-bold text-stone-900">별 등급 & 거리 인터랙티브 시뮬레이터</h2>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
+        
+        <!-- Controls Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          
+          <!-- Distance Control -->
+          <div class="space-y-3 bg-stone-50 p-4 rounded-xl border border-stone-200">
+            <div class="flex items-center justify-between">
+              <label for="distSlider" class="text-xs font-bold text-stone-800 flex items-center gap-1.5">
+                <span>🚀 별까지의 거리 ($d$)</span>
+              </label>
+              <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 mono" id="distDisplay">
+                10 pc
+              </span>
+            </div>
+            <input type="range" id="distSlider" min="0" max="3" step="0.01" value="1" class="w-full">
+            
+            <!-- Quick Preset Distance Buttons -->
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] text-stone-500 self-center mr-1">빠른 이동:</span>
+              <button class="preset-d-btn text-[11px] px-2 py-0.5 bg-white border border-stone-200 rounded hover:bg-stone-100" data-val="0">1 pc</button>
+              <button class="preset-d-btn text-[11px] px-2 py-0.5 bg-stone-900 text-white rounded" data-val="1">10 pc (기준)</button>
+              <button class="preset-d-btn text-[11px] px-2 py-0.5 bg-white border border-stone-200 rounded hover:bg-stone-100" data-val="1.301">20 pc</button>
+              <button class="preset-d-btn text-[11px] px-2 py-0.5 bg-white border border-stone-200 rounded hover:bg-stone-100" data-val="2">100 pc</button>
+              <button class="preset-d-btn text-[11px] px-2 py-0.5 bg-white border border-stone-200 rounded hover:bg-stone-100" data-val="3">1000 pc</button>
+            </div>
+          </div>
+
+          <!-- Absolute Magnitude Control & Star Presets -->
+          <div class="space-y-3 bg-stone-50 p-4 rounded-xl border border-stone-200">
+            <div class="flex items-center justify-between">
+              <label for="absMagSlider" class="text-xs font-bold text-stone-800 flex items-center gap-1.5">
+                <span>⭐ 별의 절대 등급 ($M$, 본래 밝기)</span>
+              </label>
+              <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 mono" id="absMagDisplay">
+                4.8 등급 (태양급)
+              </span>
+            </div>
+            <input type="range" id="absMagSlider" min="-6" max="10" step="0.1" value="4.8" class="w-full">
+            
+            <!-- Real Star Presets -->
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] text-stone-500 self-center mr-1">대표 별:</span>
+              <button class="preset-star-btn text-[11px] px-2 py-0.5 bg-stone-900 text-white rounded" data-mag="4.8" data-name="태양">태양 (4.8)</button>
+              <button class="preset-star-btn text-[11px] px-2 py-0.5 bg-white border border-stone-200 rounded hover:bg-stone-100" data-mag="1.4" data-name="시리우스">시리우스 (1.4)</button>
+              <button class="preset-star-btn text-[11px] px-2 py-0.5 bg-white border border-stone-200 rounded hover:bg-stone-100" data-mag="0.6" data-name="직녀성(베가)">베가 (0.6)</button>
+              <button class="preset-star-btn text-[11px] px-2 py-0.5 bg-white border border-stone-200 rounded hover:bg-stone-100" data-mag="-5.6" data-name="베텔게우스">베텔게우스 (-5.6)</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Star Visualization Canvas (Night Sky View) -->
+        <div class="relative bg-stone-950 rounded-xl overflow-hidden border border-stone-800 mb-6 p-4">
+          <div class="absolute top-3 left-3 z-10 flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-stone-900/80 border border-stone-700 text-stone-200 text-xs backdrop-blur">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              지구에서 바라본 밤하늘 실시간 뷰
+            </span>
+          </div>
+
+          <div class="h-56 flex items-center justify-center relative">
+            <!-- Canvas for star render -->
+            <canvas id="starCanvas" class="w-full h-full"></canvas>
+            
+            <div class="absolute bottom-3 right-3 text-right">
+              <div class="text-[11px] text-stone-400">우리 눈에 보이는 겉보기 등급</div>
+              <div class="text-xl font-bold text-amber-300 mono" id="appMagDisplay">4.80 등급</div>
+            </div>
+
+            <div class="absolute bottom-3 left-3 text-left">
+              <div class="text-[11px] text-stone-400">육안(맨눈) 관측 가능 한계 (6등급)</div>
+              <div class="text-xs font-semibold" id="visibilityBadge">
+                <span class="text-emerald-400">● 맨눈으로 뚜렷하게 보임</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Step-by-Step Non-Log Calculation Breakdown -->
+        <div class="bg-stone-50 border border-stone-200 rounded-xl p-5">
+          <h4 class="text-xs font-bold text-stone-800 uppercase tracking-wider mb-3 flex items-center gap-2">
+            <span>🔍</span> 실시간 단계별 계산 과정 (로그 없이 추적하기)
+          </h4>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1.5">
+              <div class="text-stone-500 font-medium">1. 거리 배율 비교</div>
+              <div class="text-sm font-bold text-stone-800 mono" id="calcDistRatio">
+                기준($10\text{ pc}$)의 1.0배 거리
+              </div>
+              <p class="text-[11px] text-stone-500">기준 거리($10\text{ pc}$) 대비 몇 배 멀거나 가까운지 확인</p>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1.5">
+              <div class="text-stone-500 font-medium">2. 밝기 변화율 (역제곱)</div>
+              <div class="text-sm font-bold text-blue-600 mono" id="calcBrightnessRatio">
+                밝기 $\times 1.00$배 ($1/1.0^2$)
+              </div>
+              <p class="text-[11px] text-stone-500">거리의 제곱에 반비례하여 도달하는 빛의 양이 변함</p>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-lg border border-stone-200 space-y-1.5">
+              <div class="text-stone-500 font-medium">3. 최종 겉보기 등급</div>
+              <div class="text-sm font-bold text-amber-600 mono" id="calcMagResult">
+                $m = 4.8 + 0.0 = 4.80$
+              </div>
+              <p class="text-[11px] text-stone-500">밝기가 변한 만큼 2.5배 규칙에 따라 등급 증감</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: 3초 퀴즈 (로그 없이 푸는 실전 감각) -->
+    <section id="section-quiz" class="mb-14 scroll-mt-20">
+      <div class="flex items-center gap-2 pb-2 mb-4 border-b border-stone-200">
+        <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-700 text-white">QUIZ</span>
+        <h2 class="text-xl font-bold text-stone-900">로그 없이 3초 만에 푸는 실전 퀴즈</h2>
+      </div>
+
+      <div class="space-y-4">
+        
+        <!-- Quiz 1 -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">문제 1</span>
+            <span class="text-xs text-stone-400">거리 10배 규칙</span>
+          </div>
+          <p class="text-sm text-stone-800 font-medium mb-3">
+            절대 등급이 <strong class="text-stone-950">3등급</strong>인 어떤 별이 지구로부터 <strong class="text-stone-950">100 pc</strong> 거리에 있습니다. 이 별의 지구에서의 겉보기 등급은 얼마일까요?
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mb-3">
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700" data-q="1" data-ans="wrong">-2등급</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700" data-q="1" data-ans="wrong">5등급</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700" data-q="1" data-ans="correct">8등급</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700" data-q="1" data-ans="wrong">13등급</button>
+          </div>
+          <div id="quiz-feedback-1" class="hidden p-3 rounded-lg text-xs bg-stone-50 border border-stone-200 text-stone-700 leading-relaxed"></div>
+        </div>
+
+        <!-- Quiz 2 -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">문제 2</span>
+            <span class="text-xs text-stone-400">거리 역제곱 규칙</span>
+          </div>
+          <p class="text-sm text-stone-800 font-medium mb-3">
+            어떤 2등급 별을 현재 위치보다 <strong class="text-stone-950">3배 더 먼 거리</strong>로 옮긴다면, 밝기는 몇 배가 될까요?
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mb-3">
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700" data-q="2" data-ans="wrong">1/3 배</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700" data-q="2" data-ans="wrong">1/6 배</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700" data-q="2" data-ans="correct">1/9 배</button>
+            <button class="quiz-btn py-2 px-3 bg-stone-50 border border-stone-200 rounded-lg hover:bg-stone-100 text-stone-700" data-q="2" data-ans="wrong">1/27 배</button>
+          </div>
+          <div id="quiz-feedback-2" class="hidden p-3 rounded-lg text-xs bg-stone-50 border border-stone-200 text-stone-700 leading-relaxed"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SUMMARY CHEAT SHEET -->
+    <section class="bg-stone-900 text-white rounded-2xl p-6 sm:p-8">
+      <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-2">Summary Cheat Sheet</div>
+      <h3 class="text-xl font-bold mb-4">입문자를 위한 3줄 요약 카드</h3>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+        <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+          <div class="text-amber-300 font-bold text-sm mb-1">1. 등급 차이 = 2.5의 거듭제곱</div>
+          <p class="text-stone-300 leading-relaxed">
+            1등급 차이는 약 2.5배, <strong>5등급 차이는 정확히 100배</strong> 밝기 차이입니다.
+          </p>
+        </div>
+        <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+          <div class="text-cyan-300 font-bold text-sm mb-1">2. 밝기 = 1 / 거리의 제곱</div>
+          <p class="text-stone-300 leading-relaxed">
+            거리가 $d$배 멀어지면 빛이 퍼지는 면적이 $d^2$배가 되므로 밝기는 $\frac{1}{d^2}$배가 됩니다.
+          </p>
+        </div>
+        <div class="bg-stone-800/80 p-4 rounded-xl border border-stone-700">
+          <div class="text-emerald-300 font-bold text-sm mb-1">3. 거리 10배 = +5등급</div>
+          <p class="text-stone-300 leading-relaxed">
+            $10\text{ pc}$에서 10배 멀어지면 밝기가 $\frac{1}{100}$배가 되어 등급 숫자가 <strong>5만큼 커집니다 ($m = M + 5$)</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 py-8 text-center text-xs text-stone-400 mt-16">
+    <p>Everything Lab · 아빠카드 웹버전 </p>
+  </footer>
+
+  <!-- Scripts for Interactions and Canvases -->
+  <script>
+    // 1. Magnitude Difference Calculator Logic
+    const starASlider = document.getElementById('starASlider');
+    const starBSlider = document.getElementById('starBSlider');
+    const starALabel = document.getElementById('starALabel');
+    const starBLabel = document.getElementById('starBLabel');
+    const diffMagText = document.getElementById('diffMagText');
+    const diffRatioText = document.getElementById('diffRatioText');
+
+    function updateMagDiff() {
+      const magA = parseFloat(starASlider.value);
+      const magB = parseFloat(starBSlider.value);
+      starALabel.textContent = `${magA.toFixed(1)} 등급`;
+      starBLabel.textContent = `${magB.toFixed(1)} 등급`;
+
+      const diff = Math.abs(magB - magA);
+      diffMagText.textContent = `${diff.toFixed(1)} 등급`;
+
+      const ratio = Math.pow(10, 0.4 * diff);
+      if (ratio >= 1000) {
+        diffRatioText.textContent = Math.round(ratio).toLocaleString();
+      } else if (ratio >= 10) {
+        diffRatioText.textContent = ratio.toFixed(1);
+      } else {
+        diffRatioText.textContent = ratio.toFixed(2);
+      }
+    }
+
+    starASlider.addEventListener('input', updateMagDiff);
+    starBSlider.addEventListener('input', updateMagDiff);
+    updateMagDiff();
+
+    // 2. Inverse Square Law Canvas Drawing
+    const invCanvas = document.getElementById('inverseCanvas');
+    const invCtx = invCanvas.getContext('2d');
+
+    function resizeAndDrawInverse() {
+      const rect = invCanvas.getBoundingClientRect();
+      invCanvas.width = rect.width * window.devicePixelRatio;
+      invCanvas.height = rect.height * window.devicePixelRatio;
+      invCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+      const w = rect.width;
+      const h = rect.height;
+
+      invCtx.clearRect(0, 0, w, h);
+
+      const srcX = 40;
+      const srcY = h / 2;
+
+      // Draw Star Source
+      invCtx.save();
+      const glow = invCtx.createRadialGradient(srcX, srcY, 2, srcX, srcY, 20);
+      glow.addColorStop(0, 'rgba(251, 191, 36, 1)');
+      glow.addColorStop(0.5, 'rgba(251, 191, 36, 0.4)');
+      glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      invCtx.fillStyle = glow;
+      invCtx.beginPath();
+      invCtx.arc(srcX, srcY, 20, 0, Math.PI * 2);
+      invCtx.fill();
+
+      invCtx.fillStyle = '#fff';
+      invCtx.beginPath();
+      invCtx.arc(srcX, srcY, 4, 0, Math.PI * 2);
+      invCtx.fill();
+      invCtx.restore();
+
+      // Light Cone Lines
+      const targets = [
+        { d: 1, x: srcX + (w - srcX - 40) * 0.28, size: 22, label: '1d (1칸)' },
+        { d: 2, x: srcX + (w - srcX - 40) * 0.60, size: 44, label: '2d (4칸)' },
+        { d: 3, x: srcX + (w - srcX - 40) * 0.95, size: 66, label: '3d (9칸)' }
+      ];
+
+      invCtx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
+      invCtx.lineWidth = 1.5;
+      invCtx.setLineDash([4, 4]);
+      invCtx.beginPath();
+      invCtx.moveTo(srcX, srcY);
+      invCtx.lineTo(targets[2].x, srcY - targets[2].size / 2);
+      invCtx.moveTo(srcX, srcY);
+      invCtx.lineTo(targets[2].x, srcY + targets[2].size / 2);
+      invCtx.stroke();
+      invCtx.setLineDash([]);
+
+      // Draw grid planes
+      targets.forEach((t) => {
+        const topY = srcY - t.size / 2;
+        const leftX = t.x;
+        
+        invCtx.fillStyle = 'rgba(59, 130, 246, 0.15)';
+        invCtx.strokeStyle = 'rgba(96, 165, 250, 0.8)';
+        invCtx.lineWidth = 1.5;
+        invCtx.fillRect(leftX - 4, topY, 8, t.size);
+        invCtx.strokeRect(leftX - 4, topY, 8, t.size);
+
+        const sub = t.d;
+        invCtx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+        invCtx.lineWidth = 1;
+        for (let i = 1; i < sub; i++) {
+          const y = topY + (t.size / sub) * i;
+          invCtx.beginPath();
+          invCtx.moveTo(leftX - 4, y);
+          invCtx.lineTo(leftX + 4, y);
+          invCtx.stroke();
+        }
+
+        invCtx.fillStyle = '#cbd5e1';
+        invCtx.font = '10px monospace';
+        invCtx.textAlign = 'center';
+        invCtx.fillText(t.label, leftX, topY - 8);
+      });
+    }
+
+    window.addEventListener('resize', resizeAndDrawInverse);
+    setTimeout(resizeAndDrawInverse, 100);
+
+    // 3. Space Simulator Logic & Star Rendering
+    const distSlider = document.getElementById('distSlider');
+    const absMagSlider = document.getElementById('absMagSlider');
+    const distDisplay = document.getElementById('distDisplay');
+    const absMagDisplay = document.getElementById('absMagDisplay');
+    const appMagDisplay = document.getElementById('appMagDisplay');
+    const visibilityBadge = document.getElementById('visibilityBadge');
+
+    const calcDistRatio = document.getElementById('calcDistRatio');
+    const calcBrightnessRatio = document.getElementById('calcBrightnessRatio');
+    const calcMagResult = document.getElementById('calcMagResult');
+
+    const starCanvas = document.getElementById('starCanvas');
+    const starCtx = starCanvas.getContext('2d');
+
+    let bgStars = [];
+    function initBgStars() {
+      bgStars = [];
+      for (let i = 0; i < 70; i++) {
+        bgStars.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: Math.random() * 1.2 + 0.3,
+          alpha: Math.random() * 0.7 + 0.2
+        });
+      }
+    }
+    initBgStars();
+
+    function updateSimulation() {
+      const logD = parseFloat(distSlider.value);
+      const d = Math.pow(10, logD);
+      const M = parseFloat(absMagSlider.value);
+
+      const m = M + 5 * (logD - 1);
+
+      if (d >= 100) {
+        distDisplay.textContent = `${Math.round(d)} pc (${(d * 3.26).toFixed(0)} 광년)`;
+      } else if (d >= 10) {
+        distDisplay.textContent = `${d.toFixed(1)} pc (${(d * 3.26).toFixed(1)} 광년)`;
+      } else {
+        distDisplay.textContent = `${d.toFixed(2)} pc (${(d * 3.26).toFixed(1)} 광년)`;
+      }
+
+      absMagDisplay.textContent = `${M.toFixed(1)} 등급`;
+      appMagDisplay.textContent = `${m.toFixed(2)} 등급`;
+
+      if (m < 0) {
+        visibilityBadge.innerHTML = '<span class="text-amber-300">● 밤하늘에서 가장 눈부시게 빛남 (-등급)</span>';
+      } else if (m <= 3.0) {
+        visibilityBadge.innerHTML = '<span class="text-emerald-400">● 도심에서도 맨눈으로 아주 잘 보임 (1~3등급)</span>';
+      } else if (m <= 6.0) {
+        visibilityBadge.innerHTML = '<span class="text-blue-400">● 시골 맑은 밤하늘에서 맨눈 관측 가능 (4~6등급)</span>';
+      } else if (m <= 10.0) {
+        visibilityBadge.innerHTML = '<span class="text-purple-400">▲ 쌍안경 또는 소형 망원경 필요 (7~10등급)</span>';
+      } else {
+        visibilityBadge.innerHTML = '<span class="text-stone-400">■ 대형 천체망원경으로만 관측 가능 (10등급 초과)</span>';
+      }
+
+      const k = d / 10;
+      calcDistRatio.textContent = `기준(10 pc)의 ${k >= 10 ? k.toFixed(0) : k.toFixed(2)}배 거리`;
+
+      const bRatio = 1 / (k * k);
+      if (bRatio >= 100) {
+        calcBrightnessRatio.textContent = `밝기 ×${Math.round(bRatio).toLocaleString()}배 (100배 증가)`;
+      } else if (bRatio >= 1) {
+        calcBrightnessRatio.textContent = `밝기 ×${bRatio.toFixed(2)}배 (기준)`;
+      } else if (bRatio >= 0.01) {
+        calcBrightnessRatio.textContent = `밝기 ×${(bRatio * 100).toFixed(1)}% (${(1/bRatio).toFixed(1)}분의 1로 감소)`;
+      } else {
+        calcBrightnessRatio.textContent = `밝기 ×${bRatio.toExponential(2)}배 (극도로 어두워짐)`;
+      }
+
+      const deltaMag = m - M;
+      calcMagResult.textContent = `m = ${M.toFixed(1)} + (${deltaMag >= 0 ? '+' : ''}${deltaMag.toFixed(2)}) = ${m.toFixed(2)}`;
+
+      renderStarCanvas(m);
+    }
+
+    function renderStarCanvas(m) {
+      const rect = starCanvas.getBoundingClientRect();
+      starCanvas.width = rect.width * window.devicePixelRatio;
+      starCanvas.height = rect.height * window.devicePixelRatio;
+      starCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+      const w = rect.width;
+      const h = rect.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      starCtx.clearRect(0, 0, w, h);
+
+      bgStars.forEach(s => {
+        starCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+        starCtx.beginPath();
+        starCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        starCtx.fill();
+      });
+
+      let radius = Math.max(1, 14 - m * 1.8);
+      let glowRadius = Math.max(4, 50 - m * 5.5);
+      let alpha = Math.max(0.1, Math.min(1.0, 1.0 - (m - 6) * 0.15));
+
+      if (m > 9) {
+        radius = 1.2;
+        glowRadius = 3;
+        alpha = Math.max(0.08, 0.4 - (m - 9) * 0.1);
+      }
+
+      if (m < 7) {
+        const glow = starCtx.createRadialGradient(cx, cy, radius * 0.5, cx, cy, glowRadius);
+        glow.addColorStop(0, `rgba(254, 240, 138, ${Math.min(0.9, alpha)})`);
+        glow.addColorStop(0.3, `rgba(251, 191, 36, ${Math.min(0.4, alpha * 0.5)})`);
+        glow.addColorStop(0.7, `rgba(96, 165, 250, ${Math.min(0.15, alpha * 0.2)})`);
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        starCtx.fillStyle = glow;
+        starCtx.beginPath();
+        starCtx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
+        starCtx.fill();
+      }
+
+      if (m < 2.5) {
+        const spikeLen = Math.max(10, (3.5 - m) * 22);
+        starCtx.strokeStyle = `rgba(255, 255, 255, ${Math.min(0.7, (3.0 - m) * 0.3)})`;
+        starCtx.lineWidth = 1.2;
+        starCtx.beginPath();
+        starCtx.moveTo(cx - spikeLen, cy);
+        starCtx.lineTo(cx + spikeLen, cy);
+        starCtx.moveTo(cx, cy - spikeLen);
+        starCtx.lineTo(cx, cy + spikeLen);
+        starCtx.stroke();
+      }
+
+      starCtx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+      starCtx.beginPath();
+      starCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+      starCtx.fill();
+    }
+
+    distSlider.addEventListener('input', updateSimulation);
+    absMagSlider.addEventListener('input', updateSimulation);
+
+    document.querySelectorAll('.preset-d-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-d-btn').forEach(b => {
+          b.classList.remove('bg-stone-900', 'text-white');
+          b.classList.add('bg-white', 'text-stone-700');
+        });
+        btn.classList.add('bg-stone-900', 'text-white');
+        btn.classList.remove('bg-white', 'text-stone-700');
+        distSlider.value = btn.dataset.val;
+        updateSimulation();
+      });
+    });
+
+    document.querySelectorAll('.preset-star-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-star-btn').forEach(b => {
+          b.classList.remove('bg-stone-900', 'text-white');
+          b.classList.add('bg-white', 'text-stone-700');
+        });
+        btn.classList.add('bg-stone-900', 'text-white');
+        btn.classList.remove('bg-white', 'text-stone-700');
+        absMagSlider.value = btn.dataset.mag;
+        updateSimulation();
+      });
+    });
+
+    window.addEventListener('resize', updateSimulation);
+    setTimeout(updateSimulation, 100);
+
+    // 4. Quiz Logic
+    const quizFeedback = {
+      1: {
+        correct: "🎉 정답입니다! 10 pc에서 100 pc로 거리가 10배 멀어지면, 밝기는 역제곱 법칙에 의해 $1/10^2 = 1/100$배로 감소합니다. 100배 어두워지면 등급은 +5등급 증가하므로, 겉보기 등급 $m = 3 + 5 = 8$등급이 됩니다.",
+        wrong: "💡 아쉬워요! 거리가 $10\\text{ pc} \\rightarrow 100\\text{ pc}$로 10배 멀어지면 밝기는 $1/10^2 = 1/100$배로 줄어들고, 100배 감소는 +5등급 증가에 해당합니다. 따라서 $3 + 5 = 8$등급이 정답입니다."
+      },
+      2: {
+        correct: "🎉 정답입니다! 빛은 사방으로 퍼지기 때문에 밝기는 거리의 제곱에 반비례합니다. 거리가 3배 멀어지면 밝기는 $1/3^2 = 1/9$배로 줄어듭니다.",
+        wrong: "💡 다시 생각해볼까요? 빛의 밝기는 단순 거리가 아니라 '거리의 제곱($d^2$)'에 반비례합니다. 거리가 3배 멀어지면 면적이 $3 \\times 3 = 9$배 넓어지므로 밝기는 $1/9$배가 됩니다."
+      }
+    };
+
+    document.querySelectorAll('.quiz-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qNum = btn.dataset.q;
+        const isCorrect = btn.dataset.ans === 'correct';
+        const fbEl = document.getElementById(`quiz-feedback-${qNum}`);
+
+        const siblings = btn.parentElement.querySelectorAll('.quiz-btn');
+        siblings.forEach(s => {
+          s.classList.remove('bg-emerald-600', 'bg-red-600', 'text-white');
+          s.classList.add('bg-stone-50', 'text-stone-700');
+        });
+
+        if (isCorrect) {
+          btn.classList.remove('bg-stone-50', 'text-stone-700');
+          btn.classList.add('bg-emerald-600', 'text-white');
+          fbEl.className = "p-3.5 rounded-lg text-xs bg-emerald-50 border border-emerald-200 text-emerald-950 leading-relaxed block mt-3";
+          fbEl.innerHTML = quizFeedback[qNum].correct;
+        } else {
+          btn.classList.remove('bg-stone-50', 'text-stone-700');
+          btn.classList.add('bg-red-600', 'text-white');
+          fbEl.className = "p-3.5 rounded-lg text-xs bg-rose-50 border border-rose-200 text-rose-950 leading-relaxed block mt-3";
+          fbEl.innerHTML = quizFeedback[qNum].wrong;
+        }
+
+        if (window.renderMathInElement) {
+          renderMathInElement(fbEl, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});
+        }
+      });
+    });
+  </script>
+</body>
+</html>

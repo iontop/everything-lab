@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>쉽게 이해하는 트롤리 딜레마 - SciMath Lab</title>
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stone: {
+              50: '#fafaf9',
+              100: '#f5f5f4',
+              200: '#e7e5e4',
+              300: '#d6d3d1',
+              400: '#a8a29e',
+              500: '#78716c',
+              600: '#57534e',
+              700: '#44403c',
+              800: '#292524',
+              900: '#1c1917',
+              950: '#0c0a09',
+            },
+            amber: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              700: '#b45309',
+              800: '#92400e',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "$", right: "$", display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen selection:bg-amber-100 selection:text-amber-900">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- Header -->
+    <header class="mb-8 border-b border-stone-200 pb-6">
+      <a href="../index.html" class="text-xs text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 mb-3 transition-colors">
+        <span>←</span> 🏠메인페이지로
+      </a>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+            트롤리 딜레마 (The Trolley Dilemma)
+          </h1>
+          <p class="text-stone-500 text-sm mt-1">
+            "더 많은 생명을 구하기 위해 한 사람을 희생시키는 것은 도덕적으로 정당할까?"
+          </p>
+        </div>
+        <!-- Philosophy Domain Badge -->
+        <span class="text-xs px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200 shadow-sm flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          🏛️ 철학 / 응용 윤리학 사고실험
+        </span>
+      </div>
+    </header>
+
+    <!-- Infographic Hero Section -->
+    <section class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-sm mb-8 space-y-6">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-stone-900">한눈에 보는 트롤리 딜레마</h2>
+          <p class="text-xs text-stone-500 mt-0.5">상황 설정, 대표적인 두 도덕 이론, 그리고 현대 AI 윤리까지의 연결고리</p>
+        </div>
+        <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-stone-100 text-stone-600">trolley-dilemma.png</span>
+      </div>
+
+      <!-- Centered Infographic Image -->
+      <div class="flex flex-col items-center">
+        <div class="p-3 bg-stone-50 border border-stone-200 rounded-xl shadow-inner max-w-lg w-full">
+          <img src="trolley-dilemma.png" alt="트롤리 딜레마 핵심 인포그래픽" class="w-full h-auto rounded-lg shadow-sm border border-stone-200">
+        </div>
+        <p class="text-xs text-stone-400 mt-2 text-center">트롤리 딜레마</p>
+      </div>
+    </section>
+
+    <!-- Section 1: The Core Scenarios -->
+    <section class="space-y-6 mb-8">
+      <h2 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+        1. 두 가지 질문: 선로 전환기 vs 육교
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+        <!-- Scenario A -->
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 font-bold text-xs border border-blue-100">질문 1</span>
+              <span class="text-xs text-stone-400 font-mono">선로 전환기 (Switch)</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-base mb-2">레버를 당길 것인가?</h3>
+            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+              브레이크가 고장 난 전차가 <strong>5명의 인부</strong>를 향해 질주하고 있습니다. 당신이 레버를 당기면 전차는 <strong>1명의 인부</strong>가 있는 다른 선로로 방향을 바꿉니다.
+            </p>
+          </div>
+          <div class="p-3.5 bg-blue-50/70 rounded-xl border border-blue-100 text-xs text-blue-900">
+            <strong>사람들의 선택:</strong> 약 85~90%의 사람들이 <strong>"레버를 당겨 5명을 구한다"</strong>고 답합니다. (5명의 생존이 1명의 희생보다 더 큰 순이익을 가져오기 때문입니다.)
+          </div>
+        </div>
+
+        <!-- Scenario B -->
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-3 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 font-bold text-xs border border-rose-100">질문 2</span>
+              <span class="text-xs text-stone-400 font-mono">육교 (Footbridge)</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-base mb-2">다리 위의 사람을 밀 것인가?</h3>
+            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">
+              당신은 선로 위의 육교에 서 있고 옆에 <strong>몸집이 큰 사람</strong>이 있습니다. 그를 밀어 선로에 떨어뜨리면 전차를 멈춰 <strong>5명을 구할 수 있지만, 그는 사망합니다.</strong>
+            </p>
+          </div>
+          <div class="p-3.5 bg-rose-50/70 rounded-xl border border-rose-100 text-xs text-rose-900">
+            <strong>사람들의 선택:</strong> 대다수의 사람들이 <strong>"절대로 밀어서는 안 된다"</strong>고 답합니다. (결과는 '1명 희생, 5명 생존'으로 같지만 직접적인 물리적 위해를 가하는 것에 본능적 거부감을 느낍니다.)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Comparing Moral Frameworks -->
+    <section class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-sm space-y-6 mb-8">
+      <div class="border-b border-stone-100 pb-4">
+        <h2 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          2. 두 철학적 관점의 충돌
+        </h2>
+        <p class="text-xs text-stone-500 mt-1">행위의 결과가 중요한가, 아니면 행위 자체의 도덕적 원칙이 중요한가?</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        
+        <!-- Consequentialist / Welfare Column -->
+        <div class="p-5 bg-stone-50 rounded-xl border border-stone-200 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            <h3 class="font-bold text-stone-900 text-sm">결과 중심 관점 (총체적 피해 최소화)</h3>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            도덕적 행위의 가치는 오직 <strong>그 행위가 초래한 결과와 전체 행복(생존)의 총량</strong>으로 측정되어야 한다는 입장입니다.
+          </p>
+          <div class="p-3 bg-white rounded-lg border border-stone-200 text-xs font-mono text-center text-stone-800">
+            $$\text{순 편익 } \Delta U = (+5 \text{ 생존}) - 1 = +4$$
+          </div>
+          <ul class="text-xs text-stone-600 space-y-1 list-disc list-inside">
+            <li>모든 인간의 생명 가치는 동등하게 소중하므로, 5명을 살리는 것이 1명을 살리는 것보다 명백히 더 큰 가치를 가집니다.</li>
+            <li>개입하지 않고 방관하여 5명이 죽게 두는 것은 피해를 방치하는 것이며, 적극적으로 피해를 줄이는 결단이 사회 전체에 이롭습니다.</li>
+          </ul>
+        </div>
+
+        <!-- Deontology Column -->
+        <div class="p-5 bg-stone-50 rounded-xl border border-stone-200 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+            <h3 class="font-bold text-stone-900 text-sm">원칙 중심 관점 (의무와 권리 준수)</h3>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            결과가 아무리 좋아도 <strong>무고한 사람을 해치거나 도구로 삼아서는 안 된다는 도덕적 절대 규칙</strong>이 존재한다는 입장입니다.
+          </p>
+          <div class="p-3 bg-white rounded-lg border border-stone-200 text-xs font-mono text-center text-stone-800">
+            $$\text{원칙: 인간을 다른 목적을 위한 '수단'으로 삼지 말라}$$
+          </div>
+          <ul class="text-xs text-stone-600 space-y-1 list-disc list-inside">
+            <li>육교에서 사람을 미는 행위는 그 사람을 열차를 막는 '도구'로 이용하는 것이므로 도덕적으로 금지됩니다.</li>
+            <li>직접 사람을 해치는 살인 행위와 자연스러운 사고를 막지 못한 부작위(방관) 사이에는 본질적인 도덕적 차이가 있습니다.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Clear Comparison Table -->
+      <div class="overflow-x-auto border border-stone-200 rounded-xl">
+        <table class="w-full text-left text-xs text-stone-700">
+          <thead class="bg-stone-100 text-stone-900 font-semibold border-b border-stone-200">
+            <tr>
+              <th class="p-3">비교 항목</th>
+              <th class="p-3">결과 중심 (피해 최소화)</th>
+              <th class="p-3">원칙 중심 (도덕률 준수)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200">
+            <tr>
+              <td class="p-3 font-semibold text-stone-900">가장 중요한 기준</td>
+              <td class="p-3">세상 전체의 피해를 얼마나 줄였는가?</td>
+              <td class="p-3">내가 지켜야 할 도덕적 의무를 지켰는가?</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-stone-900">선로 레버 당기기</td>
+              <td class="p-3 text-blue-700 font-semibold">당겨야 함 (5명 생존 > 1명 희생)</td>
+              <td class="p-3 text-stone-600">허용 가능 (1명의 사망은 의도한 목적이 아닌 부산물)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-stone-900">육교에서 사람 밀기</td>
+              <td class="p-3 text-blue-700 font-semibold">동일하게 5명을 구하는 것이 전체 손실이 적음</td>
+              <td class="p-3 text-rose-700 font-semibold">절대 불가 (타인을 도구로 희생시키는 살인)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Modern Application in AI & Real World -->
+    <section class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-sm space-y-5 mb-8">
+      <h2 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+        3. 21세기의 현실 문제: 자율주행차와 AI 윤리
+      </h2>
+      
+      <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+        철학자들의 상상 속 질문이었던 트롤리 딜레마는 이제 <strong>자율주행 자동차를 프로그래밍하는 엔지니어들의 현실적인 문제</strong>가 되었습니다.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 bg-amber-50/70 border border-amber-200/80 rounded-xl space-y-2">
+          <h3 class="font-bold text-amber-950">🚗 도로 위의 피할 수 없는 사고 상황</h3>
+          <p class="text-amber-900/90 leading-relaxed">
+            브레이크가 파열된 자율주행차가 무단 횡단하는 5명의 보행자와 마주쳤을 때, 핸들을 꺾어 1명의 인도 보행자나 차벽을 들이받아야 할까요? AI는 순간적인 감정이 없으므로 사전에 규칙이 코딩되어 있어야 합니다.
+          </p>
+        </div>
+
+        <div class="p-4 bg-stone-100 border border-stone-200 rounded-xl space-y-2">
+          <h3 class="font-bold text-stone-900">💡 왜 정량적 손실 최소화가 필요할까?</h3>
+          <p class="text-stone-600 leading-relaxed">
+            실제 공공 정책과 안전 공학에서는 감정이나 막연한 원칙에 맡기기보다, <strong>사상자의 수와 부상 확률을 수학적으로 가장 낮추는 방향</strong>으로 알고리즘을 설계하는 것이 사회 전체의 생명을 가장 많이 지켜내는 길입니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Discussion Questions for Students -->
+    <section class="bg-amber-50/50 p-6 rounded-2xl border border-amber-200 text-xs sm:text-sm space-y-3 mb-10">
+      <h3 class="font-bold text-amber-950 flex items-center gap-1.5 text-base">
+        <span>💬</span> 함께 생각해 볼 토론 주제
+      </h3>
+      <ol class="space-y-2 text-stone-700 list-decimal list-inside leading-relaxed">
+        <li><strong>숫자의 힘:</strong> 만약 1명을 희생시켜 구할 수 있는 사람이 5명이 아니라 1,000명, 100만 명이라면 육교 위의 사람을 밀 수 있을까요?</li>
+        <li><strong>행동과 방관:</strong> 레버를 당겨 1명을 죽게 만든 것과, 가만히 있어서 5명이 죽도록 내버려 둔 것 중 어느 쪽이 더 무거운 책임일까요?</li>
+        <li><strong>AI의 기준:</strong> 내가 탑승한 자율주행차가 나(탑승자 1명)를 희생시켜 보행자 5명을 살리도록 설계되어 있다면, 당신은 그 자동차를 구매하시겠습니까?</li>
+      </ol>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-stone-400 border-t border-stone-200 pt-6">
+      <p>SciMath Lab &copy; 2026 — 청소년을 위한 철학 및 윤리 탐구</p>
+    </footer>
+
+  </div>
+</body>
+</html>

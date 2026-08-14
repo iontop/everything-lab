@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>테세우스의 배 역설 (Ship of Theseus) - Everything Lab</title>
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stone: {
+              50: '#fafaf9',
+              100: '#f5f5f4',
+              200: '#e7e5e4',
+              300: '#d6d3d1',
+              400: '#a8a29e',
+              500: '#78716c',
+              600: '#57534e',
+              700: '#44403c',
+              800: '#292524',
+              900: '#1c1917',
+              950: '#0c0a09',
+            },
+            amber: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              600: '#d97706',
+              700: '#b45309',
+              800: '#92400e',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "$", right: "$", display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    input[type=range] { accent-color: #f59e0b; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen selection:bg-amber-100 selection:text-amber-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- Header & Navigation -->
+    <header class="mb-8 border-b border-stone-200 pb-6">
+      <a href="../index.html" class="text-xs text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 mb-3 transition-colors">
+        <span>←</span> 🏠메인페이지
+      </a>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+            테세우스의 배 역설 (Ship of Theseus)
+          </h1>
+          <p class="text-stone-500 text-sm mt-1">
+            부품이 모두 바뀌어도 대상의 정체성은 유지되는가? 물질의 연속성과 기능적 동일성 분석
+          </p>
+        </div>
+        <!-- Domain Badge: Amber (Philosophy) -->
+        <span class="text-xs px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200 shadow-sm flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          🏛️ 형이상학 / 동일성(Identity) 사고실험
+        </span>
+      </div>
+    </header>
+
+    <!-- Interactive Thought Experiment: 12-Column Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+      
+      <!-- Left Panel: Controls & Metrics (5 Cols) -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+            <h2 class="text-sm font-bold text-stone-900">부품 교체 및 재조립 제어</h2>
+            <span id="stepBadge" class="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-amber-100 text-amber-800">
+              교체율: <span id="textReplacePercent">0</span>%
+            </span>
+          </div>
+
+          <!-- Slider for Plank Replacement -->
+          <div>
+            <div class="flex justify-between items-center mb-1.5 text-xs">
+              <label class="font-semibold text-stone-700">널빤지 교체 단계 ($k / N$)</label>
+              <span class="mono font-bold text-stone-900"><span id="valPlanks">0</span> / 20 개 교체됨</span>
+            </div>
+            <input type="range" id="sliderPlanks" min="0" max="20" step="1" value="0" class="w-full h-2 bg-stone-200 rounded-lg cursor-pointer">
+            <div class="flex justify-between text-[10px] text-stone-400 mt-1">
+              <span>0% (원형 배)</span>
+              <span>50% (절반 교체)</span>
+              <span>100% (완전 신형)</span>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button type="button" id="btnStep0" class="py-2 text-xs font-medium rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
+              원형 (0%)
+            </button>
+            <button type="button" id="btnStep50" class="py-2 text-xs font-medium rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
+              절반 (50%)
+            </button>
+            <button type="button" id="btnStep100" class="py-2 text-xs font-medium rounded-lg bg-amber-600 hover:bg-amber-700 text-white transition font-semibold shadow-sm">
+              전면 교체 (100%)
+            </button>
+          </div>
+
+          <!-- Question Switch: Ship A vs Ship B -->
+          <div class="p-3.5 bg-stone-50 rounded-xl border border-stone-200/80 space-y-2 text-xs">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-stone-800">질문 대상 선택</span>
+              <span class="font-mono text-[11px] text-stone-500" id="currentViewTarget">연속 항해 배 (A)</span>
+            </div>
+            <p class="text-stone-600 text-[11px] leading-relaxed">
+              <strong>배 A:</strong> 낡은 부품을 새 부품으로 점진 교체하며 항해를 이어온 배.<br>
+              <strong>배 B:</strong> 교체되어 버려진 원래 목재들을 모두 모아 그대로 재조립한 배.
+            </p>
+          </div>
+        </div>
+
+        <!-- Metric Output Cards (3 Grid) -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[10px] text-stone-400 font-semibold uppercase tracking-wider mb-1">원형 목재 보전율</div>
+            <div class="text-base font-bold mono text-stone-900" id="metricOriginalRatio">100%</div>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[10px] text-stone-400 font-semibold uppercase tracking-wider mb-1">기능적 연속성</div>
+            <div class="text-base font-bold mono text-blue-600" id="metricContinuity">100% 유지</div>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[10px] text-stone-400 font-semibold uppercase tracking-wider mb-1">실용적 가치(효용)</div>
+            <div class="text-base font-bold mono text-emerald-600" id="metricUtility">정상 항해 가능</div>
+          </div>
+        </div>
+
+        <!-- Realtime Philosophical Interpretation -->
+        <div class="p-4 bg-stone-100/90 rounded-2xl border border-stone-200 text-xs space-y-1.5">
+          <div class="font-bold text-stone-900 flex items-center justify-between">
+            <span>실질적 평가 결론:</span>
+            <span id="verdictBadge" class="text-amber-800 font-mono font-semibold">완전한 원형 동일성</span>
+          </div>
+          <p id="verdictDesc" class="text-stone-600 leading-relaxed">
+            모든 부품과 구조가 테세우스가 탑승했던 당시와 일치하여 물질적 실체와 기능이 완벽히 보전되어 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Panel: Visual Viewport (7 Cols) -->
+      <div class="lg:col-span-7 bg-stone-950 rounded-2xl p-5 border border-stone-800 flex flex-col justify-between shadow-xl">
+        <div class="flex items-center justify-between pb-3 border-b border-stone-800 text-xs text-stone-400 font-mono">
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            DYNAMIC SHIP COMPONENT VISUALIZER
+          </span>
+          <span class="text-stone-400">20개의 블록 모듈</span>
+        </div>
+
+        <!-- Visual Canvas Display Area -->
+        <div class="py-4 space-y-6">
+          
+          <!-- Ship A: Continuous Ship -->
+          <div class="bg-stone-900/90 p-4 rounded-xl border border-stone-800 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-amber-400 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                배 A (연속 개조형 / 항해 중인 배)
+              </span>
+              <span class="font-mono text-[11px] text-stone-400" id="shipALabel">새 부품: 0 / 20</span>
+            </div>
+            <!-- Planks Bar -->
+            <div class="grid grid-cols-10 sm:grid-cols-20 gap-1 p-2 bg-stone-950 rounded-lg border border-stone-800/80" id="planksShipA">
+              <!-- Rendered via JS -->
+            </div>
+            <div class="flex justify-between text-[10px] text-stone-400 font-mono">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-amber-700"></span> 원본 부품 (갈색)</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-blue-500"></span> 교체된 새 부품 (파란색)</span>
+            </div>
+          </div>
+
+          <!-- Ship B: Reconstructed Ship from old discarded parts -->
+          <div class="bg-stone-900/90 p-4 rounded-xl border border-stone-800 space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-stone-300 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-stone-500"></span>
+                배 B (폐자재 재조립형 / 박물관 배)
+              </span>
+              <span class="font-mono text-[11px] text-stone-400" id="shipBLabel">수집된 원본: 0 / 20</span>
+            </div>
+            <!-- Planks Bar for Ship B -->
+            <div class="grid grid-cols-10 sm:grid-cols-20 gap-1 p-2 bg-stone-950 rounded-lg border border-stone-800/80" id="planksShipB">
+              <!-- Rendered via JS -->
+            </div>
+            <div class="flex justify-between text-[10px] text-stone-400 font-mono">
+              <span>버려진 원본 부품들을 창고에 모아 다시 조립한 배</span>
+              <span id="shipBStatusText" class="text-stone-400">조립 미완료 (부품 부족)</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Viewport Bottom Legend -->
+        <div class="pt-3 border-t border-stone-800 text-[11px] text-stone-400 flex flex-wrap justify-between items-center gap-2">
+          <span>💡 슬라이더를 100%까지 올려 두 배의 상태 변화를 비교해보세요.</span>
+          <span class="font-mono text-stone-400">Status: Real-time Analysis</span>
+        </div>
+      </div>
+
+    </div>
+
+      <!-- Centered Infographic Image -->
+      <div class="flex flex-col items-center">
+        <div class="p-3 bg-stone-50 border border-stone-200 rounded-xl shadow-inner max-w-lg w-full">
+          <img src="./ship-of-theseus.png" alt="테세우스의 배 역설" class="w-full h-auto rounded-lg shadow-sm border border-stone-200">
+        </div>
+        <p class="text-xs text-stone-400 mt-2 text-center">테세우스의 배 역설</p>
+      </div>
+    </section>
+
+    <!-- Core Philosophical Concept Breakdown -->
+    <section class="space-y-6 mb-10">
+      <h2 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+        1. 테세우스의 배 역설의 3단계 전개
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-2">
+          <div class="text-xs font-mono font-bold text-amber-700 uppercase">Step 1. 사소한 교체</div>
+          <h3 class="font-bold text-stone-900 text-sm">나무판 1개를 바꾼 배</h3>
+          <p class="text-stone-600 leading-relaxed text-xs">
+            테세우스의 배에서 썩은 널빤지 딱 1개를 새것으로 바꿨습니다. 누구나 이 배가 여전히 '테세우스의 배'라는 점에 동의합니다.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-2">
+          <div class="text-xs font-mono font-bold text-blue-700 uppercase">Step 2. 전면 교체 (배 A)</div>
+          <h3 class="font-bold text-stone-900 text-sm">모든 부품이 바뀐 배</h3>
+          <p class="text-stone-600 leading-relaxed text-xs">
+            오랜 세월 동안 모든 널빤지, 돛, 닻을 하나씩 전부 새 부품으로 교체했습니다. 원래의 물질은 0%지만, 항해 역사와 형태는 끊김 없이 이어졌습니다.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-2">
+          <div class="text-xs font-mono font-bold text-rose-700 uppercase">Step 3. 재조립 배 (배 B)</div>
+          <h3 class="font-bold text-stone-900 text-sm">버려진 원래 나무로 만든 배</h3>
+          <p class="text-stone-600 leading-relaxed text-xs">
+            철학자 토머스 홉스(Thomas Hobbes)의 질문: 누군가 버려진 원래 부품들을 모아 똑같이 조립했다면, <strong>진짜 테세우스의 배는 A일까요, B일까요?</strong>
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Detailed Perspectives & Identity Calculus (KaTeX) -->
+    <section class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-sm space-y-6 mb-10">
+      <div class="border-b border-stone-100 pb-4">
+        <h2 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          2. 동일성을 바라보는 3가지 철학적 기준
+        </h2>
+        <p class="text-xs text-stone-500 mt-1">대상의 '정체성(Identity)'을 무엇으로 정의할 것인가에 대한 관점 비교</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+        
+        <!-- View 1: Substance Essentialism -->
+        <div class="p-5 bg-stone-50 rounded-xl border border-stone-200 space-y-3">
+          <div class="font-bold text-stone-900 text-sm flex items-center justify-between">
+            <span>1. 물질적 구성설</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-200 text-stone-700">물질 기준</span>
+          </div>
+          <p class="text-stone-600 leading-relaxed">
+            사물의 정체성은 그것을 이루고 있는 <strong>물리적 원자와 물질 자체</strong>에 귀속된다는 입장입니다.
+          </p>
+          <div class="p-2.5 bg-white rounded-lg border border-stone-200 font-mono text-center text-stone-800">
+            $$S_0 = S_B \quad (S_0 \neq S_A)$$
+          </div>
+          <p class="text-stone-600">
+            • 결론: 원래의 목재를 그대로 지닌 <strong>배 B</strong>가 진짜 테세우스의 배입니다.
+          </p>
+        </div>
+
+        <!-- View 2: Spatiotemporal Continuity -->
+        <div class="p-5 bg-stone-50 rounded-xl border border-stone-200 space-y-3">
+          <div class="font-bold text-stone-900 text-sm flex items-center justify-between">
+            <span>2. 시공간적 연속설</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-100 text-blue-800">역사 기준</span>
+          </div>
+          <p class="text-stone-600 leading-relaxed">
+            시간과 공간 속에서 끊김 없이 <strong>인과적인 궤적과 항해 기록을 이어온 대상</strong>이 동일하다는 입장입니다.
+          </p>
+          <div class="p-2.5 bg-white rounded-lg border border-stone-200 font-mono text-center text-stone-800">
+            $$S_0 \xrightarrow{\text{점진적 갱신}} S_A$$
+          </div>
+          <p class="text-stone-600">
+            • 결론: 항해의 역사와 연속성을 이어받은 <strong>배 A</strong>가 진짜 테세우스의 배입니다.
+          </p>
+        </div>
+
+        <!-- View 3: Functional / Pragmatic View -->
+        <div class="p-5 bg-amber-50/60 rounded-xl border border-amber-200 space-y-3">
+          <div class="font-bold text-amber-950 text-sm flex items-center justify-between">
+            <span>3. 기능 및 실용주의 관점</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-200 text-amber-900">효용 기준</span>
+          </div>
+          <p class="text-amber-900/90 leading-relaxed">
+            '정체성'이란 고정불변의 신비로운 실체가 아니라, <strong>인간 사회에서 어떤 기능과 실질적 가치를 수행하는가</strong>에 따른 실용적 규약이라는 입장입니다.
+          </p>
+          <div class="p-2.5 bg-white rounded-lg border border-amber-200 font-mono text-center text-stone-800">
+            $$\text{Utility}(S_A) > \text{Utility}(S_B)$$
+          </div>
+          <p class="text-amber-900/90">
+            • 결론: 실제 바다를 건너는 항해 기능을 온전히 발휘하는 배($S_A$)가 사회적·실용적으로 진짜 배로 인정받습니다.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Comparison Matrix -->
+      <div class="overflow-x-auto border border-stone-200 rounded-xl">
+        <table class="w-full text-left text-xs text-stone-700">
+          <thead class="bg-stone-100 text-stone-900 font-semibold border-b border-stone-200">
+            <tr>
+              <th class="p-3">구분</th>
+              <th class="p-3">배 A (모든 부품 교체형)</th>
+              <th class="p-3">배 B (폐자재 재조립형)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200">
+            <tr>
+              <td class="p-3 font-semibold text-stone-900">물리적 원형 보전율</td>
+              <td class="p-3 text-rose-600 font-mono font-semibold">0% (모두 새 재료)</td>
+              <td class="p-3 text-emerald-600 font-mono font-semibold">100% (원래 목재)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-stone-900">시공간적 항해 연속성</td>
+              <td class="p-3 text-emerald-600 font-semibold">100% 유지 (단 한 번도 배의 지위가 끊기지 않음)</td>
+              <td class="p-3 text-stone-500">단절됨 (한동안 창고에 쌓인 폐목재 더미였음)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-stone-900">실질적 기능 및 안전성</td>
+              <td class="p-3 font-semibold text-blue-700">최고 (튼튼한 새 자재로 정상 항해 가능)</td>
+              <td class="p-3 text-stone-500">부실함 (부식되고 낡은 폐목재로 안전 위험)</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-stone-900">사회적 유용성 결론</td>
+              <td class="p-3 font-bold text-amber-800">실용적 도구로서의 테세우스 배</td>
+              <td class="p-3 font-bold text-stone-700">역사적 유물로서의 테세우스 배</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Modern 21st Century Applications -->
+    <section class="bg-white p-6 sm:p-8 rounded-2xl border border-stone-200 shadow-sm space-y-6 mb-10">
+      <div class="border-b border-stone-100 pb-4">
+        <h2 class="text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          3. 현대 과학과 일상에서의 테세우스의 배
+        </h2>
+        <p class="text-xs text-stone-500 mt-1">테세우스의 배는 단순한 신화 이야기가 아닌 현대 과학의 가장 첨예한 질문입니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        
+        <div class="p-4 bg-stone-50 rounded-xl border border-stone-200 space-y-2">
+          <div class="text-base">🧬</div>
+          <h3 class="font-bold text-stone-900 text-sm">인간 신체 세포의 교체</h3>
+          <p class="text-stone-600 leading-relaxed">
+            인체의 세포는 약 7~10년마다 거의 대부분이 죽고 새로운 세포로 교체됩니다. 그렇다면 10년 전의 '나'와 지금의 '나'는 과연 같은 사람일까요? 물질이 바뀌어도 기억과 인과적 의식의 연속성이 나를 규정합니다.
+          </p>
+        </div>
+
+        <div class="p-4 bg-stone-50 rounded-xl border border-stone-200 space-y-2">
+          <div class="text-base">🚀</div>
+          <h3 class="font-bold text-stone-900 text-sm">순간이동기(Teleporter) 역설</h3>
+          <p class="text-stone-600 leading-relaxed">
+            SF 영화의 전송 장치처럼 내 몸의 원자를 모두 분해한 뒤, 화성에서 새로운 원자로 똑같이 재조립한다면 나는 순간이동을 한 것일까요, 아니면 원본은 죽고 복제본이 태어난 것일까요?
+          </p>
+        </div>
+
+        <div class="p-4 bg-stone-50 rounded-xl border border-stone-200 space-y-2">
+          <div class="text-base">💻</div>
+          <h3 class="font-bold text-stone-900 text-sm">AI와 뇌 마인드 업로딩</h3>
+          <p class="text-stone-600 leading-relaxed">
+            인간의 뉴런을 하나씩 반도체 칩으로 점진 교체하여 뇌 전체를 실리콘 칩으로 바꾼다면, 나의 자아와 의식은 컴퓨터 안에서 그대로 보전될 수 있을까요?
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Discussion Questions -->
+    <section class="bg-amber-50/60 p-6 rounded-2xl border border-amber-200 text-xs sm:text-sm space-y-3 mb-10">
+      <h3 class="font-bold text-amber-950 flex items-center gap-2 text-base">
+        <span>💬</span> 고등학생을 위한 철학 토론 질문
+      </h3>
+      <ul class="space-y-2 text-stone-700 list-disc list-inside leading-relaxed text-xs sm:text-sm">
+        <li><strong>박물관 큐레이터의 딜레마:</strong> 만약 여러분이 박물관 관장이라면, 실제 바다를 항해했던 100% 개조 배(A)와 원래 나무로 다시 짠 배(B) 중 어느 것을 테세우스의 진짜 배로 전시하시겠습니까?</li>
+        <li><strong>스마트폰 액정과 배터리:</strong> 스마트폰의 액정, 배터리, 메인보드, 케이스를 모두 AS센터에서 바꿨다면 이것은 내가 쓰던 스마트폰일까요, 새 스마트폰일까요?</li>
+        <li><strong>우리가 '동일성'을 부여하는 이유:</strong> 사물의 영구불변한 알맹이가 없더라도, 우리가 그것에 이름을 붙이고 동일하다고 인정하는 사회적·실용적 효용은 무엇일까요?</li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-stone-400 border-t border-stone-200 pt-6">
+      <p>SciMath Lab &copy; 2026 — 형이상학과 실용적 동일성 탐구 가이드</p>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Visualizer Logic -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const TOTAL_PLANKS = 20;
+      let replacedCount = 0;
+
+      const sliderPlanks = document.getElementById('sliderPlanks');
+      const valPlanks = document.getElementById('valPlanks');
+      const textReplacePercent = document.getElementById('textReplacePercent');
+      const btnStep0 = document.getElementById('btnStep0');
+      const btnStep50 = document.getElementById('btnStep50');
+      const btnStep100 = document.getElementById('btnStep100');
+
+      const planksShipA = document.getElementById('planksShipA');
+      const planksShipB = document.getElementById('planksShipB');
+      const shipALabel = document.getElementById('shipALabel');
+      const shipBLabel = document.getElementById('shipBLabel');
+      const shipBStatusText = document.getElementById('shipBStatusText');
+
+      const metricOriginalRatio = document.getElementById('metricOriginalRatio');
+      const metricContinuity = document.getElementById('metricContinuity');
+      const metricUtility = document.getElementById('metricUtility');
+      const verdictBadge = document.getElementById('verdictBadge');
+      const verdictDesc = document.getElementById('verdictDesc');
+
+      function initPlanks() {
+        planksShipA.innerHTML = '';
+        planksShipB.innerHTML = '';
+
+        for (let i = 0; i < TOTAL_PLANKS; i++) {
+          const divA = document.createElement('div');
+          divA.id = `plank-a-${i}`;
+          divA.className = 'h-7 rounded-sm transition-all duration-300 bg-amber-700';
+          planksShipA.appendChild(divA);
+
+          const divB = document.createElement('div');
+          divB.id = `plank-b-${i}`;
+          divB.className = 'h-7 rounded-sm transition-all duration-300 bg-stone-900 border border-stone-800';
+          planksShipB.appendChild(divB);
+        }
+      }
+
+      function updateState(count) {
+        replacedCount = count;
+        sliderPlanks.value = count;
+        valPlanks.textContent = count;
+        const percent = Math.round((count / TOTAL_PLANKS) * 100);
+        textReplacePercent.textContent = percent;
+
+        // Update Ship A Planks
+        for (let i = 0; i < TOTAL_PLANKS; i++) {
+          const plankA = document.getElementById(`plank-a-${i}`);
+          if (i < count) {
+            plankA.className = 'h-7 rounded-sm transition-all duration-300 bg-blue-500 shadow-sm';
+          } else {
+            plankA.className = 'h-7 rounded-sm transition-all duration-300 bg-amber-700 shadow-sm';
+          }
+        }
+        shipALabel.textContent = `새 부품: ${count} / ${TOTAL_PLANKS}`;
+
+        // Update Ship B Planks
+        for (let i = 0; i < TOTAL_PLANKS; i++) {
+          const plankB = document.getElementById(`plank-b-${i}`);
+          if (i < count) {
+            plankB.className = 'h-7 rounded-sm transition-all duration-300 bg-amber-700 shadow-sm';
+          } else {
+            plankB.className = 'h-7 rounded-sm transition-all duration-300 bg-stone-800/40 border border-stone-800';
+          }
+        }
+        shipBLabel.textContent = `수집된 원본: ${count} / ${TOTAL_PLANKS}`;
+
+        // Metrics & Descriptions
+        const originalRatio = 100 - percent;
+        metricOriginalRatio.textContent = `${originalRatio}%`;
+
+        if (count === 0) {
+          metricContinuity.textContent = '100% (원형)';
+          metricUtility.textContent = '정상 운항';
+          shipBStatusText.textContent = '조립 불가 (부품 없음)';
+          verdictBadge.textContent = '완전한 원형 동일성';
+          verdictDesc.textContent = '모든 부품과 구조가 테세우스 당시와 정확히 일치하여 물질과 기능이 완전합니다.';
+        } else if (count < TOTAL_PLANKS) {
+          metricContinuity.textContent = '연속적 보전 중';
+          metricUtility.textContent = '정상 운항';
+          shipBStatusText.textContent = `수집 중 (${percent}% 완성)`;
+          verdictBadge.textContent = '점진적 갱신 진행';
+          verdictDesc.textContent = `부품의 ${percent}%가 교체되었으나, 점진적 교체로 인해 배 A의 항해 기능과 사회적 동일성은 아무런 단절 없이 지속됩니다.`;
+        } else {
+          metricContinuity.textContent = '역사적 연속성 100%';
+          metricUtility.textContent = '최상의 항해 성능';
+          shipBStatusText.textContent = '원본 부품 100% 재조립 완료!';
+          verdictBadge.textContent = '홉스의 이중 역설 발생';
+          verdictDesc.textContent = '배 A는 100% 새 자재로 최상의 항해 효용을 지니며, 배 B는 100% 원본 폐자재로 역사적 유물 가치를 지닙니다. 어떤 목적과 기능을 보느냐에 따라 동일성이 결정됩니다.';
+        }
+      }
+
+      sliderPlanks.addEventListener('input', (e) => {
+        updateState(parseInt(e.target.value, 10));
+      });
+
+      btnStep0.addEventListener('click', () => updateState(0));
+      btnStep50.addEventListener('click', () => updateState(10));
+      btnStep100.addEventListener('click', () => updateState(20));
+
+      initPlanks();
+      updateState(0);
+    });
+  </script>
+</body>
+</html>
