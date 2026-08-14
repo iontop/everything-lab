@@ -3,80 +3,629 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>경험 기계 (Experience Machine) - Everything Lab</title>
+  <title>경험 기계 사고실험 - Everything Lab</title>
 
-  <!-- Tailwind CSS & Configuration -->
+  <!-- 1. Tailwind & Theme Config -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../assets/js/tailwind-config.js"></script>
 
-  <!-- Global CSS -->
-  <link rel="stylesheet" href="../assets/css/global.css">
+  <!-- 2. KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
 
-  <style>
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-  </style>
+  <!-- 3. Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
 </head>
 <body class="bg-stone-50 text-stone-900 antialiased min-h-screen selection:bg-amber-100 selection:text-amber-900">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
 
-    <!-- Header & Navigation -->
+    <!-- Header -->
     <header class="mb-8 border-b border-stone-200 pb-6">
       <a href="../index.html" class="text-xs text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 mb-3 transition-colors">
-        <span>←</span> 🏠메인페이지
+        <span>←</span>
+        <span>🏠 메인페이지</span>
       </a>
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
-            경험 기계 (Experience Machine)
+            노직의 경험 기계 (Experience Machine)
           </h1>
           <p class="text-stone-500 text-sm mt-1">
-            진짜 현실의 가치: 완벽한 가상현실 속 삶과 불완전한 현실 속 삶 중 무엇을 선택할 것인가?
+            진짜 현실의 가치: 100% 완벽한 가상 행복 vs 고통과 역경이 존재하는 불완전한 현실
           </p>
         </div>
         <!-- Domain Badge: Amber (Philosophy) -->
         <span class="text-xs px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200 shadow-sm flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
           🏛️ 윤리학 / 가치론 사고실험
         </span>
       </div>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-      <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-4">
-        <h2 class="text-lg font-bold text-stone-900">쾌락주의와 로버트 노직</h2>
-        <p class="text-stone-600 text-sm leading-relaxed">
-          만약 당신이 원하는 모든 쾌락과 행복을 완벽하게 느끼게 해주는 '경험 기계'가 있다면, 당신은 남은 평생을 그 기계에 접속한 채로 살아가겠습니까? 철학자 로버트 노직(Robert Nozick)은 이 사고실험을 통해 삶의 가치가 단순히 '주관적인 쾌락'이나 '행복한 감정'에만 있는 것이 아님을 주장했습니다.
-        </p>
+      <!-- Centered Infographic Image -->
+      <div class="flex flex-col items-center">
+        <div class="p-3 bg-stone-50 border border-stone-200 rounded-xl shadow-inner max-w-lg w-full">
+          <img src="./experience-machine.png" alt="노직의 '경험기계' 사고실험" class="w-full h-auto rounded-lg shadow-sm border border-stone-200">
+        </div>
+        <p class="text-xs text-stone-400 mt-2 text-center">노직의 '경험기계' 사고실험</p>
+      </div>
+    </section>
+
+    <!-- Main Grid: 12-Column Responsive Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-8">
+      
+      <!-- Left Panel: Controls & Metrics (5 Cols) -->
+      <div class="md:col-span-5 space-y-5">
+        
+        <!-- Mode Selector Card -->
+        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">세계 선택 (Choice)</span>
+            <span id="currentStatusBadge" class="text-[11px] px-2 py-0.5 rounded font-mono font-medium bg-amber-100 text-amber-900 border border-amber-300">
+              가상 경험 기계
+            </span>
+          </div>
+
+          <!-- Two World Buttons -->
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnVirtual" class="py-2.5 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 font-semibold text-xs transition flex flex-col items-center gap-1 shadow-sm">
+              <span class="text-base">💊 파란 약 (가상)</span>
+              <span class="text-[10px] text-amber-700 font-normal">완벽한 쾌락 기계 접속</span>
+            </button>
+            <button id="btnReal" class="py-2.5 px-3 rounded-lg border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 font-semibold text-xs transition flex flex-col items-center gap-1">
+              <span class="text-base">💊 빨간 약 (현실)</span>
+              <span class="text-[10px] text-stone-400 font-normal">불완전한 진짜 삶 잔류</span>
+            </button>
+          </div>
+
+          <!-- Parameter Sliders -->
+          <div class="space-y-3 pt-2 border-t border-stone-100">
+            <!-- Slider 1: 가상 쾌락 강도 -->
+            <div>
+              <div class="flex justify-between items-center mb-1 text-xs">
+                <label class="font-medium text-stone-700">주관적 쾌락 지수 ($P$)</label>
+                <span class="font-mono font-semibold text-amber-700"><span id="valPleasure">100</span>%</span>
+              </div>
+              <input type="range" id="sliderPleasure" min="0" max="100" step="1" value="100" 
+                     class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer accent-amber-600">
+              <div class="flex justify-between text-[10px] text-stone-400 mt-0.5">
+                <span>0% (무감각)</span><span>50%</span><span>100% (극대 쾌락)</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: 현실 역경 및 불확실성 -->
+            <div>
+              <div class="flex justify-between items-center mb-1 text-xs">
+                <label class="font-medium text-stone-700">현실의 고통/도전 ($C$)</label>
+                <span class="font-mono font-semibold text-stone-700"><span id="valChallenge">0</span>%</span>
+              </div>
+              <input type="range" id="sliderChallenge" min="0" max="100" step="1" value="0" 
+                     class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer accent-stone-700">
+              <div class="flex justify-between text-[10px] text-stone-400 mt-0.5">
+                <span>0% (고통 없음)</span><span>50%</span><span>100% (극한 시련)</span>
+              </div>
+            </div>
+
+            <!-- Slider 3: 실재성 가중치 -->
+            <div>
+              <div class="flex justify-between items-center mb-1 text-xs">
+                <label class="font-medium text-stone-700">실재성과 자율성 가치 ($\alpha$)</label>
+                <span class="font-mono font-semibold text-stone-700"><span id="valAuthenticity">50</span>%</span>
+              </div>
+              <input type="range" id="sliderAuthenticity" min="0" max="100" step="1" value="50" 
+                     class="w-full h-1.5 bg-stone-200 rounded-lg cursor-pointer accent-amber-600">
+              <div class="flex justify-between text-[10px] text-stone-400 mt-0.5">
+                <span>0% (쾌락만 중요)</span><span>50%</span><span>100% (진짜만 중요)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thought Experiment Prompt Box -->
+          <div class="p-3 bg-stone-50 rounded-lg border border-stone-200 text-xs text-stone-600 leading-relaxed">
+            <p class="font-semibold text-stone-800 mb-1">💡 로버트 노직의 질문:</p>
+            "원하는 소설 쓰기, 이상형과의 사랑 등 모든 경험을 완벽하게 뇌 자극으로 주는 기계가 있다면, 당신은 남은 일생 동안 접속하겠습니까?"
+          </div>
+        </div>
+
+        <!-- Metric Output Cards -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">주관적 쾌락 ($H_{sub}$)</div>
+            <div class="text-base sm:text-lg font-bold font-mono text-amber-600" id="metricPleasure">100.0</div>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">실재적 존재감 ($A_{real}$)</div>
+            <div class="text-base sm:text-lg font-bold font-mono text-stone-900" id="metricAuthentic">0.0</div>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">총 실존 가치 ($V_{life}$)</div>
+            <div class="text-base sm:text-lg font-bold font-mono text-stone-900" id="metricTotal">50.0</div>
+          </div>
+        </div>
+
       </div>
 
-      <div class="bg-stone-900 text-stone-100 p-6 rounded-2xl border border-stone-800 shadow-sm space-y-4">
-        <h2 class="text-lg font-bold text-amber-400">당신의 선택은?</h2>
-        <div class="space-y-3">
-          <button class="w-full py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-semibold transition">
-            기계에 접속한다 (완벽한 행복)
-          </button>
-          <button class="w-full py-3 bg-stone-700 hover:bg-stone-600 text-white rounded-lg font-semibold transition">
-            현실에 남는다 (진짜 삶)
-          </button>
+      <!-- Right Panel: Dark Canvas / Simulation Viewport (7 Cols) -->
+      <div class="md:col-span-7 bg-stone-950 rounded-xl p-4 border border-stone-800 flex flex-col justify-between shadow-inner space-y-3">
+        <!-- Canvas Status Header -->
+        <div class="flex items-center justify-between text-xs px-1">
+          <div class="flex items-center gap-2">
+            <span id="canvasPulseDot" class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span id="canvasModeLabel" class="font-mono text-amber-300 font-semibold">STATE: SIMULATION_CONNECTED</span>
+          </div>
+          <span class="font-mono text-stone-400 text-[11px]" id="simBioData">DOPAMINE: 100% | REALITY: 0%</span>
         </div>
-        <p class="text-xs text-stone-400 mt-4">
-          * 노직에 따르면, 대부분의 사람들은 현실에 남는 것을 선택합니다. 이는 우리가 그저 행복한 경험을 '느끼는' 것을 넘어, 실제로 무언가를 '하고', 어떤 사람이 '되는' 것을 중요하게 여긴다는 증거입니다.
-        </p>
+
+        <!-- Canvas Container -->
+        <div class="relative w-full h-80 sm:h-96 bg-stone-900/95 rounded-lg overflow-hidden border border-stone-800">
+          <canvas id="simCanvas" class="w-full h-full block"></canvas>
+          
+          <!-- Live Overlay Description -->
+          <div class="absolute bottom-3 left-3 right-3 p-3 bg-stone-950/80 backdrop-blur-md rounded-lg border border-stone-800 text-xs text-stone-300">
+            <div class="flex items-center justify-between mb-1">
+              <span id="overlayWorldTitle" class="font-bold text-amber-400">⚡ 뇌 속 전극 자극 (매트릭스 가상세계)</span>
+              <span id="overlayWorldTag" class="text-[10px] font-mono text-stone-400">STATUS: ILLUSION</span>
+            </div>
+            <p id="overlayWorldDesc" class="text-[11px] text-stone-400 leading-normal">
+              당신은 실제로 아무것도 하지 않고 수조 안의 뇌로 떠 있습니다. 하지만 당신은 노벨상을 받고 최고의 연인과 결혼했다고 100% 믿고 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Thought Poll -->
+        <div class="bg-stone-900 p-3 rounded-lg border border-stone-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-stone-300 font-medium">당신의 최종 선택은?</span>
+          <div class="flex gap-2">
+            <button id="pollVirtual" class="px-3 py-1 bg-amber-900/60 hover:bg-amber-800 text-amber-200 border border-amber-700/50 rounded text-xs transition">
+              기계에 영원히 접속한다
+            </button>
+            <button id="pollReal" class="px-3 py-1 bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 rounded text-xs transition">
+              현실에 남는다
+            </button>
+          </div>
+        </div>
       </div>
+
     </div>
 
-    <!-- Discussion Questions -->
-    <section class="bg-amber-50/60 p-6 rounded-2xl border border-amber-200 text-xs sm:text-sm space-y-3 mb-10">
+    <!-- KaTeX Logical Formulation & Philosophical Deduction -->
+    <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-4 mb-8">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm sm:text-base font-semibold text-stone-900">
+          실시간 논리 정식화: 쾌락주의 vs 노직의 실존적 가치론
+        </h2>
+        <span class="text-xs text-stone-500 font-mono">KaTeX Logic Framework</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        
+        <!-- Proposition 1: Hedonistic Axiom -->
+        <div class="p-4 bg-stone-50 rounded-lg border border-stone-100 space-y-2">
+          <div class="font-semibold text-stone-800 flex items-center justify-between">
+            <span>1. 쾌락주의(Hedonism)의 기본 전제</span>
+            <span class="text-[10px] bg-stone-200 text-stone-700 px-1.5 py-0.5 rounded">벤담·밀의 공리주의</span>
+          </div>
+          <p class="text-stone-600 leading-relaxed">
+            "오직 '쾌락(행복한 내면적 감정)'만이 유일한 본래적 선이며, '고통'만이 유일한 악이다."
+          </p>
+          <div id="formulaHedonism" class="py-2 text-stone-900 overflow-x-auto text-center font-mono"></div>
+          <p class="text-[11px] text-stone-500">
+            쾌락주의가 참이라면, 쾌락을 극대화해 주는 경험 기계 속 삶($V_{virtual}$)은 무조건 현실의 삶($V_{real}$)보다 우월해야 합니다.
+          </p>
+        </div>
+
+        <!-- Proposition 2: Nozick's Argument -->
+        <div class="p-4 bg-stone-50 rounded-lg border border-stone-100 space-y-2">
+          <div class="font-semibold text-stone-800 flex items-center justify-between">
+            <span>2. 로버트 노직(Nozick)의 반박 수식</span>
+            <span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">실재성과 자율성</span>
+          </div>
+          <p class="text-stone-600 leading-relaxed">
+            "삶의 총 가치는 주관적 경험 외에도 <strong>'실제로 행함'</strong>, <strong>'어떤 사람이 됨'</strong>, <strong>'실재와의 접촉'</strong>이 결정한다."
+          </p>
+          <div id="formulaNozick" class="py-2 text-stone-900 overflow-x-auto text-center font-mono"></div>
+          <p class="text-[11px] text-stone-500">
+            우리가 접속을 거부하는 직관은 쾌락 이외의 본래적 가치($A_{real} > 0$)가 존재함을 증명합니다.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Deep Dive: High School Ethics & Matrix Connection -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      
+      <!-- Card 1: 노직이 밝혀낸 3가지 이유 -->
+      <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center">1</span>
+          <h3 class="font-semibold text-sm text-stone-900">기계를 거부하는 3가지 이유</h3>
+        </div>
+        <ul class="space-y-2 text-xs text-stone-600 leading-relaxed">
+          <li><strong>① 실제 행위(Doing):</strong> 단지 무언가를 했다는 기분을 느끼는 것이 아니라, <em>실제로 그 일을 해내길</em> 원함.</li>
+          <li><strong>② 존재의 주체(Being):</strong> 수조에 둥둥 뜬 무기력한 육체가 아니라 <em>용기 있고 따뜻한 인간 그 자체</em>가 되길 원함.</li>
+          <li><strong>③ 진짜 실재와의 접촉:</strong> 인공적으로 조작된 환상이 아닌 <em>더 깊은 진짜 세계</em>와 연결되길 원함.</li>
+        </ul>
+      </div>
+
+      <!-- Card 2: 영화 매트릭스와의 연결 -->
+      <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center">2</span>
+          <h3 class="font-semibold text-sm text-stone-900">영화 &lt;매트릭스&gt;의 비유</h3>
+        </div>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          영화 &lt;매트릭스&gt;에서 배신자 <strong>사이퍼(Cypher)</strong>는 "무지가 축복이다"라며 가짜 스테이크의 맛(쾌락)을 택해 다시 기계로 들어갑니다.
+        </p>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          반면 주인공 <strong>네오(Neo)</strong>는 맛없고 차가운 죽을 먹으며 고통받더라도 <em>빨간 약</em>을 삼키고 진짜 현실을 지킵니다. 여러분은 누구의 선택을 지지하나요?
+        </p>
+      </div>
+
+      <!-- Card 3: 현대적 시사점: VR과 AI 시대 -->
+      <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-xs flex items-center justify-center">3</span>
+          <h3 class="font-semibold text-sm text-stone-900">현대 테크 윤리의 질문</h3>
+        </div>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          완벽한 메타버스(VR), AI 연인, SNS의 꾸며진 이미지 속에서 우리는 이미 부분적인 '경험 기계' 속에 살고 있을지도 모릅니다.
+        </p>
+        <p class="text-xs text-stone-600 leading-relaxed">
+          필터로 가공된 완벽한 인정과 가상 쾌락이 진짜 인간적 성장과 상처받을 용기를 대신할 수 있을지 성찰해 보아야 합니다.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Discussion Prompt Box -->
+    <section class="bg-amber-50/70 p-6 rounded-xl border border-amber-200 text-xs sm:text-sm space-y-3">
       <h3 class="font-bold text-amber-950 flex items-center gap-2 text-base">
-        <span>💬</span> 생각해 볼 질문들
+        <span>💬</span> 교실 토론 주제
       </h3>
-      <ul class="space-y-2 text-stone-700 list-disc list-inside leading-relaxed text-xs sm:text-sm">
-        <li>우리가 겪는 고통과 실패조차도 가치가 있을까요?</li>
-        <li>영화 '매트릭스'의 가상세계와 '경험 기계'는 어떤 공통점이 있을까요?</li>
-        <li>거짓된 행복과 불행한 진실 중 하나를 고르라면 무엇을 선택하시겠습니까?</li>
-      </ul>
+      <ol class="space-y-2 text-stone-800 list-decimal list-inside leading-relaxed text-xs sm:text-sm">
+        <li>내가 느끼는 감정이 100% 진짜와 똑같다면, 그 경험이 '가짜'라는 사실이 왜 나를 찜찜하게 만들까요?</li>
+        <li>실패의 아픔, 상실의 슬픔 같은 부정적인 감정도 우리 삶의 의미를 만드는 데 꼭 필요한 요소일까요?</li>
+        <li>만약 1년 단위로 기계에서 나와 접속 연장 여부를 결정할 수 있다면 당신의 선택은 달라질까요?</li>
+      </ol>
     </section>
 
   </div>
+
+  <!-- Interactive Simulation Script -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Canvas Elements & Setup
+      const canvas = document.getElementById('simCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // 2. Control Elements
+      const btnVirtual = document.getElementById('btnVirtual');
+      const btnReal = document.getElementById('btnReal');
+      const sliderPleasure = document.getElementById('sliderPleasure');
+      const sliderChallenge = document.getElementById('sliderChallenge');
+      const sliderAuthenticity = document.getElementById('sliderAuthenticity');
+
+      const valPleasure = document.getElementById('valPleasure');
+      const valChallenge = document.getElementById('valChallenge');
+      const valAuthenticity = document.getElementById('valAuthenticity');
+
+      const metricPleasure = document.getElementById('metricPleasure');
+      const metricAuthentic = document.getElementById('metricAuthentic');
+      const metricTotal = document.getElementById('metricTotal');
+
+      const currentStatusBadge = document.getElementById('currentStatusBadge');
+      const canvasPulseDot = document.getElementById('canvasPulseDot');
+      const canvasModeLabel = document.getElementById('canvasModeLabel');
+      const simBioData = document.getElementById('simBioData');
+
+      const overlayWorldTitle = document.getElementById('overlayWorldTitle');
+      const overlayWorldTag = document.getElementById('overlayWorldTag');
+      const overlayWorldDesc = document.getElementById('overlayWorldDesc');
+
+      const pollVirtual = document.getElementById('pollVirtual');
+      const pollReal = document.getElementById('pollReal');
+
+      // State Variables
+      let currentMode = 'virtual'; // 'virtual' or 'real'
+      let pleasure = 100;
+      let challenge = 0;
+      let authenticityWeight = 50; // alpha in percentage
+
+      // Animation Variables
+      let animationFrameId;
+      let time = 0;
+      const matrixDrops = [];
+      const numDrops = 35;
+      const matrixChars = '01XYZNOZICKHEDONISMPLEASURE';
+
+      // Initialize Matrix Drops
+      for (let i = 0; i < numDrops; i++) {
+        matrixDrops.push({
+          x: Math.random(),
+          y: Math.random() * 200 - 200,
+          speed: 1 + Math.random() * 2.5,
+          char: matrixChars[Math.floor(Math.random() * matrixChars.length)],
+          size: 10 + Math.random() * 6
+        });
+      }
+
+      // High-DPI Canvas Resizing
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.resetTransform();
+        ctx.scale(dpr, dpr);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Update Formulas via KaTeX
+      function updateKaTeX() {
+        if (!window.katex) return;
+
+        const pVal = (pleasure).toFixed(0);
+        const cVal = (challenge).toFixed(0);
+        const aWeight = (authenticityWeight / 100).toFixed(2);
+
+        // Hedonism Formula
+        const formula1 = `V_{\\text{hedonism}} = P - C = ${pVal} - ${cVal} = ${(pleasure - challenge).toFixed(0)}`;
+        katex.render(formula1, document.getElementById('formulaHedonism'), { displayMode: true, throwOnError: false });
+
+        // Nozick's Multivalue Formula
+        const authenticScore = currentMode === 'virtual' ? 0 : 100;
+        const totalVal = ( (1 - aWeight) * (pleasure - challenge) + aWeight * authenticScore ).toFixed(1);
+
+        const formula2 = `V_{\\text{life}} = (1 - \\alpha)(P - C) + \\alpha \\cdot A_{\\text{real}} = ${totalVal}`;
+        katex.render(formula2, document.getElementById('formulaNozick'), { displayMode: true, throwOnError: false });
+      }
+
+      // Update UI & Calculations
+      function updateState() {
+        valPleasure.textContent = pleasure;
+        valChallenge.textContent = challenge;
+        valAuthenticity.textContent = authenticityWeight;
+
+        const effectivePleasure = currentMode === 'virtual' ? pleasure : Math.max(0, pleasure - (challenge * 0.4));
+        const effectivePain = currentMode === 'virtual' ? 0 : challenge;
+        const subHappiness = Math.max(0, effectivePleasure - effectivePain);
+        const authenticVal = currentMode === 'virtual' ? 0 : 100;
+
+        const alpha = authenticityWeight / 100;
+        const totalScore = ((1 - alpha) * subHappiness + alpha * authenticVal).toFixed(1);
+
+        metricPleasure.textContent = subHappiness.toFixed(1);
+        metricAuthentic.textContent = authenticVal.toFixed(1);
+        metricTotal.textContent = totalScore;
+
+        if (currentMode === 'virtual') {
+          currentStatusBadge.className = 'text-[11px] px-2 py-0.5 rounded font-mono font-medium bg-amber-100 text-amber-900 border border-amber-300';
+          currentStatusBadge.textContent = '가상 경험 기계 (VIRTUAL)';
+          
+          btnVirtual.className = 'py-2.5 px-3 rounded-lg border-2 border-amber-500 bg-amber-50 text-amber-900 font-semibold text-xs transition flex flex-col items-center gap-1 shadow-sm';
+          btnReal.className = 'py-2.5 px-3 rounded-lg border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 font-semibold text-xs transition flex flex-col items-center gap-1';
+
+          canvasModeLabel.textContent = 'STATE: MATRIX_SIMULATION_ACTIVE';
+          canvasModeLabel.className = 'font-mono text-amber-300 font-semibold';
+          canvasPulseDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+          simBioData.textContent = `DOPAMINE: ${pleasure}% | REALITY: 0%`;
+
+          overlayWorldTitle.textContent = '⚡ 뇌 속 전극 자극 (매트릭스 가상세계)';
+          overlayWorldTitle.className = 'font-bold text-amber-400';
+          overlayWorldTag.textContent = 'STATUS: SYNTHETIC ILLUSION';
+          overlayWorldDesc.textContent = '당신은 실제로 아무것도 하지 않고 수조 안의 뇌로 떠 있습니다. 하지만 완벽한 도파민 자극으로 극상의 행복감을 만끽합니다.';
+        } else {
+          currentStatusBadge.className = 'text-[11px] px-2 py-0.5 rounded font-mono font-medium bg-stone-200 text-stone-900 border border-stone-400';
+          currentStatusBadge.textContent = '진짜 현실 세계 (REALITY)';
+
+          btnReal.className = 'py-2.5 px-3 rounded-lg border-2 border-stone-800 bg-stone-100 text-stone-900 font-semibold text-xs transition flex flex-col items-center gap-1 shadow-sm';
+          btnVirtual.className = 'py-2.5 px-3 rounded-lg border border-stone-200 bg-white text-stone-600 hover:bg-stone-50 font-semibold text-xs transition flex flex-col items-center gap-1';
+
+          canvasModeLabel.textContent = 'STATE: AUTHENTIC_BIOLOGICAL_LIFE';
+          canvasModeLabel.className = 'font-mono text-stone-300 font-semibold';
+          canvasPulseDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+          simBioData.textContent = `VITALITY: ${(100 - challenge)}% | REALITY: 100%`;
+
+          overlayWorldTitle.textContent = '🌱 거칠지만 진짜인 현실 (Unplugged Reality)';
+          overlayWorldTitle.className = 'font-bold text-emerald-400';
+          overlayWorldTag.textContent = 'STATUS: AUTHENTIC HUMAN BEING';
+          overlayWorldDesc.textContent = '실패와 고통, 피로가 존재하지만 당신은 실제로 선택하고, 행동하며, 세상과 진짜 인간적 관계를 맺고 있습니다.';
+        }
+
+        updateKaTeX();
+      }
+
+      // Event Listeners for Buttons & Sliders
+      btnVirtual.addEventListener('click', () => {
+        currentMode = 'virtual';
+        sliderPleasure.value = 100;
+        sliderChallenge.value = 0;
+        pleasure = 100;
+        challenge = 0;
+        updateState();
+      });
+
+      btnReal.addEventListener('click', () => {
+        currentMode = 'real';
+        sliderPleasure.value = 75;
+        sliderChallenge.value = 35;
+        pleasure = 75;
+        challenge = 35;
+        updateState();
+      });
+
+      sliderPleasure.addEventListener('input', (e) => {
+        pleasure = parseInt(e.target.value, 10);
+        updateState();
+      });
+
+      sliderChallenge.addEventListener('input', (e) => {
+        challenge = parseInt(e.target.value, 10);
+        updateState();
+      });
+
+      sliderAuthenticity.addEventListener('input', (e) => {
+        authenticityWeight = parseInt(e.target.value, 10);
+        updateState();
+      });
+
+      // Quick Poll Feedback
+      pollVirtual.addEventListener('click', () => {
+        alert("👉 [가상 기계 선택]: 사이퍼(Cypher)와 같은 선택입니다. 노직은 묻습니다: '당신이 사랑하는 사람들도 가짜 프로그래밍된 NPC여도 상관없습니까?'");
+      });
+
+      pollReal.addEventListener('click', () => {
+        alert("👉 [현실 잔류 선택]: 노직의 직관과 일치합니다! 우리는 단순히 좋은 '기분'을 넘어, 실제로 행하고 진짜 존재가 되기를 원합니다.");
+      });
+
+      // Canvas Animation Loop
+      function render() {
+        const rect = canvas.getBoundingClientRect();
+        const width = rect.width;
+        const height = rect.height;
+
+        ctx.clearRect(0, 0, width, height);
+        time += 0.03;
+
+        if (currentMode === 'virtual') {
+          // --- VIRTUAL MODE: Matrix Rain & Synthetic Brainwave ---
+          // 1. Digital Matrix Rain (Amber / Gold tint)
+          ctx.font = '11px monospace';
+          matrixDrops.forEach((drop) => {
+            drop.y += drop.speed * (pleasure / 50);
+            if (drop.y > height) {
+              drop.y = -20;
+              drop.x = Math.random();
+              drop.char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+            }
+            const px = drop.x * width;
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
+            ctx.fillText(drop.char, px, drop.y);
+          });
+
+          // 2. Smooth, Perfect Euphoric Sine Wave (Synthetic Brainwave)
+          ctx.beginPath();
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 3;
+          ctx.shadowColor = '#fbbf24';
+          ctx.shadowBlur = 12;
+
+          for (let x = 0; x < width; x++) {
+            const freq = 0.025;
+            const amp = (height * 0.22) * (pleasure / 100);
+            const y = height * 0.45 + Math.sin(x * freq + time * 3) * amp;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          // 3. Floating "Brain in a Vat" Neural Core
+          const centerX = width / 2;
+          const centerY = height * 0.45;
+          const pulse = Math.sin(time * 4) * 6;
+
+          // Electrodes connection lines
+          ctx.strokeStyle = 'rgba(217, 119, 6, 0.4)';
+          ctx.lineWidth = 1;
+          for (let i = 0; i < 6; i++) {
+            const angle = (i / 6) * Math.PI * 2 + time * 0.5;
+            const ex = centerX + Math.cos(angle) * (55 + pulse);
+            const ey = centerY + Math.sin(angle) * (55 + pulse);
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(ex, ey);
+            ctx.stroke();
+
+            // Synapse dots
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.arc(ex, ey, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Center Neural Glow
+          const grad = ctx.createRadialGradient(centerX, centerY, 5, centerX, centerY, 45);
+          grad.addColorStop(0, 'rgba(251, 191, 36, 0.9)');
+          grad.addColorStop(0.5, 'rgba(217, 119, 6, 0.4)');
+          grad.addColorStop(1, 'rgba(120, 53, 15, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, 45, 0, Math.PI * 2);
+          ctx.fill();
+
+        } else {
+          // --- REAL MODE: Organic, Complex Life Pulse with Adversity Waves ---
+          // 1. Grid Background (Cartesian Reality)
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+          ctx.lineWidth = 1;
+          const gridSize = 28;
+          for (let x = 0; x < width; x += gridSize) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+            ctx.stroke();
+          }
+          for (let y = 0; y < height; y += gridSize) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+            ctx.stroke();
+          }
+
+          // 2. Realistic Dynamic ECG / Biological Wave (with Spikes & Noise)
+          ctx.beginPath();
+          ctx.strokeStyle = '#10b981'; // Emerald Reality
+          ctx.lineWidth = 2.5;
+          ctx.shadowColor = '#34d399';
+          ctx.shadowBlur = 8;
+
+          const baseAmp = 35;
+          const noiseFactor = (challenge / 100) * 25;
+
+          for (let x = 0; x < width; x++) {
+            const progress = (x / width + time * 0.3) % 1;
+            let spike = 0;
+            // Heartbeat/Struggle Spike
+            if (progress > 0.45 && progress < 0.55) {
+              spike = Math.sin((progress - 0.45) * Math.PI * 10) * (baseAmp + noiseFactor);
+            }
+            const noise = Math.sin(x * 0.1 + time * 5) * (noiseFactor * 0.4);
+            const y = height * 0.45 + Math.sin(x * 0.015 + time) * 15 + spike + noise;
+
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          // 3. Human Action Particle (Active Agency Anchor)
+          const agentX = (time * 60) % width;
+          const agentY = height * 0.45 + Math.sin(agentX * 0.015 + time) * 15;
+          
+          ctx.fillStyle = '#ecfdf5';
+          ctx.beginPath();
+          ctx.arc(agentX, agentY, 4, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Action ripple
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.6)';
+          ctx.beginPath();
+          ctx.arc(agentX, agentY, 12 + Math.sin(time * 6) * 4, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        animationFrameId = requestAnimationFrame(render);
+      }
+
+      // Initial Call
+      updateState();
+      render();
+    });
+  </script>
 </body>
 </html>
