@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>경험 기계 (Experience Machine) - Everything Lab</title>
+
+  <!-- Tailwind CSS & Configuration -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen selection:bg-amber-100 selection:text-amber-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+
+    <!-- Header & Navigation -->
+    <header class="mb-8 border-b border-stone-200 pb-6">
+      <a href="../index.html" class="text-xs text-stone-500 hover:text-stone-900 inline-flex items-center gap-1 mb-3 transition-colors">
+        <span>←</span> 🏠메인페이지
+      </a>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+            경험 기계 (Experience Machine)
+          </h1>
+          <p class="text-stone-500 text-sm mt-1">
+            진짜 현실의 가치: 완벽한 가상현실 속 삶과 불완전한 현실 속 삶 중 무엇을 선택할 것인가?
+          </p>
+        </div>
+        <!-- Domain Badge: Amber (Philosophy) -->
+        <span class="text-xs px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 font-semibold border border-amber-200 shadow-sm flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          🏛️ 윤리학 / 가치론 사고실험
+        </span>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+      <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+        <h2 class="text-lg font-bold text-stone-900">쾌락주의와 로버트 노직</h2>
+        <p class="text-stone-600 text-sm leading-relaxed">
+          만약 당신이 원하는 모든 쾌락과 행복을 완벽하게 느끼게 해주는 '경험 기계'가 있다면, 당신은 남은 평생을 그 기계에 접속한 채로 살아가겠습니까? 철학자 로버트 노직(Robert Nozick)은 이 사고실험을 통해 삶의 가치가 단순히 '주관적인 쾌락'이나 '행복한 감정'에만 있는 것이 아님을 주장했습니다.
+        </p>
+      </div>
+
+      <div class="bg-stone-900 text-stone-100 p-6 rounded-2xl border border-stone-800 shadow-sm space-y-4">
+        <h2 class="text-lg font-bold text-amber-400">당신의 선택은?</h2>
+        <div class="space-y-3">
+          <button class="w-full py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-semibold transition">
+            기계에 접속한다 (완벽한 행복)
+          </button>
+          <button class="w-full py-3 bg-stone-700 hover:bg-stone-600 text-white rounded-lg font-semibold transition">
+            현실에 남는다 (진짜 삶)
+          </button>
+        </div>
+        <p class="text-xs text-stone-400 mt-4">
+          * 노직에 따르면, 대부분의 사람들은 현실에 남는 것을 선택합니다. 이는 우리가 그저 행복한 경험을 '느끼는' 것을 넘어, 실제로 무언가를 '하고', 어떤 사람이 '되는' 것을 중요하게 여긴다는 증거입니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- Discussion Questions -->
+    <section class="bg-amber-50/60 p-6 rounded-2xl border border-amber-200 text-xs sm:text-sm space-y-3 mb-10">
+      <h3 class="font-bold text-amber-950 flex items-center gap-2 text-base">
+        <span>💬</span> 생각해 볼 질문들
+      </h3>
+      <ul class="space-y-2 text-stone-700 list-disc list-inside leading-relaxed text-xs sm:text-sm">
+        <li>우리가 겪는 고통과 실패조차도 가치가 있을까요?</li>
+        <li>영화 '매트릭스'의 가상세계와 '경험 기계'는 어떤 공통점이 있을까요?</li>
+        <li>거짓된 행복과 불행한 진실 중 하나를 고르라면 무엇을 선택하시겠습니까?</li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+</html>
