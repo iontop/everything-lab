@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>13세 선전 소년의 숙제와 450만 달러의 나비효과 - Everything Lab</title>
+
+  <!-- Tailwind CSS & Configuration (상위 assets 폴더 참조) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    
+    <!-- Top Navigation (메인 목록으로 돌아가기) -->
+    <nav class="mb-8">
+      <a href="../index.html" class="inline-flex items-center gap-1 text-xs text-stone-500 hover:text-stone-900 transition-colors">
+        <span>←</span>
+        <span>전체 목록으로 돌아가기</span>
+      </a>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="mb-10 pb-6 border-b border-stone-200">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs px-2.5 py-1 rounded border bg-rose-50 text-rose-700 border-rose-100 font-medium">사회</span>
+        <span class="text-xs text-stone-400">AI 에이전트 · 오픈소스 생태계 · 실행의 격차 · 글로벌 테크</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+        13세 선전 소년의 숙제와 450만 달러의 나비효과
+      </h1>
+      <p class="mt-2 text-stone-500 text-sm leading-relaxed">
+        서구가 AI 담론을 토론하는 동안, 오픈소스 생태계에서 일어난 AI 에이전트의 극적인 변이와 레버리지
+      </p>
+    </header>
+
+    <!-- Main Content Article -->
+    <article class="space-y-10 text-stone-700 text-sm leading-relaxed">
+
+      <!-- Section 1: 21일의 겨울방학과 0스타 저장소 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-rose-700 font-mono text-sm">01.</span> 21일간의 겨울 방학, 그리고 0 스타 저장소
+        </h2>
+        <p>
+          중국 선전(Shenzhen)의 13세 소년은 겨울 방학 내내 친구들과 밖에서 노는 대신 방 안에 틀어박혔습니다. 그는 21일 연속으로 MacBook Air 앞에 앉아 Claude 튜토리얼을 보고 화면 속 구조를 하나씩 재현했습니다.
+        </p>
+        <p>
+          방학이 끝날 무렵, 소년은 알고리즘 문제 해결 플랫폼인 <strong>Codeforces 문제를 문제당 45초 만에 풀어내는 AI 에이전트</strong>를 완성했습니다. 방학 마지막 날, 소년은 저장소를 공개 GitHub에 올렸습니다.
+        </p>
+
+        <!-- README Card -->
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-2 shadow-sm font-mono text-xs">
+          <div class="flex items-center justify-between text-stone-400 border-b border-stone-100 pb-2">
+            <span>README.md</span>
+            <span>Stars: 0 · Forks: 0</span>
+          </div>
+          <p class="text-stone-800 pt-1">
+            "ai agent solves codeforces fast for me"
+          </p>
+          <div class="text-[11px] text-stone-400 pt-1">
+            영어로 대충 적은 한 줄의 설명. 소년은 별다른 반응이 없는 저장소를 뒤로하고 다음 날 아침 평소처럼 학교로 돌아갔습니다.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 담론 vs 실행 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-rose-700 font-mono text-sm">02.</span> 담론을 나누는 서구 vs 코드를 올리는 10대
+        </h2>
+        <p>
+          서구 테크계가 "AI가 미래에 소프트웨어 개발자를 대체할 것인가, 공존할 것인가"를 두고 치열한 철학적·사회적 토론을 벌이는 동안, 현장의 풍경은 완전히 다르게 흘러가고 있었습니다.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2 text-xs">
+          <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-1">
+            <span class="font-bold text-stone-900 block">서구의 AI 담론</span>
+            <p class="text-stone-500">
+              규제, 대체 위협, AGI 도달 시점, 노동 시장의 영향에 대한 이론적 회의와 정책 토론
+            </p>
+          </div>
+          <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-1 border-l-4 border-l-rose-500">
+            <span class="font-bold text-rose-700 block">선전의 실행 현장</span>
+            <p class="text-stone-500">
+              13세 아이들이 학교 수업과 숙제 사이에 작동하는 자율형 에이전트를 만들어 오픈소스에 배포
+            </p>
+          </div>
+        </div>
+        <p>
+          아이는 그저 숙제를 편하게 하기 위한 도구를 만들었을 뿐이었지만, 그가 공개한 파이프라인은 이미 상상 이상의 잠재력을 품고 있었습니다.
+        </p>
+      </section>
+
+      <!-- Section 3: 6개월 뒤 발견된 450만 달러 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-rose-700 font-mono text-sm">03.</span> 3,100개의 포크와 450만 달러의 지갑
+        </h2>
+        <p>
+          6개월 후, 학교 컴퓨터 선생님이 숙제 검사를 위해 아이의 GitHub 프로필을 열었습니다. 0 스타로 잊혀졌던 저장소는 어느새 <strong>3,100개의 포크(Fork)</strong>를 기록하고 있었습니다.
+        </p>
+        <p>
+          선생님이 포크된 프로젝트 중 하나를 추적했을 때, 상상치 못한 숫자가 화면에 나타났습니다.
+        </p>
+
+        <!-- Metric Highlight Card -->
+        <div class="p-5 bg-stone-900 text-stone-100 rounded-xl space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-rose-400">Polymarket / Betting Profit Trace</span>
+            <span class="text-[11px] font-mono text-stone-400">Reg: Jan 2026</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-bold mono text-emerald-400">
+            $4,526,176.00
+          </div>
+          <p class="text-xs text-stone-300 leading-relaxed pt-2 border-t border-stone-800">
+            싱가포르의 27세 개발자가 아이의 코드를 복제(Clone)한 뒤, <strong>Codeforces 문제 해결 플러그인을 스포츠 베팅 플러그인으로 교체</strong>하고 Claude를 아시아 북메이커의 실시간 배당률(Odds)에 연결해 둔 결과였습니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4: 한 줄도 쓰지 않은 코드와 레버리지 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-rose-700 font-mono text-sm">04.</span> "나는 이 코드의 한 줄도 쓰지 않았다"
+        </h2>
+        <p>
+          6개월 동안 안정적인 수익 곡선을 확인한 싱가포르 개발자는 개발자 포럼에 수익 로그를 공개하며 단 한 문장을 남겼습니다.
+        </p>
+
+        <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-2 border-l-4 border-l-stone-800 shadow-sm">
+          <blockquote class="text-xs sm:text-sm font-mono text-stone-800 italic">
+            "I didn't write a single line of this code. The original repo was a kid's homework project."
+          </blockquote>
+          <p class="text-[11px] text-stone-500">
+            (나는 이 코드의 한 줄도 쓰지 않았다. 원본 저장소는 어느 아이의 방학 숙제 프로젝트였다.)
+          </p>
+        </div>
+
+        <p>
+          이 고백은 소셜 미디어(Twitter/X Dev)를 뜨겁게 달구며 <strong>24시간 만에 18만 회의 조회수</strong>를 기록했고, 개발자 커뮤니티 전체가 원본 저장소 링크를 찾는 소동으로 이어졌습니다.
+        </p>
+      </section>
+
+      <!-- Section 5: 통찰과 사회적 함의 -->
+      <section class="p-6 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+        <h3 class="font-bold text-stone-900 text-sm">💡 통찰: 조립의 시대, 그리고 거리가 사라진 오픈소스 생태계</h3>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          이 사건은 소프트웨어 개발의 본질이 완전히 새로운 국면에 진입했음을 상징합니다.
+        </p>
+        <div class="space-y-2 pt-2 text-xs text-stone-600 leading-relaxed border-t border-stone-100">
+          <p>
+            • <strong>기초 빌딩의 민주화:</strong> 13세 중학생도 최신 LLM 튜토리얼을 통해 고성능 문제 해결 에이전트의 전체 파이프라인을 혼자 구축할 수 있는 시대가 되었습니다.
+          </p>
+          <p>
+            • <strong>플러그인 교체만으로 일어나는 도메인 전이:</strong> 알고리즘 문제 해결(Codeforces)과 베팅 시장(Polymarket)은 본질적으로 ‘주어진 데이터 속에서 최적의 확률과 논리를 빠르게 계산한다’는 동일한 에이전트 구조를 공유합니다.
+          </p>
+          <p>
+            • <strong>실행이 곧 레버리지:</strong> 코드를 한 줄 한 줄 직접 타이핑하는 능력보다, 공개된 에이전트 아키텍처를 올바른 시장 기회에 즉각 연결하는 ‘도메인 연결 감각’이 막대한 가치를 창출합니다.
+          </p>
+        </div>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-6 border-t border-stone-200 text-center text-xs text-stone-400">
+      Everything Lab · 아빠카드 웹버전
+    </footer>
+
+  </main>
+
+</body>
+</html>

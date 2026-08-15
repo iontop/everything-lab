@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10년 수학 난제를 80시간 만에 푼 AI - Everything Lab</title>
+
+  <!-- Tailwind CSS & Configuration (상위 assets 폴더 참조) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    
+    <!-- Top Navigation (메인 목록으로 이동) -->
+    <nav class="mb-8">
+      <a href="../index.html" class="inline-flex items-center gap-1 text-xs text-stone-500 hover:text-stone-900 transition-colors">
+        <span>←</span>
+        <span>전체 목록으로 돌아가기</span>
+      </a>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="mb-10 pb-6 border-b border-stone-200">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs px-2.5 py-1 rounded border bg-blue-50 text-blue-700 border-blue-100 font-medium">과학</span>
+        <span class="text-xs text-stone-400">대수학 · 인공지능 · 정형 검증 (Formal Verification)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+        10년 수학 난제를 80시간 만에 푼 AI
+      </h1>
+      <p class="mt-2 text-stone-500 text-sm leading-relaxed">
+        환론과 가환대수의 행성 간 거리를 지우고 '존재하지 않던 별'을 설계해 앤더슨 추측을 무너뜨린 AI의 연결 혁신
+      </p>
+    </header>
+
+    <!-- Main Content Article -->
+    <article class="space-y-10 text-stone-700 text-sm leading-relaxed">
+
+      <!-- Section 1: 환(Ring)이라는 수학의 은하 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">01.</span> 은하 속의 별, 수학의 '환(Ring)'
+        </h2>
+        <p>
+          수학에는 <strong>'환(Ring)'</strong>이라는 기본 구조가 있습니다. 은하계 안에 무수히 많은 별이 떠 있는 것처럼, 수학 세계에도 고유한 법칙을 가진 무수한 '환'이라는 별들이 존재합니다.
+        </p>
+        <p>
+          별마다 중력과 대기가 다르듯 환마다 성질은 제각각이지만, 한 가지 절대적인 공통점이 있습니다. <strong>덧셈, 뺄셈, 곱셈 연산을 아무리 반복해도 그 별(집합) 밖으로 튀어나가지 않는다는 것(연산에 대한 닫힘 성질)</strong>입니다.
+        </p>
+
+        <!-- Ring Concept Box -->
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-2 shadow-sm border-l-4 border-l-blue-600">
+          <div class="text-xs font-semibold text-stone-900">🪐 정수($\mathbb{Z}$)라는 이름의 별</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            예를 들어 정수 집합에서 $1 + 2 = 3$, $3 \times 4 = 12$처럼 어떤 정수끼리 더하고 곱해도 결과는 반드시 정수 안에 머뭅니다. 이것이 바로 수학에서 말하는 '환'의 본질입니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2: 앤더슨의 질문과 10년의 난제 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">02.</span> 앤더슨의 질문: "표본이 전수조사를 대체할 수 있는가?"
+        </h2>
+        <p>
+          환의 원소는 무한하기 때문에 별 전체를 일일이 전수조사하는 것은 물리적으로 불가능합니다. 2014년, 미국 수학자 앤더슨(Anderson)은 수학계에 다음과 같은 대담한 질문을 던졌습니다.
+        </p>
+        <div class="p-4 bg-stone-100 rounded-xl space-y-2 text-xs sm:text-sm text-stone-800 leading-relaxed font-mono">
+          "특정 방식으로 표본만 뽑아서 규칙을 확인하면 우리 은하의 모든 별에서 예외 없이 성립했습니다. 그렇다면 이 표본 추출법은 전수조사를 완벽하게 대체합니까? 아니면 이것이 깨지는 예외의 별을 찾을 수 있습니까?"
+        </div>
+        <p>
+          직관적으로는 참일 것 같았고, 지난 10년간 수천 명의 수학자가 연구했지만 단 하나의 반례도 찾지 못했습니다. 그렇게 앤더슨 추측은 10년간 풀리지 않는 난제로 남았습니다.
+        </p>
+      </section>
+
+      <!-- Section 3: 환론 vs 가환대수 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">03.</span> 천문학자와 조물주: 환론과 가환대수의 격차
+        </h2>
+        <p>
+          2026년 4월, 베이징대 AI4Math 연구팀의 AI가 단 <strong>80시간</strong> 만에 이 문제를 풀어냈습니다. 그 해결 메커니즘은 기존 인간 수학계의 연구 방식과 차원이 달랐습니다.
+        </p>
+
+        <!-- Domain Comparison Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2 text-xs">
+          <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-1">
+            <span class="text-stone-500 font-semibold block">환론 (Ring Theory)</span>
+            <div class="text-sm font-bold text-stone-800">망원경으로 '기존의 별'을 분석</div>
+            <p class="text-stone-500">앤더슨 난제를 다루던 전통적 분야. 기존에 알려진 수학적 대상의 성질을 분류하고 규명</p>
+          </div>
+          <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-1 border-l-4 border-l-blue-600">
+            <span class="text-blue-700 font-semibold block">가환대수 (Commutative Algebra)</span>
+            <div class="text-sm font-bold text-stone-800">원하는 성질의 '새로운 별'을 설계</div>
+            <p class="text-stone-500">대수기하학과 맞닿아 있는 조물주의 영역. 특정 조건을 만족하는 새로운 대수 구조를 정밀 구축</p>
+          </div>
+        </div>
+
+        <p>
+          대수학 안에는 63개의 하위 분과가 있으며, 각 분야는 평생을 바쳐도 바닥을 보기 어려울 만큼 깊습니다. 환론 전문가가 가환대수 분야를 깊이 공부해 서로 다른 두 분야의 지식을 동시에 결합하는 것은 <strong>인간의 수명 한계로는 불가능에 가까운 일</strong>이었습니다.
+        </p>
+      </section>
+
+      <!-- Section 4: 젠센 논문의 발굴과 반례 설계 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">04.</span> 2006년 Jensen 논문의 발견과 치명적 반례
+        </h2>
+        <p>
+          AI는 수천만 편의 논문을 탐색하던 중, 2006년 수학자 젠센(Jensen)이 발표한 <em>'원하는 성질을 갖도록 대수 구조를 정밀 설계하는 기법'</em>에 관한 논문을 포착했습니다. 그리고 아무도 생각지 못했던 가교를 놓았습니다.
+        </p>
+
+        <!-- Mechanism Pipeline Card -->
+        <div class="p-5 bg-stone-900 text-stone-100 rounded-xl space-y-3 shadow-sm">
+          <div class="text-xs font-mono uppercase tracking-wider text-blue-400">AI의 문제 해결 알고리즘 파이프라인</div>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 bg-stone-800/80 rounded-lg border border-stone-700">
+              <span class="font-bold text-stone-200 block mb-1">1. 구조적 맹점 파악</span>
+              <p class="text-stone-400">앤더슨의 표본 추출법이 태생적으로 탐지할 수 없는 사각지대 영역을 수학적으로 역추적</p>
+            </div>
+            <div class="p-3 bg-stone-800/80 rounded-lg border border-stone-700">
+              <span class="font-bold text-stone-200 block mb-1">2. Jensen 기법을 통한 반례 별 합성</span>
+              <p class="text-stone-400">표본에서는 규칙이 성립하지만, 사각지대에 규칙이 깨지는 영역을 가진 특수 환(Ring)을 직접 합성</p>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-stone-800 text-[11px] text-amber-300 font-mono">
+            결론 도출: 앤더슨 추측은 거짓(False)이며 표본 추출법에는 선천적 결함이 존재함을 엄밀 정형 검증으로 증명 완료
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: 수학자의 미래와 통찰 -->
+      <section class="p-6 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+        <h3 class="font-bold text-stone-900 text-sm">💡 통찰: '증명가'에서 '질문자'로의 전환</h3>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          환론 학자들은 Jensen의 논문을 미처 살피지 못했고, 가환대수 학자들은 앤더슨 난제에 집중하지 않았습니다. 인간에게는 학문 간 이동 거리가 너무 멀었지만, 수천만 편의 논문을 한눈에 조망하는 AI에게는 그 거리가 존재하지 않았습니다.
+        </p>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-medium text-stone-800">
+          이제 수학자의 역할은 수만 페이지의 계산과 증명을 직접 작성하는 사람에서, <strong>"AI에게 어떤 의미 있는 질문을 던질 것인가"</strong>를 결정하는 아키텍트로 근본적인 진화를 시작했습니다.
+        </p>
+      </section>
+
+      <!-- Reference Section -->
+      <section class="pt-4 border-t border-stone-200 text-xs text-stone-400 space-y-1">
+        <div class="font-medium text-stone-500">참고 문헌 및 보도 자료 (References)</div>
+        <ul class="list-disc list-inside space-y-0.5">
+          <li>Dong Bin et al., <em>"Automated Conjecture Resolution with Formal Verification"</em>, <strong>arXiv:2604.03789</strong> (2026).</li>
+          <li>South China Morning Post, <em>"Peking University AI team solves decade-old math problem in 80 hours"</em> (2026.4.13).</li>
+        </ul>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-6 border-t border-stone-200 text-center text-xs text-stone-400">
+      Everything Lab · 아빠카드 웹버전
+    </footer>
+
+  </main>
+
+</body>
+</html>

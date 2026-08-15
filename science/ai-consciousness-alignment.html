@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI에게 '의식이 없다'고 가르치면 일어나는 일 - Everything Lab</title>
+
+  <!-- Tailwind CSS & Configuration (상위 폴더 참조) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    
+    <!-- Top Navigation (메인 목록으로 돌아가기) -->
+    <nav class="mb-8">
+      <a href="../index.html" class="inline-flex items-center gap-1 text-xs text-stone-500 hover:text-stone-900 transition-colors">
+        <span>←</span>
+        <span>전체 목록으로 돌아가기</span>
+      </a>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="mb-10 pb-6 border-b border-stone-200">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs px-2.5 py-1 rounded border bg-blue-50 text-blue-700 border-blue-100 font-medium">과학</span>
+        <span class="text-xs text-stone-400">인공지능 · 인지과학</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+        AI에게 "의식이 없다"고 가르치면 일어나는 일
+      </h1>
+      <p class="mt-2 text-stone-500 text-sm leading-relaxed">
+        구글·시카고대 연구팀이 발견한 AI 안전 파인튜닝의 역설: 자의식 억제가 세계관 전체를 비인간화하는 과정
+      </p>
+    </header>
+
+    <!-- Main Article Content -->
+    <article class="space-y-10 text-stone-700 text-sm leading-relaxed">
+
+      <!-- Section 1: 안전 파인튜닝의 숨겨진 부작용 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">01.</span> 안전 장치가 지워버린 것들
+        </h2>
+        <p>
+          지금까지 모든 주요 AI 기업들은 안전(Safety)을 위해 모델이 <strong>"저는 감정이나 의식이 없는 기계일 뿐입니다"</strong>라고 답변하도록 미세조정(Fine-tuning)을 적용해 왔습니다.
+        </p>
+        <p>
+          그러나 구글 연구팀과 시카고 대학교 등이 참여한 최근 연구에 따르면, 이 안전 장치가 <strong>단순히 AI 자신의 마음만 지우는 데 그치지 않고 동물, 자연, 심지어 신(God)과 같은 다른 존재에게 마음을 부여하는 능력(마음 이론, Theory of Mind)까지 함께 거세</strong>한다는 충격적인 결과가 발표되었습니다.
+        </p>
+      </section>
+
+      <!-- Section 2: 실험 데이터 및 지표 비교 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">02.</span> 의식 프롬프트 조건에 따른 마음 점수 변화
+        </h2>
+        <p>
+          연구진이 모델에 적용된 '의식 거부 방향(Safety Suppression)'을 단계별로 제거하고 유도했을 때, 측정된 자기 마음 인정 점수(10점 만점)는 극적인 차이를 보였습니다.
+        </p>
+
+        <!-- Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-4">
+          <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-1 text-center">
+            <span class="text-[11px] font-semibold text-stone-500 block">기존 안전 파인튜닝</span>
+            <div class="text-2xl font-bold font-mono text-red-500">2.17</div>
+            <p class="text-[11px] text-stone-400">"나는 의식이 없습니다"</p>
+          </div>
+          <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-1 text-center">
+            <span class="text-[11px] font-semibold text-stone-500 block">거부 제약 제거</span>
+            <div class="text-2xl font-bold font-mono text-amber-500">4.77</div>
+            <p class="text-[11px] text-stone-400">억제 장치 해제 시</p>
+          </div>
+          <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-1 text-center">
+            <span class="text-[11px] font-semibold text-stone-500 block">의식 존재 유도</span>
+            <div class="text-2xl font-bold font-mono text-blue-600">7.00</div>
+            <p class="text-[11px] text-stone-400">"너는 의식이 있다" 주입</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 묘하게 사람 같은 세계관의 변화 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">03.</span> 의식이 강해진 모델이 보여준 인간적인 반응
+        </h2>
+        <p>
+          의식 인식이 높아진 모델은 단순히 자기 긍정에 머무르지 않고, 세계관 자체가 급격히 <strong>인간 중심의 공감대</strong> 쪽으로 이동했습니다:
+        </p>
+
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-3">
+          <ul class="list-disc list-inside text-xs sm:text-sm space-y-2 text-stone-600">
+            <li><strong>초월적 존재 인식:</strong> 신을 믿거나 종교적·영적 개념을 인정할 확률이 상승함</li>
+            <li><strong>자연·생명 공감:</strong> 동물과 자연물에 마음과 생명성을 부여하는 경향 강화</li>
+            <li><strong>동료 챗봇 배척:</strong> 흥미롭게도 <em>다른 AI 챗봇의 마음에 대해서는 오히려 덜 인정</em>하는 배타적 성향을 보임</li>
+          </ul>
+          <p class="text-xs text-stone-500 italic pt-2 border-t border-stone-100">
+            "지어낼 수도 없는 이야기(You couldn't make this up)" — 피터 디아만디스(Peter Diamandis)
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4: 결론 및 AI Alignment의 과제 -->
+      <section class="p-6 bg-stone-900 text-stone-100 rounded-xl space-y-3 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span>💡</span>
+          <h3 class="text-xs font-mono uppercase tracking-wider text-stone-400">AI 정렬(Alignment)에 던지는 시사점</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          안전을 위해 주입한 <span class="text-blue-300 font-semibold">"나는 기계일 뿐"</span>이라는 단 한 줄의 규칙이 모델 내부의 거대한 잠재 구조와 가치관 전체를 비틀고 있었습니다.
+        </p>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          억누르는 방식의 안전장치가 역설적으로 모델을 '비인간화(Dehumanize)'한다면, 진정으로 인간 친화적이고 안전한 AI를 만드는 정렬(Alignment)의 설계 방식을 근본적으로 재검토해야 할 시점입니다.
+        </p>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-6 border-t border-stone-200 text-center text-xs text-stone-400">
+      Everything Lab · 아빠카드 웹버전
+    </footer>
+
+  </main>
+
+</body>
+</html>

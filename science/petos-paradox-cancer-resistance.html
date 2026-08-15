@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>코끼리는 왜 암에 걸리지 않을까? (페토의 역설) - Everything Lab</title>
+
+  <!-- Tailwind CSS & Configuration (상위 assets 폴더 참조) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    
+    <!-- Top Navigation (메인 목록으로 돌아가기) -->
+    <nav class="mb-8">
+      <a href="../index.html" class="inline-flex items-center gap-1 text-xs text-stone-500 hover:text-stone-900 transition-colors">
+        <span>←</span>
+        <span>전체 목록으로 돌아가기</span>
+      </a>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="mb-10 pb-6 border-b border-stone-200">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs px-2.5 py-1 rounded border bg-blue-50 text-blue-700 border-blue-100 font-medium">과학</span>
+        <span class="text-xs text-stone-400">생물학 · 진화의학 · 종양학</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+        코끼리는 왜 암에 걸리지 않을까?
+      </h1>
+      <p class="mt-2 text-stone-500 text-sm leading-relaxed">
+        50년 동안 의학계를 혼란에 빠뜨린 '페토의 역설'과 자연이 찾아낸 암 정복의 비밀
+      </p>
+    </header>
+
+    <!-- Main Content Article -->
+    <article class="space-y-10 text-stone-700 text-sm leading-relaxed">
+
+      <!-- Section 1: 페토의 역설 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">01.</span> 50년 동안 풀리지 않던 수수께끼: 페토의 역설
+        </h2>
+        <p>
+          암은 단 하나의 세포가 돌연변이를 일으키며 시작됩니다. 세포가 분열할 때마다 DNA 복사 실수가 발생할 확률이 존재하고, 이것이 누적되면 종양으로 발전합니다.
+        </p>
+        <p>
+          단순한 수학적 확률로 생각해보면 <strong>세포 수가 많고 수명이 긴 대형 동물일수록 암에 훨씬 더 자주 걸려야 정상</strong>입니다.
+        </p>
+
+        <!-- Paradox Comparison Box -->
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+          <div class="text-xs font-semibold text-stone-900">⚖️ 이론적 확률과 실제 현실의 모순</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 bg-stone-50 rounded-lg space-y-1">
+              <span class="font-bold text-stone-800">인간 vs 코끼리 & 고래</span>
+              <p class="text-stone-600">
+                코끼리는 인간보다 세포가 <strong>100배</strong> 많고 70년을 살며, 흰긴수염고래는 <strong>1000배</strong> 크고 200년을 삽니다.
+              </p>
+            </div>
+            <div class="p-3 bg-stone-50 rounded-lg space-y-1">
+              <span class="font-bold text-stone-800">페토의 역설 (Peto's Paradox, 1977)</span>
+              <p class="text-stone-600">
+                영국 역학자 리처드 페토가 발견한 모순: 이론상 대형 동물은 태어나자마자 암에 걸려야 하지만, <strong>실제로는 거의 암에 걸리지 않습니다.</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 코끼리의 p53 유전자 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">02.</span> 코끼리의 보안 카메라: 20개의 p53 유전자
+        </h2>
+        <p>
+          그 해답의 중심에는 '유전체의 수호자'라 불리는 종양 억제 유전자 <strong>p53</strong>이 있습니다.
+        </p>
+
+        <div class="grid grid-cols-3 gap-2 text-center my-4">
+          <div class="p-3 bg-white border border-stone-200 rounded-xl shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">인간</div>
+            <div class="text-lg font-bold mono text-stone-900">1개</div>
+            <span class="text-[10px] text-stone-500">기본 보안</span>
+          </div>
+          <div class="p-3 bg-white border border-stone-200 rounded-xl shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">박쥐</div>
+            <div class="text-lg font-bold mono text-stone-900">2개</div>
+            <span class="text-[10px] text-stone-500">면역 활성화</span>
+          </div>
+          <div class="p-3 bg-white border border-stone-200 rounded-xl shadow-sm border-blue-200 bg-blue-50/30">
+            <div class="text-[10px] text-blue-600 uppercase tracking-wider mb-1">코끼리</div>
+            <div class="text-lg font-bold mono text-blue-700">20개</div>
+            <span class="text-[10px] text-blue-600 font-medium">20배의 보안망</span>
+          </div>
+        </div>
+
+        <p>
+          코끼리는 우리보다 20배나 많은 p53 감시 카메라를 돌리고 있어, 세포 하나에 이상이 생겨도 20개의 p53이 즉시 감지합니다.
+        </p>
+      </section>
+
+      <!-- Section 3: 인간 vs 코끼리 전략 비교 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">03.</span> 망설임 없는 사멸 전략과 좀비 유전자 LIF6
+        </h2>
+        <p>
+          코끼리의 전략은 인간과 근본적으로 다릅니다. 인간의 p53은 손상된 DNA를 일단 '수리'해보려 시도하지만, 코끼리의 p53은 <strong>수리를 시도조차 하지 않고 손상이 보이는 즉시 세포 자살(Apoptosis)을 명령</strong>합니다.
+        </p>
+
+        <!-- Mechanism Card -->
+        <div class="p-5 bg-stone-900 text-stone-100 rounded-xl space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-blue-400">코끼리만의 2중 제거 시스템</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+            <div class="p-3 bg-stone-800/80 rounded-lg border border-stone-700">
+              <span class="font-bold text-stone-200 block mb-1">👮‍♂️ 경찰: p53 (20개)</span>
+              <p class="text-stone-400">이상 세포를 발견하는 즉시 위험 신호를 발생시키고 타협 없는 세포 자살 명령</p>
+            </div>
+            <div class="p-3 bg-stone-800/80 rounded-lg border border-stone-700">
+              <span class="font-bold text-stone-200 block mb-1">🪖 특수기동대: 좀비 유전자 LIF6</span>
+              <p class="text-stone-400">평소엔 잠들어 있다가 p53의 신호를 받으면 깨어나 손상 세포를 추적하여 파괴</p>
+            </div>
+          </div>
+          <p class="text-[11px] text-stone-400 pt-2 border-t border-stone-800">
+            살릴 수 있는 세포라도 손해를 감수하고 제거하여 위험 확률을 $0$으로 만듭니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4: 벌거숭이두더지쥐의 방어막 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">04.</span> 벌거숭이두더지쥐의 해법: 고분자 히알루론산
+        </h2>
+        <p>
+          수명이 일반 쥐(2~3년)의 10배인 <strong>30년</strong>에 달하는 벌거숭이두더지쥐는 완전히 다른 방식을 발전시켰습니다. 수천 마리를 부검해도 암이 발견되지 않은 비결은 세포 사이에 존재합니다.
+        </p>
+        <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-2">
+          <div class="text-xs font-semibold text-stone-900">🛡️ 자연이 만든 고점도 종양 차단막</div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            일반 동물보다 <strong>5배 크고 끈적한 고분자 히알루론산(HMM-HA)</strong>이 세포 사이를 메우고 있어, 세포들이 비정상적으로 빽빽하게 뭉치거나 종양으로 자라는 것을 물리적으로 원천 차단합니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 5: 결론 및 현대 의학의 응용 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">05.</span> 자연의 해답을 번역하는 현대 의학
+        </h2>
+        <p>
+          자연은 진화 과정에서 '암 예방'이라는 동일한 문제에 대해 서로 다른 정답들을 독립적으로 진화시켰습니다.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-2 text-xs">
+          <div class="p-3 bg-white border border-stone-200 rounded-lg text-center">
+            <span class="font-bold text-stone-800 block mb-1">코끼리</span>
+            <span class="text-stone-500">p53 복제 & LIF6</span>
+          </div>
+          <div class="p-3 bg-white border border-stone-200 rounded-lg text-center">
+            <span class="font-bold text-stone-800 block mb-1">박쥐</span>
+            <span class="text-stone-500">강력한 면역 활성화</span>
+          </div>
+          <div class="p-3 bg-white border border-stone-200 rounded-lg text-center">
+            <span class="font-bold text-stone-800 block mb-1">벌거숭이두더지쥐</span>
+            <span class="text-stone-500">고분자 히알루론산 차단</span>
+          </div>
+        </div>
+
+        <p>
+          시카고 대학교와 유타 대학교 연구팀의 실험 결과, <strong>코끼리의 p53 단백질을 인간 암세포에 주입했을 때 인간 암세포가 기존보다 훨씬 더 효과적으로 사멸</strong>하는 것이 확인되었습니다. 현재는 이 작동 메커니즘을 모방하여 인간의 p53 기능을 극대화하는 신약 임상시험이 활발히 진행 중입니다.
+        </p>
+      </section>
+
+      <!-- Insight Section -->
+      <section class="p-6 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+        <h3 class="font-bold text-stone-900 text-sm">💡 통찰: 암을 정복한 존재는 이미 지구에 있다</h3>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          암을 극복할 해답은 먼 미래에 있는 것이 아닙니다. 수천만 년의 진화 속에서 암과의 전쟁에서 이미 승리한 동물들의 유전체 안에 정답이 기록되어 있습니다. 우리는 이제 그 자연의 코드를 해독하기 시작했을 뿐입니다.
+        </p>
+      </section>
+
+      <!-- Reference Section -->
+      <section class="pt-4 border-t border-stone-200 text-xs text-stone-400 space-y-1">
+        <div class="font-medium text-stone-500">참고 문헌 (References)</div>
+        <ul class="list-disc list-inside space-y-0.5">
+          <li><em>Molecular Biology and Evolution</em>, "Elephants' 20 copies of p53 fight cancer differently" (2024)[cite: 1]</li>
+          <li><em>Scientific American</em>, "Why Elephants Don't Get Cancer" (2024.5)[cite: 1]</li>
+        </ul>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-6 border-t border-stone-200 text-center text-xs text-stone-400">
+      Everything Lab · 아빠카드 웹버전
+    </footer>
+
+  </main>
+
+</body>
+</html>

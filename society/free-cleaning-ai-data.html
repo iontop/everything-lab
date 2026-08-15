@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공짜 청소 앱의 진짜 속셈: 피지컬 AI와 데이터 채굴 - Everything Lab</title>
+
+  <!-- Tailwind CSS & Configuration (상위 폴더 참조) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    
+    <!-- Top Navigation (메인 목록으로 이동) -->
+    <nav class="mb-8">
+      <a href="../index.html" class="inline-flex items-center gap-1 text-xs text-stone-500 hover:text-stone-900 transition-colors">
+        <span>←</span>
+        <span>전체 목록으로 돌아가기</span>
+      </a>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="mb-10 pb-6 border-b border-stone-200">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs px-2.5 py-1 rounded border bg-rose-50 text-rose-700 border-rose-100 font-medium">사회</span>
+        <span class="text-xs text-stone-400">기술 사회학 · AI 경제학</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+        뉴욕에서 공짜로 집 청소해주는 회사, 진짜 속셈은?
+      </h1>
+      <p class="mt-2 text-stone-500 text-sm leading-relaxed">
+        무료 청소 서비스 'Shift'의 비즈니스 모델과 Physical AI 시대, 가장 값비싼 자산이 된 인간의 신체 행동 데이터
+      </p>
+    </header>
+
+    <!-- Main Content Sections -->
+    <article class="space-y-10 text-stone-700 text-sm leading-relaxed">
+
+      <!-- Section 1: 세상에 공짜 청소는 없다 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-rose-700 font-mono text-sm">01.</span> 세상에 공짜 청소는 없다
+        </h2>
+        <p>
+          미국 뉴욕에 <strong>'Shift'</strong>라는 앱이 등장했습니다. 신청하면 전문 청소부가 방문해 설거지, 빨래 개기, 화장실 청소까지 완벽하게 처리해 줍니다. 그런데 비용은 <strong>0원</strong>입니다.
+        </p>
+        <p>
+          비밀은 청소부의 머리에 있습니다. 청소부는 <strong>1인칭 카메라</strong>를 착용한 채 모든 노동 과정을 영상으로 기록합니다. 이 회사는 청소 대행으로 돈을 버는 것이 아니라, <strong>'카메라가 담아낸 인간의 신체 움직임 데이터'</strong>를 팔아 수익을 창출합니다.
+        </p>
+      </section>
+
+      <!-- Section 2: 로봇에게 가장 어려운 일과 '10만 년 치 데이터 공백' -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-rose-700 font-mono text-sm">02.</span> 10만 년 치 데이터 공백 (Physical AI의 난제)
+        </h2>
+        <p>
+          현재 글로벌 빅테크 기업들이 사활을 걸고 휴머노이드 로봇을 개발하고 있지만, 로봇에게 가장 어려운 작업은 복잡한 계산이 아닙니다. 바로 <strong>'미끄러운 접시 잡기'</strong>나 <strong>'구겨진 수건 개기'</strong> 같은 일상적인 손동작입니다.
+        </p>
+
+        <!-- 핵심 대비 카드 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+          <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-1">
+            <span class="text-xs font-semibold text-stone-500 block">인터넷 텍스트 & 이미지 데이터</span>
+            <div class="text-sm font-bold text-stone-800">풍부함 (LLM 학습 완료)</div>
+            <p class="text-xs text-stone-500">웹상에 수십 년간 축적된 텍스트와 사진으로 고성능 AI 모델 구축 완료</p>
+          </div>
+          <div class="p-4 bg-white border border-stone-200 rounded-xl space-y-1">
+            <span class="text-xs font-semibold text-rose-600 block">실제 인간의 손동작·신체 상호작용 데이터</span>
+            <div class="text-sm font-bold text-stone-800">극심한 고갈 (10만 년 치 공백)</div>
+            <p class="text-xs text-stone-500">촉각 피드백, 미세한 힘 조절 등 물리 세계와 상호작용하는 1인칭 영상 부재</p>
+          </div>
+        </div>
+
+        <p>
+          Shift 입장에서 가구당 약 15만 원 상당의 청소 인건비는 단순 마케팅 비용이 아닌, <strong>로봇 학습용 필수 원자재(Data)를 매입하는 원가</strong>인 셈입니다.
+        </p>
+      </section>
+
+      <!-- Section 3: 새로운 디지털 광산 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-rose-700 font-mono text-sm">03.</span> 일상 행동이 가장 비싼 디지털 자산이 되다
+        </h2>
+        <p>
+          이 서비스를 만든 곳은 독일 뮌헨의 스타트업 <strong>MicroAGI</strong>입니다. F1 레드불 레이싱 엔지니어 출신 창업자가 설립한 이 회사는 창업 10개월 만에 독일 스타트업 역사상 최대 시드 라운드인 <strong>5,500만 달러(약 750억 원)</strong>의 투자를 유치했습니다.
+        </p>
+        <p>
+          이들의 비즈니스는 청소 대행을 넘어 일반인을 대상으로 한 글로벌 데이터 채굴 플랫폼으로 확장되고 있습니다:
+        </p>
+        
+        <ul class="list-disc list-inside space-y-2 bg-stone-100 p-4 rounded-xl text-xs sm:text-sm text-stone-700">
+          <li><strong>오퍼레이터 보상제:</strong> 일반인이 카메라를 착용하고 집안일, 반려견 배설물 처리 등 일상을 녹화하면 <strong>시간당 약 20달러</strong> 지급</li>
+          <li><strong>글로벌 확장:</strong> 15개국 수만 명 참여, 2026년 1분기에만 500만 달러 이상의 데이터 수집 비용 지급</li>
+          <li><strong>영역 확장:</strong> 향후 요리, 배관 수리, 설비 정비 등 전문 기술 영역으로 데이터 수집 범위 확대 예정</li>
+        </ul>
+      </section>
+
+      <!-- Section 4: 딜레마 - 내 손으로 내 후임을 가르치다 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-rose-700 font-mono text-sm">04.</span> 딜레마: 윤리적 불편함 vs 인구학적 필연
+        </h2>
+        
+        <blockquote class="p-4 bg-stone-100 border-l-4 border-rose-500 rounded-r-lg text-xs sm:text-sm text-stone-800 space-y-1">
+          <p class="font-medium">"내가 오늘 카메라를 쓰고 수행한 노동이, 훗날 나를 대체할 로봇의 학습 데이터가 된다."</p>
+          <p class="text-stone-500 text-xs">미국 내 가사·숙박 청소원 86만 명, 건물 청소원 240만 명이 직면한 미래 과제</p>
+        </blockquote>
+
+        <p>
+          기업 측이 제시하는 반박 논리는 감정이 아닌 <strong>'인구 구조(Demographics)'</strong>입니다.
+        </p>
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-2">
+          <div class="font-semibold text-xs text-stone-900">📊 글로벌 생산 인구 감소와 로봇 경쟁</div>
+          <ul class="list-disc list-inside text-xs space-y-1 text-stone-600">
+            <li><strong>유럽의 중위연령 45세:</strong> 현장 육체노동을 담당할 인력 자체가 절대적으로 부족</li>
+            <li><strong>글로벌 로봇 보급 격차:</strong> 2024년 기준 중국의 산업용 로봇 도입량은 29만 5,000대(세계 물량의 54%), 미국은 3만 4,000대 수준으로 자동화 속도전이 국가 경쟁력과 직결</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 5: 17년 전 reCAPTCHA와의 기시감 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-rose-700 font-mono text-sm">05.</span> 17년 전 캡차(reCAPTCHA)의 기시감
+        </h2>
+        <p>
+          무료 서비스를 제공하는 대가로 인간의 노동을 데이터화하는 구조는 사실 낯설지 않습니다. 웹사이트 봇 방지 시스템인 <strong>캡차(reCAPTCHA)</strong> 역시 이용자들에게 왜곡된 글자를 입력하게 함으로써 <strong>고서적과 뉴욕타임스 130년 치 신문을 디지털화</strong>하는 작업에 전 세계인의 노동을 활용했습니다.
+        </p>
+
+        <!-- 패러다임 변화 요약 박스 -->
+        <div class="p-5 bg-stone-900 text-stone-100 rounded-xl space-y-3">
+          <div class="text-xs text-stone-400 font-mono uppercase tracking-wider">AI 데이터 패러다임의 진화</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+            <div class="p-3 bg-stone-800/80 rounded-lg space-y-1">
+              <span class="text-amber-400 font-semibold">2000년대 (reCAPTCHA)</span>
+              <p class="text-stone-300">문자 라벨링 (단어 인식) → 텍스트 데이터 자산화</p>
+            </div>
+            <div class="p-3 bg-stone-800/80 rounded-lg space-y-1">
+              <span class="text-rose-400 font-semibold">2020년대 (Physical AI)</span>
+              <p class="text-stone-300">신체 움직임 라벨링 (가사·현장 노동) → 로봇 행동 데이터 자산화</p>
+            </div>
+          </div>
+        </div>
+
+        <p>
+          이제 AI 패러다임은 '누가 모델 구조를 잘 짜는가'를 넘어 <strong>'누가 독점적인 물리적 현장 데이터를 확보했는가'</strong>로 이동하고 있습니다. 메타(Meta)가 데이터 라벨링 기업 Scale AI 지분을 대규모로 확보한 것도 같은 맥락입니다.
+        </p>
+      </section>
+
+      <!-- Section 6: 인사이트 카드 -->
+      <section class="p-6 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+        <h3 class="font-bold text-stone-900 text-sm">💡 사회학적 시사점</h3>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          세계에서 가장 빠른 고령화를 겪고 있는 대한민국 역시 피지컬 AI와 노동 데이터화의 흐름에서 예외가 될 수 없습니다. 우리의 방구석 먼지와 일상 노동이 가장 값비싼 미래 AI 광산이 되는 시대, 기술 발전과 노동의 가치에 대한 새로운 사회적 논의가 필요한 시점입니다.
+        </p>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-6 border-t border-stone-200 text-center text-xs text-stone-400">
+      Everything Lab · 아빠카드 웹버전
+    </footer>
+
+  </main>
+
+</body>
+</html>
