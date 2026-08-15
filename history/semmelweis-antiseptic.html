@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>신사의 손과 백조목 플라스크: 소독법의 역사 - Everything Lab</title>
+
+  <!-- Tailwind CSS & Configuration (상위 폴더 참조) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    
+    <!-- Top Navigation (메인 목록으로 돌아가기) -->
+    <nav class="mb-8">
+      <a href="../index.html" class="inline-flex items-center gap-1 text-xs text-stone-500 hover:text-stone-900 transition-colors">
+        <span>←</span>
+        <span>전체 목록으로 돌아가기</span>
+      </a>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="mb-10 pb-6 border-b border-stone-200">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs px-2.5 py-1 rounded border bg-emerald-50 text-emerald-700 border-emerald-100 font-medium">역사</span>
+        <span class="text-xs text-stone-400">의학사 · 과학사</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+        신사의 손과 백조목 플라스크
+      </h1>
+      <p class="mt-2 text-stone-500 text-sm leading-relaxed">
+        19세기 산욕열의 비극에서부터 세균설의 입증, 그리고 현대 소독법이 정착하기까지의 역사
+      </p>
+    </header>
+
+    <!-- Main Article Content -->
+    <article class="space-y-10 text-stone-700 text-sm leading-relaxed">
+
+      <!-- Section 1: 빈 제1병원의 비극 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-emerald-700 font-mono text-sm">01.</span> 빈 제1병원의 미스터리
+        </h2>
+        <p>
+          19세기 말 오스트리아 비엔나 병원에는 두 개의 산부인과 병동이 있었습니다. 제1병원은 산욕열로 인한 평균 산모 사망률이 <strong>약 10%</strong>에 달했던 반면, 제2병원의 사망률은 <strong>4% 미만</strong>이었습니다.
+        </p>
+        <p>
+          이로 인해 산모들은 어떻게든 제2병원에 입원하기를 간절히 원했습니다. 제1병원에 배정되지 않게 해 달라며 무릎을 꿇고 애원하는 산모가 있었고, 심지어 입원을 피하고자 일부러 길거리에서 출산한 뒤 병원에 도착하는 척하는 이들까지 있었습니다.
+        </p>
+        <p>
+          의사 <strong>이그나츠 젬멜바이스(Ignaz Semmelweis)</strong>는 길거리에서 출산한 여성들이 위생적인 병원 제1병동 산모보다 산욕열에 걸릴 확률이 훨씬 낮다는 충격적인 사실에 주목했습니다.
+        </p>
+      </section>
+
+      <!-- Section 2: 발견과 참혹한 반발 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-emerald-700 font-mono text-sm">02.</span> 손 씻기의 기적과 신사의 자존심
+        </h2>
+        <p>
+          아직 세균의 존재가 밝혀지지 않았던 시절, 젬멜바이스는 그 이유를 찾지 못하고 있었습니다. 그러던 중 동료 의사 <strong>야콥 콜레치카</strong>가 산욕열 환자의 부검 실습 도중 실수로 메스에 손을 베여 목숨을 잃는 사건이 발생했습니다.
+        </p>
+        
+        <!-- Key Comparison Box -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4">
+          <div class="p-4 bg-white border border-stone-200 rounded-xl">
+            <span class="text-xs font-semibold text-red-600 block mb-1">제1병원 (남성 의사/학생)</span>
+            <p class="text-xs text-stone-600">부검을 빈번히 진행했으며, 시신을 만진 손으로 임산부를 검진함 <span class="font-mono font-bold text-stone-800">(사망률 ~10%)</span></p>
+          </div>
+          <div class="p-4 bg-white border border-stone-200 rounded-xl">
+            <span class="text-xs font-semibold text-blue-600 block mb-1">제2병원 (여성 조산사)</span>
+            <p class="text-xs text-stone-600">부검을 전혀 하지 않고 산모의 출산만을 전담함 <span class="font-mono font-bold text-stone-800">(사망률 &lt;4%)</span></p>
+          </div>
+        </div>
+
+        <p>
+          젬멜바이스는 상처 자체가 아니라 <strong>'부검 시 손에 묻은 오염 물질'</strong>이 체내로 들어가 사망에 이르게 한다는 사실을 깨달았습니다. 1847년 5월, 그는 진찰 전 손을 <strong>염화석회(Chlorinated lime) 용액</strong>으로 깨끗이 씻도록 의무화했고, 그 결과 사망률은 즉시 <strong>1%대</strong>로 급감했습니다.
+        </p>
+
+        <!-- Quote Card -->
+        <blockquote class="p-4 bg-stone-100 border-l-4 border-emerald-600 rounded-r-lg text-xs italic text-stone-700 space-y-2">
+          <p>"이제 그 염소 손 씻기 따위의 헛소리를 집어치울 때다." — 빈 의학지 편집자</p>
+          <p class="not-italic text-stone-500">당시 의학계는 '신사의 고결한 손이 환자를 죽여왔다'는 사실을 자존심상 결코 인정할 수 없었습니다.</p>
+        </blockquote>
+
+        <p>
+          동료 의사들의 반발로 젬멜바이스는 교수직을 박탈당했습니다. 학계의 지속적인 조롱과 고립으로 극심한 우울증을 겪던 그는 결국 정신병원에 강제 수용되었고, 그곳에서 간수들의 구타로 입은 상처가 패혈증으로 번져 47세의 젊은 나이에 비극적으로 생을 마감했습니다.
+        </p>
+      </section>
+
+      <!-- Section 3: 파스퇴르의 백조목 플라스크 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-emerald-700 font-mono text-sm">03.</span> 자연발생설을 뒤엎은 백조목 플라스크
+        </h2>
+        <p>
+          당시 사람들은 손을 씻으면 사망률이 줄어든다는 현상은 보았지만, 그 이유를 이해하지 못했습니다. 아리스토텔레스 이래로 <strong>'생명체나 부패는 진흙이나 공기 중에서 저절로 발생한다(자연발생설)'</strong>는 믿음이 상식이었기 때문입니다.
+        </p>
+        <p>
+          이를 결정적인 실험으로 뒤집은 인물이 1861년의 <strong>루이 파스퇴르(Louis Pasteur)</strong>였습니다.
+        </p>
+
+        <!-- Experiment Logic Box -->
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-3">
+          <div class="font-semibold text-xs text-stone-900">🔬 파스퇴르의 백조목 플라스크 실험 (1861)</div>
+          <ul class="list-disc list-inside text-xs space-y-1.5 text-stone-600">
+            <li>플라스크의 목을 백조의 목처럼 S자로 구부린 후 고기 국물을 끓였습니다.</li>
+            <li>공기는 자유롭게 드나들었지만, 공기 중의 <strong>먼지와 미생물이 구부러진 목 바닥에 걸려</strong> 몇 달 동안 국물이 썩지 않았습니다.</li>
+            <li>플라스크를 기울여 목에 쌓인 먼지를 국물에 닿게 하자, 며칠 만에 국물이 흐려지며 부패가 시작되었습니다.</li>
+          </ul>
+          <p class="text-xs text-emerald-800 font-medium pt-1 border-t border-stone-100">
+            결론: 부패는 내부에서 저절로 일어나는 것이 아니라, <strong>외부에서 유입된 미생물(세균)</strong> 때문에 발생한다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4: 리스터와 소독법의 승리 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-emerald-700 font-mono text-sm">04.</span> 조지프 리스터와 현대 외과학의 시작
+        </h2>
+        <p>
+          1865년, 스코틀랜드 글래스고의 외과의사 <strong>조지프 리스터(Joseph Lister)</strong>는 파스퇴르의 논문을 접했습니다. 당시 외과 수술은 절단 환자의 40~50%가 수술 후 염증으로 사망할 정도로 위험했습니다. 의사들은 피와 고름이 엉겨 붙은 더러운 코트를 오랜 경력의 훈장처럼 여기며 손도 씻지 않은 채 수술을 집도했습니다.
+        </p>
+        <p>
+          파스퇴르의 이론에서 영감을 얻은 리스터는 하수구 악취 제거에 쓰이던 <strong>석탄산(Carbolic acid)</strong>을 활용해 수술 도구, 의사의 손, 수술실 공기를 철저히 소독했습니다.
+        </p>
+
+        <!-- Mortality Rate Timeline Card -->
+        <div class="p-5 bg-stone-900 text-stone-100 rounded-xl space-y-3">
+          <div class="text-xs text-stone-400 font-mono uppercase tracking-wider">소독법 도입에 따른 리스터의 수술 사망률 변화</div>
+          <div class="grid grid-cols-3 gap-2 text-center pt-2">
+            <div class="p-2 bg-stone-800/80 rounded-lg">
+              <div class="text-stone-400 text-[10px]">1864~1866년 (도입 전)</div>
+              <div class="text-base sm:text-lg font-bold text-red-400 font-mono mt-1">46%</div>
+            </div>
+            <div class="p-2 bg-stone-800/80 rounded-lg">
+              <div class="text-stone-400 text-[10px]">1867~1870년 (초기 도입)</div>
+              <div class="text-base sm:text-lg font-bold text-amber-400 font-mono mt-1">15%</div>
+            </div>
+            <div class="p-2 bg-stone-800/80 rounded-lg">
+              <div class="text-stone-400 text-[10px]">1910년경 (런던 킹스칼리지)</div>
+              <div class="text-base sm:text-lg font-bold text-emerald-400 font-mono mt-1">3%</div>
+            </div>
+          </div>
+        </div>
+
+        <p>
+          리스터의 방법 역시 처음에는 "고약한 냄새가 난다", "의사의 권위를 깎아내린다"며 격렬한 저항을 받았습니다. 그러나 20년에 걸친 논쟁 끝에 극적인 사망률 감소 데이터가 증명되면서 무균 소독법은 마침내 전 세계 표준 의학으로 자리 잡게 되었습니다.
+        </p>
+      </section>
+
+      <!-- Section 5: 결론과 통찰 -->
+      <section class="p-6 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+        <h3 class="font-bold text-stone-900 text-sm">💡 역사적 통찰</h3>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          리스터가 한 일(손과 도구 소독)은 젬멜바이스가 했던 일과 본질적으로 같았습니다. 그러나 한 사람은 <strong>영국 의사 최초로 남작 작위</strong>를 받았고, 다른 한 사람은 <strong>정신병원에서 비참하게 생을 마감</strong>했습니다.
+        </p>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          두 사람의 운명을 가른 것은 바로 <strong>'보이지 않는 세균의 존재를 증명한 백조목 플라스크'</strong>라는 과학적 이론의 뒷받침이었습니다.
+        </p>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-6 border-t border-stone-200 text-center text-xs text-stone-400">
+      Everything Lab · 아빠카드 웹버전
+    </footer>
+
+  </main>
+
+</body>
+</html>
