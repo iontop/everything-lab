@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>비행기는 어떻게 뜰까? (NASA가 밝힌 양력의 진실) - Everything Lab</title>
+
+  <!-- Tailwind CSS & Configuration (상위 assets 폴더 참조) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    
+    <!-- Top Navigation (메인 목록으로 돌아가기) -->
+    <nav class="mb-8">
+      <a href="../index.html" class="inline-flex items-center gap-1 text-xs text-stone-500 hover:text-stone-900 transition-colors">
+        <span>←</span>
+        <span>전체 목록으로 돌아가기</span>
+      </a>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="mb-10 pb-6 border-b border-stone-200">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs px-2.5 py-1 rounded border bg-blue-50 text-blue-700 border-blue-100 font-medium">과학</span>
+        <span class="text-xs text-stone-400">항공역학 · 유체역학 · 물리학</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+        비행기는 어떻게 뜰까? (NASA가 밝힌 양력의 진실) ✈️
+      </h1>
+      <p class="mt-2 text-stone-500 text-sm leading-relaxed">
+        교과서마저 빠져든 '물수제비 이론'과 '동시 도착설'의 오류, 그리고 유동 굴절(Flow Turning)의 역학
+      </p>
+    </header>
+
+    <!-- Main Content Article -->
+    <article class="space-y-10 text-stone-700 text-sm leading-relaxed">
+
+      <!-- Section 1: 잘못된 설명이 만연한 현실 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">01.</span> 교과서와 백과사전마저 오염된 양력의 현실
+        </h2>
+        <p>
+          수백 톤에 달하는 거대한 강철 비행기가 하늘로 떠오르는 힘인 <strong>양력(Lift)</strong>. 일상에서 가장 흔히 접하는 과학 원리 중 하나이지만, 역설적으로 <strong>가장 많은 거짓과 오해가 정설처럼 퍼져 있는 분야</strong>이기도 합니다.
+        </p>
+
+        <!-- Controversy Callout Box -->
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+          <div class="text-xs font-semibold text-stone-900">⚠️ 만연한 두 가지 치명적 오해</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 bg-stone-50 rounded-lg space-y-1">
+              <span class="font-bold text-stone-800">1. "과학자도 아직 비행기 원리를 모른다?"</span>
+              <p class="text-stone-600">
+                인터넷 매체에서 흔히 소비되는 낭만적인 도시전설입니다. 항공 및 유체역학계는 이미 100여 년 전에 수학적·물리적(나비에-스톡스 및 오일러 방정식, 쿠타-주코프스키 정리 등)으로 양력 발생 원리를 완벽하게 규명했습니다.
+              </p>
+            </div>
+            <div class="p-3 bg-stone-50 rounded-lg space-y-1">
+              <span class="font-bold text-stone-800">2. NASA 글렌 연구센터(GRC)의 경고</span>
+              <p class="text-stone-600">
+                NASA는 공식 보고서를 통해 <em>"시중의 수많은 웹사이트, 백과사전, 심지어 정규 과학교과서조차 명백히 틀린 양력 이론을 싣고 있어 학생들에게 막대한 혼란을 초래하고 있다"</em>고 지적했습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: NASA 지적 Incorrect Theory #2 (물수제비 이론) -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">02.</span> NASA가 지적한 잘못된 이론: '물수제비 이론'
+        </h2>
+        <p>
+          NASA 글렌 연구센터에서 공식적으로 <strong>Incorrect Theory #2 (잘못된 이론 2번)</strong>로 지정하여 반박한 이론이 바로 <strong>'물수제비 이론(Skipping Stone Theory)'</strong>입니다.
+        </p>
+
+        <!-- Diagram / Breakdown Card -->
+        <div class="p-5 bg-stone-900 text-stone-100 rounded-xl space-y-4 shadow-sm">
+          <div class="flex items-center justify-between border-b border-stone-800 pb-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-rose-400 font-bold">❌ NASA Incorrect Theory #2 : "Skipping Stone" Model</span>
+            <span class="text-[11px] text-stone-400">오류 이론 분석</span>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="p-3 bg-stone-800/90 rounded-lg border border-rose-950/60">
+              <div class="font-bold text-rose-300 mb-1">🪨 주장 내용 (오류)</div>
+              <p class="text-stone-300 leading-relaxed">
+                비행기가 전진할 때 공기 분자들이 날개 아랫면(하단)에 비스듬히 부딪히고 튕겨 나가면서, 그 충돌에 대한 <strong>뉴턴 제3법칙(작용-반작용)</strong>의 반발력으로 양력이 발생한다는 주장입니다. 물수제비를 뜰 때 돌이 물 표면을 때리고 튀어 오르는 원리와 같다고 설명합니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-stone-800">
+            <div class="text-xs font-bold text-amber-400 mb-2">🚫 왜 완전히 잘못된 설명인가?</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 bg-stone-800/60 rounded-lg border border-stone-700 space-y-1">
+                <span class="font-semibold text-stone-200 block">1. 공기는 독립된 총알이 아닌 '연속체(유체)'</span>
+                <p class="text-stone-400 text-[11px]">
+                  공기 분자는 낱개의 단단한 당구공처럼 단독으로 충돌하고 튕겨나가는 것이 아니라, 서로 점성과 압력으로 끈끈하게 연결되어 흐르는 연속체(Continuum Fluid)입니다.
+                </p>
+              </div>
+              <div class="p-3 bg-stone-800/60 rounded-lg border border-stone-700 space-y-1">
+                <span class="font-semibold text-stone-200 block">2. 날개 윗면의 거대한 '부압(Suction)' 무시</span>
+                <p class="text-stone-400 text-[11px]">
+                  물수제비 이론은 날개 윗면의 공기 흐름을 완전히 배제합니다. 실제 비행기 날개가 얻는 양력의 <strong>60%~80% 이상은 날개 윗면의 급격한 압력 저하(빨아올리는 힘)</strong>에서 발생합니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Interactive Simulation & Flow Visualization -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">03.</span> 실시간 인터랙티브: 날개 주위의 유동 시각화
+        </h2>
+        <p>
+          아래 시뮬레이터에서 모드를 전환하며 <strong>'물수제비 오개념 모델'</strong>과 NASA가 설명하는 <strong>'실제 연속체 유동 굴절 모델'</strong>의 차이를 직접 비교해 보세요.
+        </p>
+
+        <!-- Interactive Canvas Card -->
+        <div class="bg-stone-950 rounded-xl p-5 border border-stone-800 shadow-inner space-y-4">
+          <!-- Canvas Top Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="text-stone-400">모델 선택:</span>
+              <button id="btnRealModel" class="px-3 py-1.5 rounded bg-blue-600 text-white font-medium shadow-sm transition-all hover:bg-blue-500">
+                실제 연속체 유동 (Flow Turning)
+              </button>
+              <button id="btnStoneModel" class="px-3 py-1.5 rounded bg-stone-800 text-stone-300 font-medium border border-stone-700 transition-all hover:bg-stone-700">
+                물수제비 오개념 (Skipping Stone)
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="aoaSlider" class="text-stone-400">받음각($\alpha$):</label>
+              <input type="range" id="aoaSlider" min="-5" max="20" value="8" step="1" class="w-24 h-1.5 bg-stone-700 rounded cursor-pointer">
+              <span id="aoaValue" class="font-mono text-blue-400 font-bold w-8 text-right">8°</span>
+            </div>
+          </div>
+
+          <!-- Canvas Viewport -->
+          <div class="relative w-full h-72 bg-stone-900 rounded-lg overflow-hidden border border-stone-800">
+            <canvas id="airfoilCanvas" class="w-full h-full block"></canvas>
+            <div id="modelBadge" class="absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-blue-900/80 text-blue-200 border border-blue-700 backdrop-blur-sm">
+              NASA 정설: 유동 굴절 & 상단 부압 발생
+            </div>
+          </div>
+
+          <!-- Dynamic Metrics Grid -->
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-3 bg-stone-900/90 rounded-lg border border-stone-800">
+              <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">상단 압력 기여도</div>
+              <div id="topContribution" class="text-base font-bold mono text-blue-400">72% (부압 흡입)</div>
+            </div>
+            <div class="p-3 bg-stone-900/90 rounded-lg border border-stone-800">
+              <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">하단 압력 기여도</div>
+              <div id="bottomContribution" class="text-base font-bold mono text-amber-400">28% (정압 밀림)</div>
+            </div>
+            <div class="p-3 bg-stone-900/90 rounded-lg border border-stone-800">
+              <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1">총 계산 양력 계수 ($C_L$)</div>
+              <div id="clMetric" class="text-base font-bold mono text-emerald-400">0.88</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: NASA의 올바른 양력 메커니즘 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">04.</span> NASA가 설명하는 올바른 원리의 2대 핵심
+        </h2>
+        <p>
+          NASA는 양력을 설명할 때 단편적인 하나의 법칙만 억지로 들이밀지 않고, <strong>유체 연속체 역학(Fluid Mechanics)</strong>이라는 통합된 프레임워크 안에서 설명합니다.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
+          <!-- Key Pillar 1 -->
+          <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-2.5 shadow-sm">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">1</span>
+              <h3 class="font-bold text-stone-900 text-sm">유동의 하향 굴절 (Flow Turning)</h3>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              날개는 단순히 하단에 부딪히는 공기를 튕겨내는 것이 아닙니다. <strong>날개 윗면과 아랫면을 통과하는 방대한 공기 흐름 전체를 아래쪽(Downwash)으로 꺾어 내립니다.</strong>
+            </p>
+            <p class="text-[11px] text-stone-500 bg-stone-50 p-2.5 rounded-lg border border-stone-100">
+              💡 <strong>뉴턴 제3법칙의 진정한 적용:</strong> 날개가 유체 전체의 운동량을 아래쪽($-y$)으로 바꾸었으므로, 반작용으로 날개는 위쪽($+y$)으로 힘(양력)을 받습니다.
+            </p>
+          </div>
+
+          <!-- Key Pillar 2 -->
+          <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-2.5 shadow-sm">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">2</span>
+              <h3 class="font-bold text-stone-900 text-sm">연속체 유체 방정식 (Flow Equations)</h3>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              공기의 압력장과 속도장은 <strong>오일러 방정식(Euler)</strong> 및 <strong>나비에-스톡스 방정식(Navier-Stokes)</strong>을 통해 결정됩니다. 곡면을 따라 공기가 가속되면서 윗면의 정압이 급격히 떨어집니다.
+            </p>
+            <p class="text-[11px] text-stone-500 bg-stone-50 p-2.5 rounded-lg border border-stone-100">
+              📐 <strong>베르누이와 뉴턴의 조화:</strong> 유동 굴절(뉴턴적 관점)과 압력차 형성(베르누이/방정식 관점)은 서로 다른 두 원리가 아니라 <strong>하나의 물리 현상을 바라보는 상호보완적 양면</strong>입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: 핵심 수식 및 이론 정리 -->
+      <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-4">
+        <h2 class="text-sm font-semibold text-stone-900">양력의 지배 수식 및 물리 방정식</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          
+          <div class="p-4 bg-stone-50 rounded-lg border border-stone-100 space-y-2">
+            <div class="font-medium text-stone-800">1. 항공역학의 양력 방정식 (Lift Equation)</div>
+            <div class="py-2 text-stone-900 mono overflow-x-auto text-center">
+              $$L = \frac{1}{2} \rho v^2 S C_L$$
+            </div>
+            <p class="text-stone-500 text-[11px]">
+              $\rho$는 공기 밀도, $v$는 비행 속도, $S$는 날개 면적, $C_L$은 받음각과 날개 형상(에어포일)에 의해 결정되는 양력 계수입니다.
+            </p>
+          </div>
+
+          <div class="p-4 bg-stone-50 rounded-lg border border-stone-100 space-y-2">
+            <div class="font-medium text-stone-800">2. 유동 순환과 쿠타-주코프스키 정리</div>
+            <div class="py-2 text-stone-900 mono overflow-x-auto text-center">
+              $$L' = \rho_\infty V_\infty \Gamma$$
+            </div>
+            <p class="text-stone-500 text-[11px]">
+              날개 주위에 형성되는 유체 순환(Circulation, $\Gamma = \oint \mathbf{v} \cdot d\mathbf{r}$)의 크기에 비례하여 단위 길이당 양력 $L'$이 발생함을 증명합니다.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 6: 비교 정리 테이블 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">05.</span> 오해 vs NASA 정설 요약 비교
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+            <thead>
+              <tr class="bg-stone-100 text-stone-800 border-b border-stone-200">
+                <th class="p-3 font-semibold">구분</th>
+                <th class="p-3 font-semibold text-rose-700">물수제비 이론 (오류)</th>
+                <th class="p-3 font-semibold text-blue-700">NASA 공식 정설 (유동 굴절 & 연속체)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 text-stone-600">
+              <tr>
+                <td class="p-3 font-medium text-stone-900 bg-stone-50/50">공기의 성질</td>
+                <td class="p-3 text-rose-600">개별 분자 알갱이의 충돌</td>
+                <td class="p-3 text-blue-900 font-medium">서로 이어져 흐르는 연속체(유체)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-stone-900 bg-stone-50/50">날개 윗면의 역할</td>
+                <td class="p-3 text-rose-600">완전히 무시됨 (아무 역할 없음)</td>
+                <td class="p-3 text-blue-900 font-medium">급격한 유속 증가 및 부압(흡입력) 생성 (양력의 핵심)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-stone-900 bg-stone-50/50">뉴턴 역학의 적용</td>
+                <td class="p-3 text-rose-600">하단 분자 충돌 반발력에 국한</td>
+                <td class="p-3 text-blue-900 font-medium">유동 전체를 아래로 꺾어 내림(Downwash)에 대한 반작용</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-stone-900 bg-stone-50/50">수학적 설명</td>
+                <td class="p-3 text-rose-600">실제 양력 측정치의 20~30%만 설명 가능</td>
+                <td class="p-3 text-blue-900 font-medium">오일러/나비에-스톡스 방정식으로 100% 정밀 예측</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 7: 결론 및 통찰 -->
+      <section class="p-6 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+        <h3 class="font-bold text-stone-900 text-sm flex items-center gap-2">
+          <span>💡</span>
+          <span>통찰: 직관적 비유의 함정과 과학적 진실</span>
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          과거 널리 퍼졌던 <em>'베르누이 동시도착설'</em>에 이어, 최근 흔히 보이는 <em>'공기 분자 하부 충돌설(물수제비 이론)'</em> 역시 NASA가 꼽은 대표적인 오류입니다. 돌을 튕겨내는 직관적인 그림은 이해하기 쉬워 보이지만, 유체라는 연속체의 본질과 날개 상단이 만들어내는 거대한 압력장을 보지 못하게 가로막습니다.
+        </p>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-medium text-blue-950">
+          비행기는 단순히 날개 밑을 때리는 공기의 힘으로 뜨는 것이 아니라, <strong>날개 전체가 공기라는 유체의 흐름을 거대하게 아래로 꺾어 내리며 위아래에 만들어내는 압력 차이</strong>로 하늘을 가릅니다! 🛫
+        </p>
+      </section>
+
+      <!-- Reference Section -->
+      <section class="pt-4 border-t border-stone-200 text-xs text-stone-400 space-y-1">
+        <div class="font-medium text-stone-500">참고 문헌 (References)</div>
+        <ul class="list-disc list-inside space-y-0.5">
+          <li>NASA Glenn Research Center, <em>"Incorrect Theory #2: Skipping Stone Theory"</em>, Glenn Learning Technologies Project.</li>
+          <li>NASA Glenn Research Center, <em>"What is Lift? & Flow Turning Theory"</em>.</li>
+          <li>John D. Anderson Jr., <em>Fundamentals of Aerodynamics</em>, 6th Edition, McGraw-Hill.</li>
+          <li>Doug McLean, <em>Understanding Aerodynamics: Arguing from the Real Physics</em>, Wiley.</li>
+        </ul>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-6 border-t border-stone-200 text-center text-xs text-stone-400">
+      Everything Lab · 아빠카드 웹버전
+    </footer>
+
+  </main>
+
+  <!-- Interactive Airfoil Canvas Simulation Script -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('airfoilCanvas');
+      const ctx = canvas.getContext('2d');
+      
+      const btnReal = document.getElementById('btnRealModel');
+      const btnStone = document.getElementById('btnStoneModel');
+      const aoaSlider = document.getElementById('aoaSlider');
+      const aoaValue = document.getElementById('aoaValue');
+      const modelBadge = document.getElementById('modelBadge');
+      
+      const topContribution = document.getElementById('topContribution');
+      const bottomContribution = document.getElementById('bottomContribution');
+      const clMetric = document.getElementById('clMetric');
+
+      let isRealModel = true;
+      let aoa = 8; // degrees
+      let particles = [];
+      const particleCount = 120;
+      let dpr = window.devicePixelRatio || 1;
+      let width = 0;
+      let height = 0;
+
+      function resize() {
+        dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.resetTransform();
+        ctx.scale(dpr, dpr);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Particle initialization
+      function initParticles() {
+        particles = [];
+        for (let i = 0; i < particleCount; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: 2.5 + Math.random() * 0.8,
+            vy: 0,
+            life: Math.random() * 100,
+            type: Math.random() > 0.5 ? 'top' : 'bottom'
+          });
+        }
+      }
+      initParticles();
+
+      // UI Events
+      btnReal.addEventListener('click', () => {
+        isRealModel = true;
+        btnReal.className = 'px-3 py-1.5 rounded bg-blue-600 text-white font-medium shadow-sm transition-all hover:bg-blue-500';
+        btnStone.className = 'px-3 py-1.5 rounded bg-stone-800 text-stone-300 font-medium border border-stone-700 transition-all hover:bg-stone-700';
+        modelBadge.className = 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-blue-900/80 text-blue-200 border border-blue-700 backdrop-blur-sm';
+        modelBadge.textContent = 'NASA 정설: 유동 굴절 & 상단 부압 발생';
+        updateMetrics();
+      });
+
+      btnStone.addEventListener('click', () => {
+        isRealModel = false;
+        btnStone.className = 'px-3 py-1.5 rounded bg-rose-600 text-white font-medium shadow-sm transition-all hover:bg-rose-500';
+        btnReal.className = 'px-3 py-1.5 rounded bg-stone-800 text-stone-300 font-medium border border-stone-700 transition-all hover:bg-stone-700';
+        modelBadge.className = 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-rose-950/80 text-rose-200 border border-rose-800 backdrop-blur-sm';
+        modelBadge.textContent = 'NASA 오류 2번: 물수제비 충돌 모델 (상단 유동 무시)';
+        updateMetrics();
+      });
+
+      aoaSlider.addEventListener('input', (e) => {
+        aoa = parseInt(e.target.value, 10);
+        aoaValue.textContent = aoa + '°';
+        updateMetrics();
+      });
+
+      function updateMetrics() {
+        const rad = (aoa * Math.PI) / 180;
+        if (isRealModel) {
+          const cl = Math.max(0, (2 * Math.PI * (rad + 0.05))).toFixed(2);
+          const topPct = Math.min(85, Math.max(55, Math.round(68 + aoa * 0.8)));
+          topContribution.textContent = `${topPct}% (부압 흡입)`;
+          topContribution.className = 'text-base font-bold mono text-blue-400';
+          bottomContribution.textContent = `${100 - topPct}% (정압 밀림)`;
+          clMetric.textContent = cl;
+        } else {
+          // Skipping stone theory predicts lift proportional to sin^2(alpha), hugely underestimating lift
+          const clErr = Math.max(0, (2 * Math.sin(rad) * Math.sin(rad) * 1.5)).toFixed(2);
+          topContribution.textContent = `0% (상단 무시됨)`;
+          topContribution.className = 'text-base font-bold mono text-rose-400';
+          bottomContribution.textContent = `100% (오직 하단충돌)`;
+          clMetric.textContent = clErr + ' (실제보다 극도로 저평가)';
+        }
+      }
+      updateMetrics();
+
+      // Render Airfoil Shape
+      function drawAirfoil(centerX, centerY, chord, angleRad) {
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(-angleRad); // negative for upward AoA
+
+        ctx.beginPath();
+        // Cambered Airfoil NACA-like curve
+        ctx.moveTo(-chord / 2, 0);
+        // Upper surface
+        ctx.bezierCurveTo(-chord * 0.25, -chord * 0.22, chord * 0.2, -chord * 0.18, chord / 2, 0);
+        // Lower surface
+        ctx.bezierCurveTo(chord * 0.15, chord * 0.04, -chord * 0.2, chord * 0.06, -chord / 2, 0);
+        ctx.closePath();
+
+        ctx.fillStyle = '#e7e5e4'; // stone-200
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Pressure Indicators
+        if (isRealModel) {
+          // Upper Low Pressure (Suction arrows pointing OUTWARD/UPWARD)
+          ctx.strokeStyle = '#60a5fa'; // blue-400
+          ctx.fillStyle = '#60a5fa';
+          ctx.lineWidth = 1.5;
+          for (let x = -chord * 0.3; x <= chord * 0.25; x += chord * 0.15) {
+            const arrowLen = Math.max(12, 18 + aoa * 0.8);
+            ctx.beginPath();
+            ctx.moveTo(x, -12);
+            ctx.lineTo(x, -12 - arrowLen);
+            ctx.stroke();
+            // Arrowhead
+            ctx.beginPath();
+            ctx.moveTo(x - 3, -12 - arrowLen + 4);
+            ctx.lineTo(x, -12 - arrowLen);
+            ctx.lineTo(x + 3, -12 - arrowLen + 4);
+            ctx.fill();
+          }
+          // Caption
+          ctx.fillStyle = '#93c5fd';
+          ctx.font = '10px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('낮은 압력 (흡입력 ↑)', 0, -38);
+        } else {
+          // Skipping Stone: only bottom impact arrows
+          ctx.strokeStyle = '#f87171'; // red-400
+          ctx.fillStyle = '#f87171';
+          ctx.lineWidth = 1.5;
+          for (let x = -chord * 0.3; x <= chord * 0.25; x += chord * 0.15) {
+            ctx.beginPath();
+            ctx.moveTo(x - 10, 25);
+            ctx.lineTo(x, 6);
+            ctx.stroke();
+            // Arrowhead
+            ctx.beginPath();
+            ctx.moveTo(x - 4, 12);
+            ctx.lineTo(x, 6);
+            ctx.lineTo(x + 2, 12);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#fca5a5';
+          ctx.font = '10px JetBrains Mono, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('공기 분자 단순 충돌 반발', 0, 42);
+        }
+
+        ctx.restore();
+      }
+
+      // Main Animation Loop
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        const centerX = width * 0.45;
+        const centerY = height * 0.48;
+        const chord = Math.min(180, width * 0.38);
+        const rad = (aoa * Math.PI) / 180;
+
+        // Draw Streamlines / Particles
+        particles.forEach(p => {
+          p.x += p.vx;
+          
+          const dx = p.x - centerX;
+          const dy = p.y - centerY;
+          const dist = Math.hypot(dx, dy);
+
+          if (isRealModel) {
+            // Real Flow Turning & Continuous streamlines
+            if (p.x > centerX - chord * 0.8 && p.x < centerX + chord * 1.2) {
+              if (p.y < centerY) {
+                // Upper flow: accelerates, hugs curve, turns downwards
+                p.vy += (centerY - 25 - p.y) * 0.015 + (rad * 1.5);
+                p.vx = 3.8 + aoa * 0.08; // faster over top
+              } else {
+                // Lower flow: deflected downwards
+                p.vy += (centerY + 30 - p.y) * 0.01 + (rad * 1.2);
+                p.vx = 2.4;
+              }
+            } else if (p.x >= centerX + chord * 1.2) {
+              // Downwash region
+              p.vy += rad * 0.06;
+            }
+          } else {
+            // Skipping Stone Model:
+            // Top flow is completely straight & unbothered (unrealistic)
+            if (p.y < centerY) {
+              p.vy = 0;
+              p.vx = 2.8;
+            } else {
+              // Bottom flow bounces off like particles hitting a wall
+              if (p.x > centerX - chord * 0.5 && p.x < centerX + chord * 0.4 && p.y < centerY + 20) {
+                p.vy = 2.0 + Math.sin(rad) * 3; // bounced downwards abruptly
+              }
+            }
+          }
+
+          p.y += p.vy;
+
+          // Wrap around
+          if (p.x > width + 20) {
+            p.x = -10;
+            p.y = Math.random() * height;
+            p.vx = 2.5 + Math.random() * 0.8;
+            p.vy = 0;
+          }
+
+          // Draw particle trail
+          ctx.beginPath();
+          if (isRealModel) {
+            ctx.fillStyle = p.y < centerY ? 'rgba(96, 165, 250, 0.75)' : 'rgba(251, 191, 36, 0.65)';
+          } else {
+            ctx.fillStyle = p.y < centerY ? 'rgba(120, 113, 108, 0.4)' : 'rgba(248, 113, 113, 0.8)';
+          }
+          ctx.arc(p.x, p.y, isRealModel && p.y < centerY ? 2 : 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Draw Airfoil
+        drawAirfoil(centerX, centerY, chord, rad);
+
+        // Resulting Lift Vector
+        if (isRealModel) {
+          const liftMag = Math.max(15, 30 + aoa * 3.2);
+          ctx.save();
+          ctx.translate(centerX, centerY - 25);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -liftMag);
+          ctx.stroke();
+
+          // Arrow Head
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.moveTo(-6, -liftMag + 8);
+          ctx.lineTo(0, -liftMag);
+          ctx.lineTo(6, -liftMag + 8);
+          ctx.fill();
+
+          ctx.font = 'bold 11px JetBrains Mono, monospace';
+          ctx.fillStyle = '#38bdf8';
+          ctx.textAlign = 'center';
+          ctx.fillText(`실제 합성 양력 (L)`, 0, -liftMag - 8);
+          ctx.restore();
+        } else {
+          const fakeLiftMag = Math.max(5, 12 + aoa * 0.9);
+          ctx.save();
+          ctx.translate(centerX, centerY - 20);
+          ctx.strokeStyle = '#f87171';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -fakeLiftMag);
+          ctx.stroke();
+
+          ctx.fillStyle = '#f87171';
+          ctx.beginPath();
+          ctx.moveTo(-4, -fakeLiftMag + 6);
+          ctx.lineTo(0, -fakeLiftMag);
+          ctx.lineTo(4, -fakeLiftMag + 6);
+          ctx.fill();
+
+          ctx.font = '10px JetBrains Mono, monospace';
+          ctx.fillStyle = '#f87171';
+          ctx.textAlign = 'center';
+          ctx.fillText(`저평가된 반발력`, 0, -fakeLiftMag - 6);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

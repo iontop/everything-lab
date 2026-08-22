@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인간의 한계를 시험한 극한 실험들 - Everything Lab</title>
+
+  <!-- Tailwind CSS & Configuration (상위 assets 폴더 참조) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../assets/css/global.css">
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/js/katex-init.js"></script>
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased min-h-screen">
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    
+    <!-- Top Navigation (메인 목록으로 돌아가기) -->
+    <nav class="mb-8">
+      <a href="../index.html" class="inline-flex items-center gap-1 text-xs text-stone-500 hover:text-stone-900 transition-colors">
+        <span>←</span>
+        <span>전체 목록으로 돌아가기</span>
+      </a>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="mb-10 pb-6 border-b border-stone-200">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs px-2.5 py-1 rounded border bg-blue-50 text-blue-700 border-blue-100 font-medium">과학</span>
+        <span class="text-xs text-stone-400">인체생리학 · 항공우주의학 · 극한환경</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+        인간의 한계를 시험한 극한 실험들 🧪
+      </h1>
+      <p class="mt-2 text-stone-500 text-sm leading-relaxed">
+        중력가속도, 성층권 낙하, 기아, 저산소 고산 환경, 수면박탈까지 — 인류가 직접 몸으로 측정한 5가지 생체 임계점
+      </p>
+    </header>
+
+    <!-- Main Content Article -->
+    <article class="space-y-10 text-stone-700 text-sm leading-relaxed">
+
+      <!-- Intro Overview -->
+      <section class="space-y-4">
+        <p>
+          인간의 몸은 어디까지 견딜 수 있을까요? 오늘날 우리가 안전벨트를 매고, 여객기 객실 압력을 조절하며, 재난 지역의 구호 식단을 설계할 수 있는 것은 <strong>자신의 신체를 직접 극한의 경계선으로 밀어 넣었던 선구적인 연구자들과 지원자들의 데이터</strong> 덕분입니다.
+        </p>
+
+        <!-- 5 Limits Summary Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center my-4">
+          <div class="p-3 bg-white border border-stone-200 rounded-xl shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-0.5">중력가속도</div>
+            <div class="text-base font-bold mono text-blue-600">46.2 G</div>
+            <span class="text-[10px] text-stone-500">존 스탭 썰매</span>
+          </div>
+          <div class="p-3 bg-white border border-stone-200 rounded-xl shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-0.5">고고도 낙하</div>
+            <div class="text-base font-bold mono text-blue-600">31.3 km</div>
+            <span class="text-[10px] text-stone-500">성층권 탈출</span>
+          </div>
+          <div class="p-3 bg-white border border-stone-200 rounded-xl shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-0.5">기아 한계</div>
+            <div class="text-base font-bold mono text-blue-600">-25% 체중</div>
+            <span class="text-[10px] text-stone-500">6개월 반기아</span>
+          </div>
+          <div class="p-3 bg-white border border-stone-200 rounded-xl shadow-sm">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-0.5">저압 저산소</div>
+            <div class="text-base font-bold mono text-blue-600">8,848 m</div>
+            <span class="text-[10px] text-stone-500">에베레스트 정상</span>
+          </div>
+          <div class="p-3 bg-white border border-stone-200 rounded-xl shadow-sm col-span-2 sm:col-span-1">
+            <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-0.5">수면 박탈</div>
+            <div class="text-base font-bold mono text-rose-600">264시간</div>
+            <span class="text-[10px] text-stone-500">11일 연속 각성</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: 존 스탭 로켓 썰매 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">01.</span> 존 스탭 로켓 썰매 실험: 인간은 몇 G까지 버틸 수 있을까
+        </h2>
+        <p>
+          1940~1950년대 초기 항공 의학계에서는 <em>"인간은 18G 이상의 가속도 충격을 받으면 내부 장기가 파열되어 즉사한다"</em>는 통설이 지배적이었습니다. 미 공군 군의관 <strong>존 스탭(John Paul Stapp)</strong>은 이 한계에 의문을 품고 스스로 피실험자가 되었습니다.
+        </p>
+
+        <!-- Detail Card -->
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+            <span class="text-xs font-bold text-stone-900">🚀 Sonic Wind No. 1 로켓 썰매 (1954년)</span>
+            <span class="text-[11px] font-mono text-blue-600 font-semibold">최고속도 1,017 km/h</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 bg-stone-50 rounded-lg space-y-1">
+              <span class="font-semibold text-stone-800">실험 과정 및 부하</span>
+              <p class="text-stone-600 leading-relaxed">
+                로켓 추진으로 시속 1,017km(마하 0.9)까지 급가속한 뒤 단 <strong>1.4초 만에 완전 정지</strong>했습니다. 이때 순간 감속 가속도는 무려 <strong>46.2G</strong>(자신의 체중의 46배가 넘는 관성력)에 달했습니다.
+              </p>
+            </div>
+            <div class="p-3 bg-stone-50 rounded-lg space-y-1">
+              <span class="font-semibold text-stone-800">신체 피해 및 유산</span>
+              <p class="text-stone-600 leading-relaxed">
+                갈비뼈와 손목 골절, 심각한 뇌진탕, 안구 모세혈관 파열로 인한 일시적 시명(Redout)을 겪었습니다. 그러나 인간이 적절한 구속 장치만 갖추면 40G 이상의 충격도 생존할 수 있음을 증명하여 <strong>현대 항공기 조종석 및 자동차 안전벨트(3점식/5점식 하네스) 규격</strong>을 탄생시켰습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 프로젝트 엑셀시어 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">02.</span> 프로젝트 엑셀시어: 31km 상공에서 인간을 떨어뜨렸다
+        </h2>
+        <p>
+          제트기 시대가 열리며 조종사들이 초고고도에서 비상 탈출할 때 초음속 바람과 진공에 가까운 희박한 대기 속에서 생존할 수 있는지가 핵심 과제로 떠올랐습니다.
+        </p>
+
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+            <span class="text-xs font-bold text-stone-900">🪂 Excelsior III — 조지프 키팅어(Joseph Kittinger, 1960)</span>
+            <span class="text-[11px] font-mono text-blue-600 font-semibold">고도 31,330 m (102,800 ft)</span>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed">
+            키팅어 대위는 개방형 곤돌라 기구를 타고 대기의 99%가 발아래에 있는 성층권 31.3km까지 상승했습니다. 상승 도중 오른쪽 여압 장갑에 압력 누출 고장이 발생하여 <strong>오른손이 정상 크기의 2배로 부풀어 오르는 극심한 통증</strong>을 겪었으나 무전을 숨기고 실험을 강행했습니다.
+          </p>
+          <div class="p-3 bg-stone-50 rounded-lg text-xs space-y-1">
+            <span class="font-semibold text-stone-800">4분 36초간의 초고고도 자유낙하</span>
+            <p class="text-stone-600">
+              최고 속도 <strong>시속 988km</strong>에 도달하며 자유낙하한 후 보조 안정 낙하산(Drogue chute)을 통해 신체 회전을 억제하고 안전하게 본 낙하산을 폈습니다. 이는 우주비행사 탈출 시스템(ACES) 개발의 결정적 기초 데이터가 되었습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 미네소타 기아 실험 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">03.</span> 미네소타 기아 실험: 건강한 사람을 6개월간 굶겼다
+        </h2>
+        <p>
+          제2차 세계대전 말기, 전 유럽이 극심한 기근에 시달리자 미네소타 대학교의 <strong>앤설 키스(Ancel Keys)</strong> 박사 연구진은 기아 난민들을 안전하고 과학적으로 재급식(Refeeding)하는 프로토콜을 마련하기 위해 실험을 시작했습니다.
+        </p>
+
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+          <div class="text-xs font-semibold text-stone-900">🍞 36명의 양심적 병역거부 지원자와 3단계 통제</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs pt-1">
+            <div class="p-3 bg-stone-50 rounded-lg space-y-1">
+              <span class="font-bold text-stone-800 block">1. 기준 단계 (12주)</span>
+              <p class="text-stone-600 text-[11px]">하루 3,200 kcal 공급으로 이상적인 표준 체중 및 기초 대사량 측정</p>
+            </div>
+            <div class="p-3 bg-rose-50 border border-rose-100 rounded-lg space-y-1">
+              <span class="font-bold text-rose-800 block">2. 반기아 단계 (24주)</span>
+              <p class="text-rose-700 text-[11px]">하루 1,560 kcal(감자·양배추 등 탄수화물 위주)로 제한 + 주당 36km 보행 강제</p>
+            </div>
+            <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg space-y-1">
+              <span class="font-bold text-blue-800 block">3. 재급식 단계 (12주)</span>
+              <p class="text-blue-700 text-[11px]">칼로리 및 단백질 수준을 차등 배정하여 회복 효율과 부작용 분석</p>
+            </div>
+          </div>
+          <p class="text-xs text-stone-600 leading-relaxed pt-2">
+            참가자들은 평균 <strong>체중의 25% 이상 감소</strong>, 기초 대사율 40% 저하, 부종 및 저체온증을 겪었을 뿐만 아니라, <strong>요리책 수집에 대한 집착, 음식 사진 탐닉, 사회적 고립, 심각한 신경증과 우울증</strong> 등 인격과 심리 구조가 붕괴되는 양상을 보였습니다. 이는 섭식장애 치료와 인도주의 구호 영양학의 바이블이 되었습니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4: 오퍼레이션 에베레스트 II -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">04.</span> 오퍼레이션 에베레스트 II: 실험실 안에서 에베레스트 정상까지
+        </h2>
+        <p>
+          1985년 미 육군 환경의학연구소(USARIEM)는 8명의 건장한 남성을 <strong>거대한 감압 챔버(Hypobaric Chamber)</strong>에 격리시키고 40일에 걸쳐 기압을 서서히 해발 8,848m(29,028 ft) 수준까지 낮췄습니다.
+        </p>
+
+        <!-- Mechanism Box -->
+        <div class="p-5 bg-stone-900 text-stone-100 rounded-xl space-y-3 shadow-sm">
+          <div class="flex items-center justify-between border-b border-stone-800 pb-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-blue-400 font-bold">🏔️ 저산소증(Hypoxia)에 대한 생체 적응의 한계선</span>
+            <span class="text-[11px] text-stone-400">40일간의 연속 저압 노출</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 bg-stone-800/80 rounded-lg border border-stone-700 space-y-1">
+              <span class="font-bold text-stone-200 block">심장 vs 폐의 엇갈린 반응</span>
+              <p class="text-stone-400 text-[11px] leading-relaxed">
+                심장은 심박출량을 유지하며 놀라운 적응력을 보였으나, 폐 모세혈관의 가스 교환 확산 능력은 바닥으로 떨어졌습니다. 동맥혈 산소분압($PaO_2$)은 정상(100 mmHg)의 3분의 1 미만인 <strong>30 mmHg 안팎</strong>까지 급락했습니다.
+              </p>
+            </div>
+            <div class="p-3 bg-stone-800/80 rounded-lg border border-stone-700 space-y-1">
+              <span class="font-bold text-stone-200 block">최대 산소 섭취량($VO_{2\text{max}}$)의 붕괴</span>
+              <p class="text-stone-400 text-[11px] leading-relaxed">
+                인체는 적응을 통해 8,848m에서도 생존할 수 있었지만, 근육 위축과 대사 저하로 인해 신체 작업 능력은 <strong>평지의 20~25% 수준으로 붕괴</strong>했습니다. 단순한 거동조차 가용 에너지의 전부를 소모하는 상태였습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: 랜디 가드너 수면박탈 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">05.</span> 랜디 가드너 수면박탈: 11일 동안 잠을 자지 않았다
+        </h2>
+        <p>
+          1964년 당시 17세 고등학생이던 <strong>랜디 가드너(Randy Gardner)</strong>는 과학 프로젝트의 일환으로 각성제 없이 <strong>264시간(11일)</strong> 동안 잠을 자지 않는 자발적 실험을 감행했습니다.
+        </p>
+
+        <div class="p-5 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+          <div class="text-xs font-semibold text-stone-900">🧠 스탠퍼드대 윌리엄 디멘트(William Dement) 교수의 임상 관찰 기록</div>
+          <div class="space-y-2 text-xs text-stone-600">
+            <div class="flex items-start gap-2 p-2 bg-stone-50 rounded-lg">
+              <span class="font-bold mono text-stone-800 shrink-0 w-16">Day 2~3:</span>
+              <span>집중력 저하, 시각적 초점 흐려짐, 사물을 만졌을 때의 입체 감각(입체인식능력) 상실.</span>
+            </div>
+            <div class="flex items-start gap-2 p-2 bg-stone-50 rounded-lg">
+              <span class="font-bold mono text-stone-800 shrink-0 w-16">Day 4~6:</span>
+              <span>표지판을 사람으로 착각하는 환각, 자신이 유명한 미식축구 선수라는 과대망상 시작.</span>
+            </div>
+            <div class="flex items-start gap-2 p-2 bg-stone-50 rounded-lg">
+              <span class="font-bold mono text-rose-800 shrink-0 w-16">Day 7~11:</span>
+              <span>발음이 뭉개지는 구음장애, 단기 기억 지속시간이 수 초 이내로 단축, 뇌파 상 '미세수면(Microsleep)'이 국소적으로 발생.</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-stone-500 pt-2 border-t border-stone-100">
+            ⚠️ <strong>기네스북의 등재 영구 중단:</strong> 수면 부족이 뇌신경계와 심혈관, 면역계에 초래하는 치명적 뇌 손상 위험성 때문에 기네스 협회는 이후 '수면 박탈' 부문을 영구 폐지했습니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Inspector Simulator -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">06.</span> 인터랙티브: 인체 극한 생체 지표 시뮬레이터
+        </h2>
+        <p>
+          각 실험을 선택하고 자극 강도를 조절하여 <strong>정상 상태 대비 인체의 항상성 붕괴 곡선과 한계 도달도</strong>를 관찰해 보세요.
+        </p>
+
+        <!-- Interactive Canvas Card -->
+        <div class="bg-stone-950 rounded-xl p-5 border border-stone-800 shadow-inner space-y-4">
+          
+          <!-- Experiment Selector Tabs -->
+          <div class="flex flex-wrap gap-1.5 text-xs" id="expSelector">
+            <button class="exp-tab px-3 py-1.5 rounded bg-blue-600 text-white font-medium shadow-sm transition-all" data-exp="gforce">1. G-Force (46.2G)</button>
+            <button class="exp-tab px-3 py-1.5 rounded bg-stone-800 text-stone-300 font-medium border border-stone-700 transition-all hover:bg-stone-700" data-exp="altitude">2. 성층권 고도 (31.3km)</button>
+            <button class="exp-tab px-3 py-1.5 rounded bg-stone-800 text-stone-300 font-medium border border-stone-700 transition-all hover:bg-stone-700" data-exp="starvation">3. 기아 상태 (6개월)</button>
+            <button class="exp-tab px-3 py-1.5 rounded bg-stone-800 text-stone-300 font-medium border border-stone-700 transition-all hover:bg-stone-700" data-exp="hypoxia">4. 저산소증 (8,848m)</button>
+            <button class="exp-tab px-3 py-1.5 rounded bg-stone-800 text-stone-300 font-medium border border-stone-700 transition-all hover:bg-stone-700" data-exp="sleep">5. 수면박탈 (264h)</button>
+          </div>
+
+          <!-- Slider Controls -->
+          <div class="flex items-center justify-between gap-4 text-xs bg-stone-900/80 p-3 rounded-lg border border-stone-800">
+            <label id="sliderLabel" class="text-stone-300 font-medium">충격 가속도 ($G$):</label>
+            <div class="flex items-center gap-3">
+              <input type="range" id="paramSlider" min="1" max="50" step="0.5" value="46.2" class="w-36 sm:w-48 h-1.5 bg-stone-700 rounded cursor-pointer">
+              <span id="paramValue" class="font-mono text-blue-400 font-bold w-16 text-right">46.2 G</span>
+            </div>
+          </div>
+
+          <!-- Canvas Viewport -->
+          <div class="relative w-full h-72 bg-stone-900 rounded-lg overflow-hidden border border-stone-800">
+            <canvas id="bioCanvas" class="w-full h-full block"></canvas>
+            <div id="statusBadge" class="absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-rose-950/80 text-rose-300 border border-rose-800 backdrop-blur-sm">
+              생체 위험도: 극도의 임계 상태 (Critical)
+            </div>
+          </div>
+
+          <!-- Dynamic Output Metric Cards -->
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="p-3 bg-stone-900/90 rounded-lg border border-stone-800">
+              <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1" id="metric1Label">신체 체감 하중</div>
+              <div id="metric1Val" class="text-base font-bold mono text-rose-400">3,465 kg</div>
+            </div>
+            <div class="p-3 bg-stone-900/90 rounded-lg border border-stone-800">
+              <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1" id="metric2Label">동맥혈/장기 혈류율</div>
+              <div id="metric2Val" class="text-base font-bold mono text-amber-400">12% (급속 저하)</div>
+            </div>
+            <div class="p-3 bg-stone-900/90 rounded-lg border border-stone-800">
+              <div class="text-[10px] text-stone-400 uppercase tracking-wider mb-1" id="metric3Label">의식 유지 확률</div>
+              <div id="metric3Val" class="text-base font-bold mono text-emerald-400">22% (Redout)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: 생리학 수식 및 지배 법칙 -->
+      <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-4">
+        <h2 class="text-sm font-semibold text-stone-900">극한 생리학의 핵심 지배 방정식</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          
+          <div class="p-4 bg-stone-50 rounded-lg border border-stone-100 space-y-2">
+            <div class="font-medium text-stone-800">1. 관성력과 중력가속도 부하 ($G$)</div>
+            <div class="py-2 text-stone-900 mono overflow-x-auto text-center">
+              $$F_{\text{inertial}} = m \cdot \left(1 + \frac{a}{g}\right)$$
+            </div>
+            <p class="text-stone-500 text-[11px]">
+              급감속 시 인체 질량 $m$에 걸리는 총 유효 하중입니다. 46.2G에서는 체중 75kg인 성인의 몸에 약 3.5톤의 외력이 가해집니다.
+            </p>
+          </div>
+
+          <div class="p-4 bg-stone-50 rounded-lg border border-stone-100 space-y-2">
+            <div class="font-medium text-stone-800">2. 고도별 기압 감쇠와 산소분압 법칙</div>
+            <div class="py-2 text-stone-900 mono overflow-x-auto text-center">
+              $$P(h) = P_0 \cdot \exp\left(-\frac{M g h}{R T}\right)$$
+            </div>
+            <p class="text-stone-500 text-[11px]">
+              고도 $h$에 따라 기압이 지수함수적으로 감소하며, 31km에서는 지표면 기압의 1% 미만, 에베레스트 정상(8,848m)에서는 약 33%로 떨어집니다.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 8: 종합 비교 정리 표 -->
+      <section class="space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2">
+          <span class="text-blue-700 font-mono text-sm">07.</span> 5대 극한 인체 실험 비교 총괄
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+            <thead>
+              <tr class="bg-stone-100 text-stone-800 border-b border-stone-200">
+                <th class="p-3 font-semibold">실험 명칭</th>
+                <th class="p-3 font-semibold">시험 대상 및 환경</th>
+                <th class="p-3 font-semibold text-rose-700">도달한 인체 한계치</th>
+                <th class="p-3 font-semibold text-blue-700">현대 과학 및 사회적 기여</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 text-stone-600">
+              <tr>
+                <td class="p-3 font-medium text-stone-900 bg-stone-50/50">존 스탭 로켓 썰매</td>
+                <td class="p-3">로켓 추진 레일 급제동</td>
+                <td class="p-3 text-rose-700 font-mono font-bold">46.2 G (감속도)</td>
+                <td class="p-3 text-blue-950">3점식/5점식 자동차 안전벨트 및 사출좌석 설계 기준 수립</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-stone-900 bg-stone-50/50">프로젝트 엑셀시어</td>
+                <td class="p-3">성층권 열기구 낙하</td>
+                <td class="p-3 text-rose-700 font-mono font-bold">31.3 km (자유낙하)</td>
+                <td class="p-3 text-blue-950">우주복 가압 기술, 초고고도 안정 낙하산(Drogue) 시스템 확립</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-stone-900 bg-stone-50/50">미네소타 기아 실험</td>
+                <td class="p-3">6개월 칼로리 제한 섭취</td>
+                <td class="p-3 text-rose-700 font-mono font-bold">-25% 체중 감소</td>
+                <td class="p-3 text-blue-950">재급식 증후군(Refeeding syndrome) 방지 및 국제 난민 구호 지침</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-stone-900 bg-stone-50/50">오퍼레이션 에베레스트 II</td>
+                <td class="p-3">40일 감압 챔버 격리</td>
+                <td class="p-3 text-rose-700 font-mono font-bold">8,848 m 기압 모사</td>
+                <td class="p-3 text-blue-950">고산병 예방 가이드, 저산소 적응 메커니즘, 집중치료실(ICU) 호흡 관리</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-medium text-stone-900 bg-stone-50/50">랜디 가드너 수면박탈</td>
+                <td class="p-3">11일 연속 각성 유지</td>
+                <td class="p-3 text-rose-700 font-mono font-bold">264시간 무수면</td>
+                <td class="p-3 text-blue-950">수면 부채와 국소 뇌 수면 증명, 무리한 기록 경쟁 위험성 경고</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 9: 통찰 및 결론 -->
+      <section class="p-6 bg-white border border-stone-200 rounded-xl space-y-3 shadow-sm">
+        <h3 class="font-bold text-stone-900 text-sm flex items-center gap-2">
+          <span>💡</span>
+          <span>통찰: 위험을 무릅쓴 데이터가 구한 수억 명의 생명</span>
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          이 극한의 실험들은 단순한 호기심이나 무모한 도전이 아니었습니다. 존 스탭의 골절과 출혈은 오늘날 도로 위 수많은 교통사고 사망자를 줄여주었고, 앤설 키스의 기아 연구는 2차 대전 직후 굶주린 수백만 난민을 살려냈습니다.
+        </p>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed font-medium text-blue-950">
+          인간의 생체 한계를 정확히 측정하고 이해하는 일이야말로 인류가 위험한 환경을 개척하고, 모두의 안전을 설계하는 가장 단단한 과학적 주춧돌입니다.
+        </p>
+      </section>
+
+      <!-- Reference Section -->
+      <section class="pt-4 border-t border-stone-200 text-xs text-stone-400 space-y-1">
+        <div class="font-medium text-stone-500">참고 문헌 (References)</div>
+        <ul class="list-disc list-inside space-y-0.5">
+          <li>Stapp, J. P. (1951). <em>Human Exposures to Linear Deceleration</em>. Air Force Technical Report.</li>
+          <li>Kittinger, J. W. (1960). <em>The Long, Lonely Leap</em>. National Geographic Magazine.</li>
+          <li>Keys, A., Brožek, J., Henschel, A., Mickelsen, O., & Taylor, H. L. (1950). <em>The Biology of Human Starvation</em>. University of Minnesota Press.</li>
+          <li>Houston, C. S., et al. (1987). <em>Operation Everest II: Man at Extreme Altitude</em>. Journal of Applied Physiology.</li>
+          <li>Dement, W. C. (1972). <em>Some Must Watch While Some Must Sleep</em>. Stanford Alumni Association.</li>
+        </ul>
+      </section>
+
+    </article>
+
+    <!-- Footer -->
+    <footer class="mt-16 pt-6 border-t border-stone-200 text-center text-xs text-stone-400">
+      Everything Lab · 아빠카드 웹버전
+    </footer>
+
+  </main>
+
+  <!-- Interactive Physiology Simulation Script -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('bioCanvas');
+      const ctx = canvas.getContext('2d');
+      
+      const tabBtns = document.querySelectorAll('.exp-tab');
+      const paramSlider = document.getElementById('paramSlider');
+      const sliderLabel = document.getElementById('sliderLabel');
+      const paramValue = document.getElementById('paramValue');
+      const statusBadge = document.getElementById('statusBadge');
+
+      const metric1Label = document.getElementById('metric1Label');
+      const metric1Val = document.getElementById('metric1Val');
+      const metric2Label = document.getElementById('metric2Label');
+      const metric2Val = document.getElementById('metric2Val');
+      const metric3Label = document.getElementById('metric3Label');
+      const metric3Val = document.getElementById('metric3Val');
+
+      let currentExp = 'gforce';
+      let dpr = window.devicePixelRatio || 1;
+      let width = 0;
+      let height = 0;
+      let animTime = 0;
+
+      const expConfigs = {
+        gforce: {
+          sliderName: '충격 가속도 ($G$)',
+          min: 1, max: 50, step: 0.5, default: 46.2, unit: ' G',
+          m1: '신체 체감 하중', m2: '동맥혈/장기 혈류율', m3: '의식 유지 확률'
+        },
+        altitude: {
+          sliderName: '낙하 고도 ($h$)',
+          min: 1, max: 35, step: 0.5, default: 31.3, unit: ' km',
+          m1: '대기압 백분율', m2: '최고 낙하 속도', m3: '체액 비등(Armstrong) 위험'
+        },
+        starvation: {
+          sliderName: '기아 지속 기간 ($t$)',
+          min: 1, max: 24, step: 1, default: 24, unit: ' 주',
+          m1: '체중 감소율', m2: '기초대사율(BMR)', m3: '심리적 강박 지수'
+        },
+        hypoxia: {
+          sliderName: '모사 해발 고도',
+          min: 0, max: 9000, step: 100, default: 8848, unit: ' m',
+          m1: '동맥혈 산소분압', m2: '최대 산소섭취량', m3: '신체 유효 작업능'
+        },
+        sleep: {
+          sliderName: '각성 지속 시간',
+          min: 0, max: 280, step: 4, default: 264, unit: ' 시간',
+          m1: '단기 기억 보존율', m2: '반응 속도 지연', m3: '미세수면(Microsleep) 빈도'
+        }
+      };
+
+      function resize() {
+        dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.resetTransform();
+        ctx.scale(dpr, dpr);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      function updateTabState(targetKey) {
+        currentExp = targetKey;
+        const cfg = expConfigs[targetKey];
+
+        tabBtns.forEach(btn => {
+          if (btn.dataset.exp === targetKey) {
+            btn.className = 'exp-tab px-3 py-1.5 rounded bg-blue-600 text-white font-medium shadow-sm transition-all';
+          } else {
+            btn.className = 'exp-tab px-3 py-1.5 rounded bg-stone-800 text-stone-300 font-medium border border-stone-700 transition-all hover:bg-stone-700';
+          }
+        });
+
+        sliderLabel.innerHTML = `${cfg.sliderName}:`;
+        paramSlider.min = cfg.min;
+        paramSlider.max = cfg.max;
+        paramSlider.step = cfg.step;
+        paramSlider.value = cfg.default;
+        paramValue.textContent = cfg.default + cfg.unit;
+
+        metric1Label.textContent = cfg.m1;
+        metric2Label.textContent = cfg.m2;
+        metric3Label.textContent = cfg.m3;
+
+        updateCalculation();
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          updateTabState(btn.dataset.exp);
+        });
+      });
+
+      paramSlider.addEventListener('input', (e) => {
+        const cfg = expConfigs[currentExp];
+        paramValue.textContent = e.target.value + cfg.unit;
+        updateCalculation();
+      });
+
+      function updateCalculation() {
+        const val = parseFloat(paramSlider.value);
+
+        if (currentExp === 'gforce') {
+          const loadKg = Math.round(75 * val);
+          const bloodFlow = Math.max(2, Math.round(100 - val * 1.9));
+          const consciousness = val > 30 ? Math.max(5, Math.round(100 - val * 1.8)) : Math.round(100 - val * 1.2);
+          metric1Val.textContent = `${loadKg.toLocaleString()} kg`;
+          metric2Val.textContent = `${bloodFlow}% (${bloodFlow < 30 ? '치명적 저하' : '유지'})`;
+          metric3Val.textContent = `${consciousness}% (${val > 35 ? 'Redout 고위험' : '의식 유지'})`;
+          statusBadge.textContent = val > 35 ? '생체 위험도: 극한 충격 (치명 한계)' : '생체 위험도: 고가속도 부하 상태';
+          statusBadge.className = val > 35 
+            ? 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-rose-950/80 text-rose-300 border border-rose-800 backdrop-blur-sm'
+            : 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-blue-950/80 text-blue-300 border border-blue-800 backdrop-blur-sm';
+        } else if (currentExp === 'altitude') {
+          const pressurePct = Math.max(0.1, (100 * Math.exp(-val / 7.2))).toFixed(1);
+          const maxSpeed = Math.min(1000, Math.round(val * 31.5));
+          const armstrong = val >= 19 ? '발생 (가압복 필수)' : '안전';
+          metric1Val.textContent = `${pressurePct}% (지표 대비)`;
+          metric2Val.textContent = `${maxSpeed} km/h`;
+          metric3Val.textContent = armstrong;
+          statusBadge.textContent = val > 19 ? '생체 위험도: 암스트롱 한계 초과 (체액 비등)' : '생체 위험도: 고고도 저압 영역';
+          statusBadge.className = val > 19
+            ? 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-rose-950/80 text-rose-300 border border-rose-800 backdrop-blur-sm'
+            : 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-blue-950/80 text-blue-300 border border-blue-800 backdrop-blur-sm';
+        } else if (currentExp === 'starvation') {
+          const weightLoss = Math.min(27, (val * 1.1).toFixed(1));
+          const bmrDrop = Math.min(42, Math.round(val * 1.75));
+          const obsession = Math.min(98, Math.round(30 + val * 2.8));
+          metric1Val.textContent = `-${weightLoss}% (체지방/근육 소실)`;
+          metric2Val.textContent = `-${bmrDrop}% (에너지 절약 모드)`;
+          metric3Val.textContent = `${obsession}% (음식 집착 심화)`;
+          statusBadge.textContent = val > 16 ? '생체 위험도: 기아성 심인성 붕괴 상태' : '생체 위험도: 만성 영양 부족';
+          statusBadge.className = 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-amber-950/80 text-amber-300 border border-amber-800 backdrop-blur-sm';
+        } else if (currentExp === 'hypoxia') {
+          const pao2 = Math.max(28, Math.round(100 - (val / 9000) * 72));
+          const vo2max = Math.max(20, Math.round(100 - (val / 9000) * 78));
+          const workCap = Math.max(15, Math.round(100 - (val / 9000) * 82));
+          metric1Val.textContent = `${pao2} mmHg (정상: 100)`;
+          metric2Val.textContent = `${vo2max}% (평지 대비)`;
+          metric3Val.textContent = `${workCap}% (극도 저하)`;
+          statusBadge.textContent = val > 7500 ? '생체 위험도: 데스존(Death Zone) 저산소증' : '생체 위험도: 고산 저압 순응 구간';
+          statusBadge.className = val > 7500
+            ? 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-rose-950/80 text-rose-300 border border-rose-800 backdrop-blur-sm'
+            : 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-blue-950/80 text-blue-300 border border-blue-800 backdrop-blur-sm';
+        } else if (currentExp === 'sleep') {
+          const mem = Math.max(8, Math.round(100 - (val / 264) * 85));
+          const delay = (1 + (val / 264) * 4.2).toFixed(1);
+          const microsleep = Math.min(100, Math.round((val / 264) * 95));
+          metric1Val.textContent = `${mem}% (단기 기억 붕괴)`;
+          metric2Val.textContent = `+${delay}초 지연`;
+          metric3Val.textContent = `${microsleep}% (빈번한 뇌 기능 정지)`;
+          statusBadge.textContent = val > 120 ? '생체 위험도: 환각 및 미세수면 다발 (극도 위험)' : '생체 위험도: 인지 기능 저하';
+          statusBadge.className = val > 120
+            ? 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-rose-950/80 text-rose-300 border border-rose-800 backdrop-blur-sm'
+            : 'absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono bg-amber-950/80 text-amber-300 border border-amber-800 backdrop-blur-sm';
+        }
+      }
+
+      function drawBioWave() {
+        ctx.clearRect(0, 0, width, height);
+
+        const val = parseFloat(paramSlider.value);
+        const cfg = expConfigs[currentExp];
+        const normalizedRatio = (val - cfg.min) / (cfg.max - cfg.min);
+
+        // Canvas Grid
+        ctx.strokeStyle = '#292524';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < width; x += 40) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, height);
+          ctx.stroke();
+        }
+        for (let y = 0; y < height; y += 30) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+          ctx.stroke();
+        }
+
+        // Homeostasis Baseline & Critical Threshold
+        const midY = height * 0.55;
+        const threshY = height * 0.28;
+        
+        ctx.strokeStyle = '#ef4444';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(30, threshY);
+        ctx.lineTo(width - 30, threshY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#ef4444';
+        ctx.font = '10px JetBrains Mono, monospace';
+        ctx.fillText('인체 생리학적 치명 한계선 (Human Critical Limit)', 35, threshY - 6);
+
+        // Animated Stress & Wave Form
+        ctx.strokeStyle = normalizedRatio > 0.75 ? '#f87171' : '#60a5fa';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+
+        for (let x = 0; x < width; x++) {
+          const progress = x / width;
+          const frequency = 0.04 + normalizedRatio * 0.08;
+          const amp = 15 + normalizedRatio * 45;
+          const chaos = (Math.sin(x * 0.15 + animTime * 3) + Math.cos(x * 0.05 - animTime * 2)) * (normalizedRatio * 12);
+          
+          let y = midY - Math.sin((x + animTime * 40) * frequency) * amp + chaos;
+          
+          if ((x + Math.floor(animTime * 30)) % 160 < 12) {
+            y -= amp * 1.2;
+          }
+
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Indicator Point
+        const curX = width * 0.65;
+        const curY = midY - normalizedRatio * (midY - threshY + 20);
+        
+        ctx.fillStyle = normalizedRatio > 0.75 ? '#ef4444' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(curX, curY, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Pulsing Ring
+        ctx.beginPath();
+        ctx.arc(curX, curY, 12 + Math.sin(animTime * 6) * 4, 0, Math.PI * 2);
+        ctx.strokeStyle = normalizedRatio > 0.75 ? 'rgba(239, 68, 68, 0.4)' : 'rgba(56, 189, 248, 0.4)';
+        ctx.stroke();
+
+        // Display Annotations
+        ctx.fillStyle = '#e7e5e4';
+        ctx.font = 'bold 12px Pretendard, sans-serif';
+        ctx.fillText(`현재 부하 지표: ${paramSlider.value}${cfg.unit}`, 30, height - 20);
+        
+        ctx.fillStyle = '#a8a29e';
+        ctx.font = '11px Pretendard, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`생체 부하율: ${(normalizedRatio * 100).toFixed(0)}%`, width - 30, height - 20);
+        ctx.textAlign = 'left';
+
+        animTime += 0.04;
+        requestAnimationFrame(drawBioWave);
+      }
+
+      updateCalculation();
+      requestAnimationFrame(drawBioWave);
+    });
+  </script>
+</body>
+</html>
